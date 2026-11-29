@@ -105,6 +105,11 @@ import {
   BCJ201C_KNOWLEDGE_GROUPS,
 } from './data/bcj201cKnowledgeGroups';
 import {
+  getPmg201cKnowledgeGroupId,
+  getPmg201cQuestionsForGroup,
+  PMG201C_KNOWLEDGE_GROUPS,
+} from './data/pmg201cKnowledgeGroups';
+import {
   loadCustomCourses,
   saveCustomCourses,
   loadCustomQuizSets,
@@ -240,6 +245,12 @@ const KNOWLEDGE_GROUP_CONFIGS: Partial<Record<string, KnowledgeGroupConfig>> = {
     groups: BCJ201C_KNOWLEDGE_GROUPS,
     getGroupId: getBcj201cKnowledgeGroupId,
     filterQuestions: getBcj201cQuestionsForGroup,
+  },
+  pmg201c_quiz_ba_khi: {
+    courseLabel: 'PMG201c',
+    groups: PMG201C_KNOWLEDGE_GROUPS,
+    getGroupId: getPmg201cKnowledgeGroupId,
+    filterQuestions: getPmg201cQuestionsForGroup,
   },
 };
 
