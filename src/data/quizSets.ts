@@ -23,6 +23,7 @@ import { SAMPLE_QUIZ_PMG201C_SU25_FE } from './sampleQuizPMG201cSU25FE';
 import { SAMPLE_QUIZ_PMG201C_CAU_LAP } from './sampleQuizPMG201cCauLap';
 import { SAMPLE_QUIZ_PMG201C_SP24_FE } from './sampleQuizPMG201cSP24FE';
 import { SAMPLE_QUIZ_PMG201C_SU24_FE1 } from './sampleQuizPMG201cSU24FE1';
+import { SAMPLE_QUIZ_PMG201C_BAKHI } from './sampleQuizPMG201cBaKhi';
 import { SAMPLE_QUIZ_MLN111_FULL } from './sampleQuizMLN111Full';
 import { SAMPLE_QUIZ_HCM202_FULL } from './sampleQuizHCM202';
 import { SAMPLE_QUIZ_HCM202_BAKHI } from './sampleQuizHCM202BaKhi';
@@ -94,11 +95,22 @@ import {
   SAMPLE_QUIZ_PRM393_SP26_FE_604728,
 } from './sampleQuizPRM393';
 import {
+  SAMPLE_QUIZ_ITE302C_SU26_RE_609964,
   SAMPLE_QUIZ_ITE302C_SU26_FE_254304,
   SAMPLE_QUIZ_ITE302C_SP26_FE_481293,
   SAMPLE_QUIZ_ITE302C_SP26_RE_454214,
+  SAMPLE_QUIZ_ITE302C_FA25_RE,
+  SAMPLE_QUIZ_ITE302C_FA25_FE,
   SAMPLE_QUIZ_ITE302C_SU25_RE_588210,
   SAMPLE_QUIZ_ITE302C_SU25_FE_613752,
+  SAMPLE_QUIZ_ITE302C_SP25_RE,
+  SAMPLE_QUIZ_ITE302C_SP25_FE,
+  SAMPLE_QUIZ_ITE302C_FA24_RE,
+  SAMPLE_QUIZ_ITE302C_FA24_FE,
+  SAMPLE_QUIZ_ITE302C_SU24_RE,
+  SAMPLE_QUIZ_ITE302C_SU24_FE,
+  SAMPLE_QUIZ_ITE302C_SP24_RE,
+  SAMPLE_QUIZ_ITE302C_SP24_FE,
 } from './sampleQuizITE302c';
 import {
   SAMPLE_QUIZ_ADA201C_SU26_RE_461006,
@@ -134,6 +146,16 @@ export interface QuizSetInfo {
 }
 
 export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
+  {
+    id: 'pmg201c_quiz_ba_khi',
+    courseId: 'pmg201c',
+    title: 'Quiz_BaKhi',
+    description: 'Bộ 332 câu hỏi trắc nghiệm PMG201c tổng hợp (kèm 8 câu có hình sơ đồ mạng, bảng EVM & cây quyết định EMV) về khởi tạo, phạm vi, WBS, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
+    category: 'Môn PMG201c',
+    badge: 'Quiz_BaKhi - 332 câu',
+    questionCount: 332,
+    rawText: SAMPLE_QUIZ_PMG201C_BAKHI,
+  },
   {
     id: 'pmg201c_cau_lap',
     courseId: 'pmg201c',
@@ -936,6 +958,16 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     rawText: SAMPLE_QUIZ_PRM393_SP26_FE_604728,
   },
   {
+    id: 'ite302c_su26_re_609964',
+    courseId: 'ite302c',
+    title: 'ITE302c_SU26_RE_609964',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ SU26 (FuExam · 23/08/2026) gồm 60 câu hỏi về quản trị rủi ro AI, Privacy by Design, K-anonymity, STRIDE/VAST, Alibi Anchor Explanations, ISO/IEC 42001, FAIR, Ethics Washing & Code of Ethics.',
+    category: 'Môn ITE302c',
+    badge: 'Retake SU26 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SU26_RE_609964,
+  },
+  {
     id: 'ite302c_su26_fe_254304',
     courseId: 'ite302c',
     title: 'ITE302c_SU26_FE_254304',
@@ -963,6 +995,26 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     rawText: SAMPLE_QUIZ_ITE302C_SP26_RE_454214,
   },
   {
+    id: 'ite302c_fa25_re',
+    courseId: 'ite302c',
+    title: 'ITE302c_FA25_RE',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ FA25 (FuExam · 20/12/2025) gồm 60 câu hỏi về rủi ro giải thích AI, STEEPV, BIPA, GDPR, giao tiếp khủng hoảng, ethics washing và quản trị dữ liệu.',
+    category: 'Môn ITE302c',
+    badge: 'Retake FA25 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_FA25_RE,
+  },
+  {
+    id: 'ite302c_fa25_fe',
+    courseId: 'ite302c',
+    title: 'ITE302c_FA25_FE',
+    description: 'Đề thi Final Exam ITE302c kỳ FA25 (FuExam · 10/12/2025) gồm 60 câu hỏi về tính công bằng mô hình, ROC, giảm thiểu dữ liệu, phân tích pháp y số, văn hóa đạo đức và chuẩn quản trị CNTT.',
+    category: 'Môn ITE302c',
+    badge: 'Final Exam FA25 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_FA25_FE,
+  },
+  {
     id: 'ite302c_su25_re_588210',
     courseId: 'ite302c',
     title: 'ITE302c_SU25_RE_588210',
@@ -979,6 +1031,86 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam SU25 - 60 câu',
     rawText: SAMPLE_QUIZ_ITE302C_SU25_FE_613752,
+  },
+  {
+    id: 'ite302c_sp25_re',
+    courseId: 'ite302c',
+    title: 'ITE302c_SP25_RE',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ SP25 (FuExam · 20/04/2025) gồm 60 câu hỏi về LIME vs SHAP, AI Fairness 360, SIEM, hợp đồng thông minh, thuật toán đối kháng và quản trị AI.',
+    category: 'Môn ITE302c',
+    badge: 'Retake SP25 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SP25_RE,
+  },
+  {
+    id: 'ite302c_sp25_fe',
+    courseId: 'ite302c',
+    title: 'ITE302c_SP25_FE',
+    description: 'Đề thi Final Exam ITE302c kỳ SP25 (FuExam · 10/04/2025) gồm 60 câu hỏi về KPI hệ thống dữ liệu, ZKP, DRP, ISO 27000, phân biệt ML/DL, tiếng nói nhân viên và trách nhiệm giải trình.',
+    category: 'Môn ITE302c',
+    badge: 'Final Exam SP25 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SP25_FE,
+  },
+  {
+    id: 'ite302c_fa24_re',
+    courseId: 'ite302c',
+    title: 'ITE302c_FA24_RE',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ FA24 (FuExam · 20/12/2024) gồm 60 câu hỏi về PII, shadow ban, Word2Vec, trolley problem, phân tách tập huấn luyện và quản lý rủi ro đạo đức.',
+    category: 'Môn ITE302c',
+    badge: 'Retake FA24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_FA24_RE,
+  },
+  {
+    id: 'ite302c_fa24_fe',
+    courseId: 'ite302c',
+    title: 'ITE302c_FA24_FE',
+    description: 'Đề thi Final Exam ITE302c kỳ FA24 (FuExam · 10/12/2024) gồm 60 câu hỏi về phần mềm mã nguồn đóng, lý thuyết trò chơi, giảm thiểu thiên kiến, định lý No Free Lunch và chính sách đạo đức.',
+    category: 'Môn ITE302c',
+    badge: 'Final Exam FA24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_FA24_FE,
+  },
+  {
+    id: 'ite302c_su24_re',
+    courseId: 'ite302c',
+    title: 'ITE302c_SU24_RE',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ SU24 (FuExam · 20/08/2024) gồm 60 câu hỏi về k-anonymity, glass-box model, attack tree, COPPA, Turing test và cạnh tranh công bằng trong hệ sinh thái AI.',
+    category: 'Môn ITE302c',
+    badge: 'Retake SU24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SU24_RE,
+  },
+  {
+    id: 'ite302c_su24_fe',
+    courseId: 'ite302c',
+    title: 'ITE302c_SU24_FE',
+    description: 'Đề thi Final Exam ITE302c kỳ SU24 (FuExam · 10/08/2024) gồm 60 câu hỏi về differential privacy (Strava), adversarial ML (evasion), rules of engagement (ROE), đào tạo đạo đức và tính giải thích.',
+    category: 'Môn ITE302c',
+    badge: 'Final Exam SU24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SU24_FE,
+  },
+  {
+    id: 'ite302c_sp24_re',
+    courseId: 'ite302c',
+    title: 'ITE302c_SP24_RE',
+    description: 'Đề thi Final Exam Retake ITE302c kỳ SP24 (FuExam · 20/04/2024) gồm 60 câu hỏi về xác thực & phân quyền, vòng lặp phản hồi ML, nhóm được bảo vệ, thiên kiến tương quan ảo và học thuyết vị lợi.',
+    category: 'Môn ITE302c',
+    badge: 'Retake SP24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SP24_RE,
+  },
+  {
+    id: 'ite302c_sp24_fe',
+    courseId: 'ite302c',
+    title: 'ITE302c_SP24_FE',
+    description: 'Đề thi Final Exam ITE302c kỳ SP24 (FuExam · 10/04/2024) gồm 60 câu hỏi về phòng chống thuật toán đối kháng, công lý trong AI, mô hình hộp đen, quyền tự chủ người dùng và tuân thủ pháp lý.',
+    category: 'Môn ITE302c',
+    badge: 'Final Exam SP24 - 60 câu',
+    questionCount: 60,
+    rawText: SAMPLE_QUIZ_ITE302C_SP24_FE,
   },
   {
     id: 'ada201c_su26_re_461006',

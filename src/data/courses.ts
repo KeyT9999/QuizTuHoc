@@ -51,8 +51,8 @@ const BASE_COURSES: Course[] = [
     id: 'pmg201c',
     code: 'PMG201c',
     name: 'Quản lý dự án CNTT',
-    description: 'Bao gồm 8 bộ đề sẵn có và 7 bộ đề thi FUSTATION các kỳ FA26, SU26, SP26, FA25, SU25 (tổng 15 bộ đề).',
-    badge: '15 bộ đề',
+    description: 'Bao gồm bộ đề Quiz_BaKhi 332 câu, 8 bộ đề sẵn có và 7 bộ đề thi FUSTATION các kỳ FA26, SU26, SP26, FA25, SU25 (tổng 16 bộ đề).',
+    badge: '16 bộ đề',
   },
   {
     id: 'swd392',
@@ -163,8 +163,8 @@ const BASE_COURSES: Course[] = [
     id: 'ite302c',
     code: 'ITE302c',
     name: 'Đạo đức trong CNTT (Ethics in IT)',
-    description: 'Bao gồm trọn bộ 5 đề thi Final/Retake các kỳ SU26, SP26 và SU25 từ FUSTATION (tổng 300 câu trắc nghiệm chuẩn có đáp án về đạo đức nghề nghiệp CNTT, quyền riêng tư dữ liệu, sở hữu trí tuệ, an ninh mạng và AI có trách nhiệm).',
-    badge: '5 bộ đề',
+    description: 'Bao gồm trọn bộ 16 đề thi Final/Retake từ SP24 đến SU26 (SP24, SU24, FA24, SP25, SU25, FA25, SP26, SU26) từ FuExam & FUSTATION (tổng 960 câu trắc nghiệm chuẩn có đáp án về đạo đức nghề nghiệp CNTT, quyền riêng tư dữ liệu, sở hữu trí tuệ, an ninh mạng và AI có trách nhiệm).',
+    badge: '16 bộ đề',
   },
   {
     id: 'ada201c',
