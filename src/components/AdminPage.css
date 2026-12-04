@@ -352,6 +352,10 @@
   color: var(--theme-text-muted, #64748b);
 }
 
+.admin-learner-ranking .admin-rank-info {
+  overflow-wrap: anywhere;
+}
+
 .admin-rank-xp {
   font-weight: 900;
   font-size: 13px;
@@ -557,8 +561,10 @@
 
 .admin-pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-top: 16px;
   font-size: 13px;
 }

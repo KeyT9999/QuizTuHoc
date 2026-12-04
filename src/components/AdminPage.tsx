@@ -26,6 +26,7 @@ import {
   type UserRole,
   type UserStatus,
 } from '../utils/backendApi';
+import AdminLearnerRanking from './AdminLearnerRanking';
 import UserAccountMenu from './UserAccountMenu';
 import './AdminPage.css';
 
@@ -69,6 +70,7 @@ export default function AdminPage({ onNavigateTab }: AdminPageProps) {
   // Overview state
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);
   const [overviewLoading, setOverviewLoading] = useState(false);
+  const [rankingRefreshKey, setRankingRefreshKey] = useState(0);
 
   // Users CRUD state
   const [users, setUsers] = useState<AdminUserListItem[]>([]);
@@ -126,6 +128,7 @@ export default function AdminPage({ onNavigateTab }: AdminPageProps) {
     try {
       const data = await fetchAdminOverview();
       setOverview(data);
+      setRankingRefreshKey((key) => key + 1);
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Lỗi tải tổng quan.');
     } finally {
@@ -318,6 +321,7 @@ export default function AdminPage({ onNavigateTab }: AdminPageProps) {
       setDetailUser(fresh);
       showToast('success', `Đã tính lại XP/Level/Streak thật (${fresh.summary.xp} XP · Lv.${fresh.summary.level}).`);
       void loadUsers();
+      setRankingRefreshKey((key) => key + 1);
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Không thể tính lại chỉ số.');
     }
@@ -679,40 +683,7 @@ export default function AdminPage({ onNavigateTab }: AdminPageProps) {
                         )}
                       </div>
 
-                      {/* Top Learners */}
-                      <div className="admin-card">
-                        <h3>🏆 Top học viên XP thật cao nhất</h3>
-                        {overview.topLearners.length === 0 ? (
-                          <p className="admin-muted">Chưa có học viên nào.</p>
-                        ) : (
-                          <div className="admin-rank-list">
-                            {overview.topLearners.map((learner, idx) => (
-                              <button
-                                key={learner.id}
-                                type="button"
-                                className="admin-rank-row is-clickable"
-                                onClick={() => void handleOpenUserDetail(learner.id)}
-                              >
-                                <span className="admin-rank-num">#{idx + 1}</span>
-                                <div className="admin-rank-info">
-                                  <strong>
-                                    {learner.name}{' '}
-                                    {learner.role === 'admin' && (
-                                      <span className="admin-pill is-admin">ADMIN</span>
-                                    )}
-                                  </strong>
-                                  <span>
-                                    {learner.email} · Lv.{learner.level} · 🔥 {learner.streakDays} ngày
-                                  </span>
-                                </div>
-                                <span className="admin-rank-xp">
-                                  {learner.xp.toLocaleString('vi-VN')} XP
-                                </span>
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                      <AdminLearnerRanking refreshKey={rankingRefreshKey} onOpenUser={handleOpenUserDetail} />
                     </div>
                   </>
                 ) : null}
