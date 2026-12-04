@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import QuizModeBar, { type QuizPlayMode } from './QuizModeBar';
+import QuizHomeLink from './QuizHomeLink';
 import { type QuizSplitSettings } from '../utils/quizSplit';
 import { useTheme } from '../context/ThemeContext';
 
@@ -128,6 +129,7 @@ export default function SharedQuizHeader({
           >
             ←
           </button>
+          <QuizHomeLink className="quiz-v2-header-btn" />
           <span className="quiz-v2-title">{displayTitle}</span>
 
           {/* Circular Progress Ring with Percentage & Counters */}

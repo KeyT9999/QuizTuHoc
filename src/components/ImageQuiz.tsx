@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MLN_RESEARCH_ANSWER_KEYS, MLN_RESEARCH_UNCERTAIN } from '../data/mlnResearchAnswerKeys';
 import { notifyStudyProgressUpdated } from '../utils/studyProgressEvents';
 import { addStudyXP, recordDailyStudy } from '../utils/studyStats';
+import QuizHomeLink from './QuizHomeLink';
 
 interface ImageQuizProps {
   setId: string;
@@ -156,6 +157,7 @@ export default function ImageQuiz({
     <div className="fuo-quiz-wrapper">
       <div className="fuo-header-banner">
         <div className="mln-header-title-group">
+          <QuizHomeLink />
           <span className="fuo-header-title">{setTitle.toUpperCase()}</span>
           <span className="fuo-learned-badge">
             ✓ Đã học: {masteredIds.length}/{imageCount} ({percent}%)
