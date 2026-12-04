@@ -120,7 +120,6 @@ import {
 } from './utils/courseStorage';
 import { useAppRouter, type HomeNavTab } from './utils/router';
 import { clearQuizAttemptStorage } from './utils/quizSplit';
-import { useDailyShopeeRedirect } from './utils/dailyShopeeRedirect';
 import WoodenFish from './components/WoodenFish';
 import SpideyChibiMascot from './components/SpideyChibiMascot';
 import ShinMascot from './components/ShinMascot';
@@ -297,7 +296,6 @@ export default function App() {
     authError,
     loginWithGoogle,
   } = useAuth();
-  useDailyShopeeRedirect();
 
   const [courses, setCourses] = useState<Course[]>(() => [
     ...DEFAULT_COURSES,

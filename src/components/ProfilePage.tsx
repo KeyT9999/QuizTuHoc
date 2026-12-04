@@ -309,7 +309,6 @@ export default function ProfilePage({
             <button
               type="button"
               className="profile-google-cta"
-              data-no-shopee-redirect="true"
               onClick={() => loginWithGoogle('/profile')}
               disabled={!isBackendReady}
             >

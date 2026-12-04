@@ -52,7 +52,6 @@ export default function AdminLearnerRanking({ refreshKey, onOpenUser }: AdminLea
     <section
       className="admin-card admin-learner-ranking"
       aria-labelledby="admin-learner-ranking-title"
-      data-no-shopee-redirect="true"
     >
       <h3 id="admin-learner-ranking-title">🏆 Xếp hạng người dùng theo XP</h3>
       {loading && <p className="admin-muted" role="status">Đang tải bảng xếp hạng...</p>}

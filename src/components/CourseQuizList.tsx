@@ -1377,7 +1377,6 @@ export default function CourseQuizList({
               <button
                 type="button"
                 className="course-auth-notice-btn"
-                data-no-shopee-redirect="true"
                 onClick={() => loginWithGoogle(`/course/${course.id}`)}
               >
                 Đăng nhập Google

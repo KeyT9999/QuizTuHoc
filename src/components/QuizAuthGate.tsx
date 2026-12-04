@@ -113,7 +113,6 @@ export default function QuizAuthGate({
             <button
               type="button"
               className="qag-google-btn"
-              data-no-shopee-redirect="true"
               onClick={onLogin}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
