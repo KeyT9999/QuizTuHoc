@@ -1142,5 +1142,16 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     questionCount: 203,
     rawText: SAMPLE_QUIZ_BCJ201C_BAKHI,
   },
+  {
+    id: 'dps201c_quiz_ba_khi',
+    courseId: 'dps201c',
+    title: 'DPS201c - Quiz Bá Khí',
+    description: 'Bộ 192 câu trắc nghiệm DPS201c về phân tích khán giả, lập luận, soạn bài và kỹ thuật diễn thuyết trước công chúng.',
+    category: 'Môn DPS201c',
+    badge: '192 câu',
+    questionCount: 192,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizDPS201cBaKhi').then((module) => module.SAMPLE_QUIZ_DPS201C_BAKHI),
+  },
   ...FUSTATION_QUIZ_SETS,
 ];

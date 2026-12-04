@@ -544,8 +544,8 @@ export const FUSTATION_NEW_COURSES: Course[] = [
     id: "dps201c",
     code: "DPS201c",
     name: "Nghệ thuật Diễn thuyết trước công chúng",
-    description: "Bao gồm 1 bộ đề thi từ FUSTATION (tổng 50 câu hỏi trắc nghiệm chuẩn có đáp án).",
-    badge: "1 bộ đề",
+    description: "Gồm Quiz Bá Khí (192 câu) và 1 đề Final từ FUSTATION (50 câu), tổng cộng 242 câu trắc nghiệm có đáp án.",
+    badge: "2 bộ đề",
   },
   {
     id: "cry303c",
