@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import type { FlashcardSet } from '../data/flashcardData';
 import { notifyStudyProgressUpdated } from '../utils/studyProgressEvents';
 import { addStudyXP, recordDailyStudy } from '../utils/studyStats';
+import '../styles/quizApp.css';
 
 interface FlashcardProps {
   flashcardSet: FlashcardSet;

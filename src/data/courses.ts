@@ -1,5 +1,5 @@
 import { FUSTATION_NEW_COURSES } from './fustationCourses';
-import { BRA301_QUESTION_IDS } from './bra301KnowledgeGroups';
+import { BRA301_QUESTION_IDS } from './bra301QuestionIds';
 
 export interface Course {
   id: string;

@@ -226,9 +226,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Case 2: Existing session check (only if token exists to avoid unnecessary 401 noise for guests)
       const token = getStoredAuthToken();
       if (!token) {
-        const { courses, quizSets, flashcardSets } = getAllCatalogItems();
-        reconcileGuestLocalXP(courses, quizSets, flashcardSets);
         if (!cancelled) setIsLoading(false);
+        if (typeof window !== 'undefined' && localStorage.length > 0) {
+          const schedule = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+          const runReconcile = () => {
+            const { courses, quizSets, flashcardSets } = getAllCatalogItems();
+            reconcileGuestLocalXP(courses, quizSets, flashcardSets);
+          };
+          if (typeof schedule === 'function') {
+            schedule(runReconcile, { timeout: 2000 });
+          } else {
+            window.setTimeout(runReconcile, 800);
+          }
+        }
         return;
       }
 

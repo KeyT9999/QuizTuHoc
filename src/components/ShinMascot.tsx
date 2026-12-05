@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import shinIdleImg from '../assets/shin_sticker_idle.png';
-import shinJumpImg from '../assets/shin_sticker_jump.png';
+import shinIdleImg from '../assets/shin_sticker_idle.webp';
+import shinJumpImg from '../assets/shin_sticker_jump.webp';
 import { playShinBoingSound } from '../utils/soundEffects';
 import type { ShinSceneId } from '../utils/studyStats';
 
@@ -246,6 +246,8 @@ export default function ShinMascot({
           src={activeImg}
           alt="Crayon Shin-chan Mascot"
           className={`shin-sticker-img ${useJumpPose ? 'pose-jump' : 'pose-idle'}`}
+          loading="lazy"
+          decoding="async"
           draggable={false}
         />
       </div>

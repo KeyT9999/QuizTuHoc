@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback, lazy, Suspense } from 'react';
 import {
   getAppTheme,
   setAppTheme,
@@ -18,7 +18,35 @@ import {
   type DoraemonSceneId,
 } from '../utils/studyStats';
 export type { AppTheme, ShinSceneId, MoneyVaultFinish, DoraemonSceneId };
-import ThemeSelectorModal from '../components/ThemeSelectorModal';
+const ThemeSelectorModal = lazy(() => import('../components/ThemeSelectorModal'));
+
+let customThemesCssRequested = false;
+let themeFontsInjected = false;
+let lotusZenCssRequested = false;
+
+function ensureCustomThemeAssets(theme: AppTheme): void {
+  if (theme === 'default' || theme === 'hon-viet') return;
+  if (!customThemesCssRequested) {
+    customThemesCssRequested = true;
+    void import('../styles/themeTokens.css');
+  }
+  if (!themeFontsInjected && typeof document !== 'undefined') {
+    themeFontsInjected = true;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
+    document.head.appendChild(link);
+  }
+  if (theme === 'lotus-zen-sanctuary' && !lotusZenCssRequested) {
+    lotusZenCssRequested = true;
+    void import('../styles/LotusZenTheme.css');
+  }
+}
+
+if (typeof window !== 'undefined') {
+  ensureCustomThemeAssets(getAppTheme());
+}
 
 interface ThemeContextValue {
   theme: AppTheme;
@@ -64,6 +92,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.body.setAttribute('data-theme', theme);
+    ensureCustomThemeAssets(theme);
   }, [theme]);
 
   // Synchronize document attribute with active Shin Kasukabe scene synchronously before paint
@@ -251,16 +280,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <ThemeSelectorModal
-        isOpen={isThemeModalOpen}
-        onClose={closeThemeModal}
-        currentTheme={theme}
-        onSelectTheme={changeTheme}
-        mouseEffectsEnabled={mouseEffectsEnabled}
-        onToggleMouseEffects={changeMouseEffects}
-        hoverTranslateEnabled={hoverTranslateEnabled}
-        onToggleHoverTranslate={changeHoverTranslate}
-      />
+      {isThemeModalOpen && (
+        <Suspense fallback={null}>
+          <ThemeSelectorModal
+            isOpen={isThemeModalOpen}
+            onClose={closeThemeModal}
+            currentTheme={theme}
+            onSelectTheme={changeTheme}
+            mouseEffectsEnabled={mouseEffectsEnabled}
+            onToggleMouseEffects={changeMouseEffects}
+            hoverTranslateEnabled={hoverTranslateEnabled}
+            onToggleHoverTranslate={changeHoverTranslate}
+          />
+        </Suspense>
+      )}
     </ThemeContext.Provider>
   );
 }

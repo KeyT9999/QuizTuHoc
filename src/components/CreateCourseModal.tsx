@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Course } from '../data/courses';
+import '../styles/quizApp.css';
 
 interface CreateCourseModalProps {
   isOpen: boolean;

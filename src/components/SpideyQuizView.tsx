@@ -5,7 +5,7 @@ import type { QuizPlayMode } from './QuizModeBar';
 import AskAI from './AskAI';
 import QuestionImages from './QuestionImages';
 import SpideyChibiMascot, { type SpideyMood, type SpideySuitMode } from './SpideyChibiMascot';
-import spideyChibiImg from '../assets/spidey_chibi.png';
+import spideyChibiImg from '../assets/spidey_chibi.webp';
 import { useTheme } from '../context/ThemeContext';
 import { playWebThwipSound } from '../utils/soundEffects';
 import {

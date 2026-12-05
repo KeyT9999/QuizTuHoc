@@ -33,7 +33,7 @@
     radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.05), transparent 32rem),
     radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.04), transparent 30rem);
   color: var(--home-text-main);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   display: flex;
   flex-direction: column;
 }
@@ -2488,4 +2488,96 @@
   background: rgba(15, 34, 68, 0.84);
   border-color: rgba(56, 189, 248, 0.28);
 }
+
+/* ==========================================================================
+   PERFORMANCE: BELOW-THE-FOLD RENDERING CONTAINMENT & PROGRESSIVE BATCH UI
+   ========================================================================== */
+.home-hero-3d-placeholder {
+  width: 100%;
+  border-radius: 22px;
+  background: transparent;
+}
+
+/* Defer layout/paint only for below-the-fold cards (never above the fold) */
+.home-cards-grid > .subject-card:nth-child(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 280px;
+}
+
+.home-cards-grid--compact > .subject-card:nth-child(n + 7) {
+  contain-intrinsic-size: auto none auto 215px;
+}
+
+@supports not (content-visibility: auto) {
+  .home-cards-grid > .subject-card:nth-child(n + 7) {
+    contain: layout style paint;
+  }
+}
+
+/* Reduce GPU blur pressure on touch/tablet viewports during scrolling */
+@media (hover: none), (max-width: 1024px) {
+  .home-navbar,
+  .subject-card,
+  .home-major-card,
+  .home-overview-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+.home-load-more-bar {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: var(--home-radius-lg);
+  border: 1.5px solid var(--home-border);
+  background: var(--home-card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.home-load-more-status {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--home-text-muted);
+}
+
+.home-load-more-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-load-more-btn {
+  border: 1.5px solid var(--home-primary);
+  background: var(--home-primary);
+  color: #ffffff;
+  border-radius: var(--home-radius-pill);
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.home-load-more-btn:hover {
+  transform: translateY(-1px);
+  background: var(--home-primary-hover);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24);
+}
+
+.home-load-more-btn--secondary {
+  background: transparent;
+  color: var(--home-primary);
+  border-color: var(--home-primary-border);
+}
+
+.home-load-more-btn--secondary:hover {
+  background: var(--home-primary-soft);
+  box-shadow: none;
+}
+
 

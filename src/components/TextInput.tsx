@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { parseQuizText, type Question } from '../utils/quizParser';
 import { SAMPLE_QUIZ_TEXT } from '../data/sampleQuiz';
 import type { Course } from '../data/courses';
+import '../styles/quizApp.css';
 
 interface TextInputProps {
   targetCourse?: Course | null;

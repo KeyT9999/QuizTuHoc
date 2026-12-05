@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import spideyChibiImg from '../assets/spidey_chibi.png';
+import spideyChibiImg from '../assets/spidey_chibi.webp';
 import { playWebThwipSound } from '../utils/soundEffects';
 import './SpideyNightTheme.css';
 
@@ -237,6 +237,8 @@ export default function SpideyChibiMascot({
           src={spideyChibiImg}
           alt="Chibi Spider-Man đu dây tơ"
           className="spidey-chibi-img"
+          loading="lazy"
+          decoding="async"
           draggable={false}
         />
 

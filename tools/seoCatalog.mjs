@@ -129,7 +129,7 @@ export async function loadSeoCatalog() {
 
     // 1. Load pure TS leaf modules (only type imports, zero browser APIs)
     const [braMod, fustationCoursesMod, fustationQuizSetsMod, flashcardMod, categoriesMod] = await Promise.all([
-      importTranspiledTs(path.join(srcDataDir, 'bra301KnowledgeGroups.ts')),
+      importTranspiledTs(path.join(srcDataDir, 'bra301QuestionIds.ts')),
       importTranspiledTs(path.join(srcDataDir, 'fustationCourses.ts')),
       importTranspiledTs(path.join(srcDataDir, 'fustationQuizSets.ts')),
       importTranspiledTs(path.join(srcDataDir, 'flashcardData.ts')),
@@ -161,7 +161,7 @@ export async function loadSeoCatalog() {
       const quizSetStubs = collectStubDeclarations(
         quizSetsRaw,
         'quizSets.ts',
-        new Set(['./bra301KnowledgeGroups', './fustationQuizSets'])
+        new Set(['./bra301QuestionIds', './bra301KnowledgeGroups', './fustationQuizSets'])
       );
 
       const [coursesMod, quizSetsMod] = await Promise.all([

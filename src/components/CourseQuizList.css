@@ -1296,3 +1296,15 @@
     text-align: center;
   }
 }
+
+/* Defer layout/paint only for below-the-fold exam cards */
+.exam-cards-grid > .exam-card:nth-child(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 220px;
+}
+
+@supports not (content-visibility: auto) {
+  .exam-cards-grid > .exam-card:nth-child(n + 7) {
+    contain: layout style paint;
+  }
+}

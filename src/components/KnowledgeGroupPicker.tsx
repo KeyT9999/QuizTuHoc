@@ -3,6 +3,8 @@ import type { Question } from '../utils/quizParser';
 import { useTheme } from '../context/ThemeContext';
 import DongSonDrumSvg from './DongSonDrumSvg';
 import ZenTempleWatermark from './ZenTempleWatermark';
+import '../styles/quizApp.css';
+import '../styles/themeLearningModes.css';
 
 interface KnowledgeGroupDefinition {
   id: string;

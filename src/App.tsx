@@ -1,16 +1,5 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import CourseSelector from './components/CourseSelector';
-import CourseQuizList from './components/CourseQuizList';
-import CreateCourseModal from './components/CreateCourseModal';
-import TextInput from './components/TextInput';
-import Quiz from './components/Quiz';
-import ImageQuiz from './components/ImageQuiz';
-import Result from './components/Result';
-import Flashcard from './components/Flashcard';
-import KnowledgeGroupPicker from './components/KnowledgeGroupPicker';
-import ProfilePage from './components/ProfilePage';
-import AdminPage from './components/AdminPage';
-import QuizAuthGate from './components/QuizAuthGate';
 import { useAuth } from './context/AuthContext';
 import { notifyStudyProgressUpdated } from './utils/studyProgressEvents';
 import type { Question } from './utils/quizParser';
@@ -18,97 +7,14 @@ import { parseQuizText } from './utils/quizParser';
 import { DEFAULT_COURSES, type Course } from './data/courses';
 import { DEFAULT_QUIZ_SETS, type QuizSetInfo } from './data/quizSets';
 import { FLASHCARD_SETS, type FlashcardSet } from './data/flashcardData';
-import { MLN_RESEARCH_ANSWER_KEYS } from './data/mlnResearchAnswerKeys';
 import {
-  getMln111KnowledgeGroupId,
-  getMln111QuestionsForGroup,
-  MLN111_KNOWLEDGE_GROUPS,
-} from './data/mln111KnowledgeGroups';
-import {
-  getMln122KnowledgeGroupId,
-  getMln122QuestionsForGroup,
-  MLN122_KNOWLEDGE_GROUPS,
-} from './data/mln122KnowledgeGroups';
-import {
-  getHcm202KnowledgeGroupId,
-  getHcm202QuestionsForGroup,
-  HCM202_KNOWLEDGE_GROUPS,
-} from './data/hcm202KnowledgeGroups';
-import {
-  getMkt209mKnowledgeGroupId,
-  getMkt209mQuestionsForGroup,
-  MKT209M_KNOWLEDGE_GROUPS,
-} from './data/mkt209mKnowledgeGroups';
-import {
-  getMkt301KnowledgeGroupId,
-  getMkt301QuestionsForGroup,
-  MKT301_KNOWLEDGE_GROUPS,
-} from './data/mkt301KnowledgeGroups';
-import {
-  getCcm301KnowledgeGroupId,
-  getCcm301QuestionsForGroup,
-  CCM301_KNOWLEDGE_GROUPS,
-} from './data/ccm301KnowledgeGroups';
-import {
-  getBra301KnowledgeGroupId,
-  getBra301QuestionsForGroup,
-  BRA301_KNOWLEDGE_GROUPS,
-} from './data/bra301KnowledgeGroups';
-import {
-  getEvn301KnowledgeGroupId,
-  getEvn301QuestionsForGroup,
-  EVN301_KNOWLEDGE_GROUPS,
-} from './data/evn301KnowledgeGroups';
-import {
-  getVNCKnowledgeGroupId,
-  getVNCQuestionsForGroup,
-  VNC_KNOWLEDGE_GROUPS,
-} from './data/vncKnowledgeGroups';
-import {
-  getSSAKnowledgeGroupId,
-  getSSAQuestionsForGroup,
-  SSA_KNOWLEDGE_GROUPS,
-} from './data/ssaKnowledgeGroups';
-import {
-  getSSA2KnowledgeGroupId,
-  getSSA2QuestionsForGroup,
-  SSA2_KNOWLEDGE_GROUPS,
-} from './data/ssa2KnowledgeGroups';
-import {
-  getMMKKnowledgeGroupId,
-  getMMKQuestionsForGroup,
-  MMK_KNOWLEDGE_GROUPS,
-} from './data/mmkKnowledgeGroups';
-import {
-  getMMK2KnowledgeGroupId,
-  getMMK2QuestionsForGroup,
-  MMK2_KNOWLEDGE_GROUPS,
-} from './data/mmk2KnowledgeGroups';
-import {
-  getMco302KnowledgeGroupId,
-  getMco302QuestionsForGroup,
-  MCO302_KNOWLEDGE_GROUPS,
-} from './data/mco302KnowledgeGroups';
-import {
-  getVnr202KnowledgeGroupId,
-  getVnr202QuestionsForGroup,
-  VNR202_KNOWLEDGE_GROUPS,
-} from './data/vnr202KnowledgeGroups';
-import {
-  getMln131KnowledgeGroupId,
-  getMln131QuestionsForGroup,
-  MLN131_KNOWLEDGE_GROUPS,
-} from './data/mln131KnowledgeGroups';
-import {
-  getBcj201cKnowledgeGroupId,
-  getBcj201cQuestionsForGroup,
-  BCJ201C_KNOWLEDGE_GROUPS,
-} from './data/bcj201cKnowledgeGroups';
-import {
-  getPmg201cKnowledgeGroupId,
-  getPmg201cQuestionsForGroup,
-  PMG201C_KNOWLEDGE_GROUPS,
-} from './data/pmg201cKnowledgeGroups';
+  hasKnowledgeGroups,
+  getCachedKnowledgeGroupConfig,
+  loadKnowledgeGroupConfig,
+  MLN_RESEARCH_SET_IDS,
+  loadMlnResearchAnswerKeys,
+  type KnowledgeGroupConfig,
+} from './data/knowledgeGroupsRegistry';
 import {
   loadCustomCourses,
   saveCustomCourses,
@@ -121,150 +27,44 @@ import {
 import { useAppRouter, type HomeNavTab } from './utils/router';
 import { useRouteSeo } from './utils/seo';
 import { clearQuizAttemptStorage } from './utils/quizSplit';
-import WoodenFish from './components/WoodenFish';
-import SpideyChibiMascot from './components/SpideyChibiMascot';
-import ShinMascot from './components/ShinMascot';
-import MoneyWingsMascot from './components/MoneyWingsMascot';
-import DoraemonMascot from './components/DoraemonMascot';
-import ThemeAmbientCanvas from './components/ThemeAmbientCanvas';
 import { useTheme } from './context/ThemeContext';
 import './App.css';
 import './styles/ipadResponsive.css';
 
-interface KnowledgeGroupConfig {
-  courseLabel: string;
-  groups: Array<{ id: string; number: number; title: string; summary: string }>;
-  getGroupId: (question: Question) => string;
-  filterQuestions: (questions: Question[], groupId: string) => Question[];
-}
+const CourseQuizList = lazy(() => import('./components/CourseQuizList'));
+const CreateCourseModal = lazy(() => import('./components/CreateCourseModal'));
+const TextInput = lazy(() => import('./components/TextInput'));
+const Quiz = lazy(() => import('./components/Quiz'));
+const ImageQuiz = lazy(() => import('./components/ImageQuiz'));
+const Result = lazy(() => import('./components/Result'));
+const Flashcard = lazy(() => import('./components/Flashcard'));
+const KnowledgeGroupPicker = lazy(() => import('./components/KnowledgeGroupPicker'));
+const ProfilePage = lazy(() => import('./components/ProfilePage'));
+const AdminPage = lazy(() => import('./components/AdminPage'));
+const QuizAuthGate = lazy(() => import('./components/QuizAuthGate'));
+const WoodenFish = lazy(() => import('./components/WoodenFish'));
+const SpideyChibiMascot = lazy(() => import('./components/SpideyChibiMascot'));
+const ShinMascot = lazy(() => import('./components/ShinMascot'));
+const MoneyWingsMascot = lazy(() => import('./components/MoneyWingsMascot'));
+const DoraemonMascot = lazy(() => import('./components/DoraemonMascot'));
+const ThemeAmbientCanvas = lazy(() => import('./components/ThemeAmbientCanvas'));
 
-const KNOWLEDGE_GROUP_CONFIGS: Partial<Record<string, KnowledgeGroupConfig>> = {
-  mln111_full: {
-    courseLabel: 'MLN111',
-    groups: MLN111_KNOWLEDGE_GROUPS,
-    getGroupId: getMln111KnowledgeGroupId,
-    filterQuestions: getMln111QuestionsForGroup,
-  },
-  mln122_full: {
-    courseLabel: 'MLN122',
-    groups: MLN122_KNOWLEDGE_GROUPS,
-    getGroupId: getMln122KnowledgeGroupId,
-    filterQuestions: getMln122QuestionsForGroup,
-  },
-  hcm292_fullsrc: {
-    courseLabel: 'HCM202',
-    groups: HCM202_KNOWLEDGE_GROUPS,
-    getGroupId: getHcm202KnowledgeGroupId,
-    filterQuestions: getHcm202QuestionsForGroup,
-  },
-  hcm202_bakhi: {
-    courseLabel: 'HCM202',
-    groups: HCM202_KNOWLEDGE_GROUPS,
-    getGroupId: getHcm202KnowledgeGroupId,
-    filterQuestions: getHcm202QuestionsForGroup,
-  },
-  mkt209m_full: {
-    courseLabel: 'MKT209M',
-    groups: MKT209M_KNOWLEDGE_GROUPS,
-    getGroupId: getMkt209mKnowledgeGroupId,
-    filterQuestions: getMkt209mQuestionsForGroup,
-  },
-  mkt301_full: {
-    courseLabel: 'MKT301',
-    groups: MKT301_KNOWLEDGE_GROUPS,
-    getGroupId: getMkt301KnowledgeGroupId,
-    filterQuestions: getMkt301QuestionsForGroup,
-  },
-  ccm301_hoc_bao_pass: {
-    courseLabel: 'CCM301',
-    groups: CCM301_KNOWLEDGE_GROUPS,
-    getGroupId: getCcm301KnowledgeGroupId,
-    filterQuestions: getCcm301QuestionsForGroup,
-  },
-  bra301_quiz_ba_khi: {
-    courseLabel: 'BRA301',
-    groups: BRA301_KNOWLEDGE_GROUPS,
-    getGroupId: getBra301KnowledgeGroupId,
-    filterQuestions: getBra301QuestionsForGroup,
-  },
-  evn301_quiz_ba_khi: {
-    courseLabel: 'EVN301',
-    groups: EVN301_KNOWLEDGE_GROUPS,
-    getGroupId: getEvn301KnowledgeGroupId,
-    filterQuestions: getEvn301QuestionsForGroup,
-  },
-  vnc_quiz_ba_khi: {
-    courseLabel: 'VNC',
-    groups: VNC_KNOWLEDGE_GROUPS,
-    getGroupId: getVNCKnowledgeGroupId,
-    filterQuestions: getVNCQuestionsForGroup,
-  },
-  ssa_quiz_ba_khi: {
-    courseLabel: 'SSA101',
-    groups: SSA_KNOWLEDGE_GROUPS,
-    getGroupId: getSSAKnowledgeGroupId,
-    filterQuestions: getSSAQuestionsForGroup,
-  },
-  ssa2_quiz_ba_khi: {
-    courseLabel: 'SSA101',
-    groups: SSA2_KNOWLEDGE_GROUPS,
-    getGroupId: getSSA2KnowledgeGroupId,
-    filterQuestions: getSSA2QuestionsForGroup,
-  },
-  mmk_final_full: {
-    courseLabel: 'MMK101',
-    groups: MMK_KNOWLEDGE_GROUPS,
-    getGroupId: getMMKKnowledgeGroupId,
-    filterQuestions: getMMKQuestionsForGroup,
-  },
-  mmk2_quiz_ba_khi: {
-    courseLabel: 'MMK101',
-    groups: MMK2_KNOWLEDGE_GROUPS,
-    getGroupId: getMMK2KnowledgeGroupId,
-    filterQuestions: getMMK2QuestionsForGroup,
-  },
-  mco302_quiz_ba_khi: {
-    courseLabel: 'MCO302',
-    groups: MCO302_KNOWLEDGE_GROUPS,
-    getGroupId: getMco302KnowledgeGroupId,
-    filterQuestions: getMco302QuestionsForGroup,
-  },
-  vnr202_quiz_ba_khi: {
-    courseLabel: 'VNR202',
-    groups: VNR202_KNOWLEDGE_GROUPS,
-    getGroupId: getVnr202KnowledgeGroupId,
-    filterQuestions: getVnr202QuestionsForGroup,
-  },
-  mln131_quiz_ba_khi: {
-    courseLabel: 'MLN131',
-    groups: MLN131_KNOWLEDGE_GROUPS,
-    getGroupId: getMln131KnowledgeGroupId,
-    filterQuestions: getMln131QuestionsForGroup,
-  },
-  bcj201c_quiz_ba_khi: {
-    courseLabel: 'BCJ201c',
-    groups: BCJ201C_KNOWLEDGE_GROUPS,
-    getGroupId: getBcj201cKnowledgeGroupId,
-    filterQuestions: getBcj201cQuestionsForGroup,
-  },
-  pmg201c_quiz_ba_khi: {
-    courseLabel: 'PMG201c',
-    groups: PMG201C_KNOWLEDGE_GROUPS,
-    getGroupId: getPmg201cKnowledgeGroupId,
-    filterQuestions: getPmg201cQuestionsForGroup,
-  },
-};
+const ROUTE_FALLBACK = (
+  <div className="app-error-state" role="status" aria-live="polite">
+    <h3>Đang tải nội dung...</h3>
+    <p>Vui lòng đợi trong giây lát.</p>
+  </div>
+);
 
-function getKnowledgeGroupIdFromUrl(setId: string): string | null {
+function getKnowledgeGroupIdFromUrl(setId: string, config?: KnowledgeGroupConfig): string | null {
   const groupId = new URLSearchParams(window.location.search).get('group');
-  if (!groupId) return null;
-
-  const config = KNOWLEDGE_GROUP_CONFIGS[setId];
-  return config?.groups.some((group) => group.id === groupId) ? groupId : null;
+  if (!groupId || !hasKnowledgeGroups(setId)) return null;
+  if (!config) return groupId;
+  return config.groups.some((group) => group.id === groupId) ? groupId : null;
 }
 
 function isKnowledgeGroupPickerRequestedFromUrl(setId: string): boolean {
-  return Boolean(KNOWLEDGE_GROUP_CONFIGS[setId])
+  return hasKnowledgeGroups(setId)
     && new URLSearchParams(window.location.search).get('groupPicker') === 'true';
 }
 
@@ -341,6 +141,35 @@ export default function App() {
   );
   const [quizAttemptNonce, setQuizAttemptNonce] = useState<number>(0);
   const [loadedRawTexts, setLoadedRawTexts] = useState<Record<string, string>>({});
+  const [loadedKnowledgeGroups, setLoadedKnowledgeGroups] = useState<Record<string, KnowledgeGroupConfig>>({});
+  const [mlnResearchAnswerKeys, setMlnResearchAnswerKeys] = useState<Record<string, string[]> | null>(null);
+  const [isDecorationsReady, setIsDecorationsReady] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 1180 : true
+  );
+
+  // Defer ambient canvas & floating widgets until after first paint so FCP/LCP stay snappy
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(() => setIsDecorationsReady(true), { timeout: 450 });
+      return () => win.cancelIdleCallback?.(idleId);
+    }
+    const timerId = window.setTimeout(() => setIsDecorationsReady(true), 250);
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1181px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktopViewport(e.matches);
+    setIsDesktopViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Derive active course and quiz set from current route
   const activeCourse = useMemo(() => {
@@ -382,19 +211,59 @@ export default function App() {
     }
   }, [isAuthenticated, route.type, activeSet, loadedRawTexts]);
 
+  useEffect(() => {
+    if (route.type !== 'quiz' || !activeSet) return;
+    const setId = activeSet.id;
+    let cancelled = false;
+
+    if (hasKnowledgeGroups(setId) && !loadedKnowledgeGroups[setId]) {
+      loadKnowledgeGroupConfig(setId)
+        .then((config) => {
+          if (!cancelled && config) {
+            setLoadedKnowledgeGroups((prev) => ({ ...prev, [setId]: config }));
+          }
+        })
+        .catch((err) => {
+          console.error(`Lỗi tải nhóm kiến thức ${setId}:`, err);
+        });
+    }
+
+    if (isAuthenticated && MLN_RESEARCH_SET_IDS.has(setId) && !mlnResearchAnswerKeys) {
+      loadMlnResearchAnswerKeys()
+        .then((keys) => {
+          if (!cancelled) {
+            setMlnResearchAnswerKeys(keys);
+          }
+        })
+        .catch((err) => {
+          console.error('Lỗi tải đáp án nghiên cứu MLN:', err);
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [route.type, activeSet, isAuthenticated, loadedKnowledgeGroups, mlnResearchAnswerKeys]);
+
+  const knowledgeGroupConfig = activeSet
+    ? loadedKnowledgeGroups[activeSet.id] ?? getCachedKnowledgeGroupConfig(activeSet.id)
+    : undefined;
+
   const isLoadingActiveSetText = Boolean(
     isAuthenticated
     && route.type === 'quiz'
     && activeSet
-    && activeSet.kind !== 'image'
-    && !activeSet.rawText
-    && activeSet.loadRawText
-    && !(activeSet.id in loadedRawTexts)
+    && (
+      (
+        activeSet.kind !== 'image'
+        && !activeSet.rawText
+        && activeSet.loadRawText
+        && !(activeSet.id in loadedRawTexts)
+      )
+      || (hasKnowledgeGroups(activeSet.id) && !knowledgeGroupConfig)
+      || (MLN_RESEARCH_SET_IDS.has(activeSet.id) && !mlnResearchAnswerKeys)
+    )
   );
-
-  const knowledgeGroupConfig = activeSet
-    ? KNOWLEDGE_GROUP_CONFIGS[activeSet.id]
-    : undefined;
 
   const selectedKnowledgeGroupLabel = useMemo(() => {
     if (!knowledgeGroupId || !knowledgeGroupConfig) return null;
@@ -418,23 +287,22 @@ export default function App() {
   const effectiveQuizSetId = useMemo(() => {
     const baseSetId = activeSet?.id ?? (route.type === 'quiz' ? route.setId : undefined);
     if (!baseSetId) return undefined;
-    const groupConfig = KNOWLEDGE_GROUP_CONFIGS[baseSetId];
-    const resolvedGroupId = knowledgeGroupId ?? getKnowledgeGroupIdFromUrl(baseSetId);
-    return resolvedGroupId && groupConfig
+    const resolvedGroupId = knowledgeGroupId ?? getKnowledgeGroupIdFromUrl(baseSetId, knowledgeGroupConfig);
+    return resolvedGroupId && hasKnowledgeGroups(baseSetId)
       ? `${baseSetId}_group_${resolvedGroupId}`
       : baseSetId;
-  }, [activeSet, knowledgeGroupId, route]);
+  }, [activeSet, knowledgeGroupId, knowledgeGroupConfig, route]);
 
   useEffect(() => {
     const nextGroupId = route.type === 'quiz' && activeSet
-      ? getKnowledgeGroupIdFromUrl(activeSet.id)
+      ? getKnowledgeGroupIdFromUrl(activeSet.id, knowledgeGroupConfig)
       : null;
     const shouldOpenPicker = route.type === 'quiz' && activeSet
       ? isKnowledgeGroupPickerRequestedFromUrl(activeSet.id)
       : false;
     setKnowledgeGroupId(nextGroupId);
     setIsKnowledgeGroupPickerOpen(shouldOpenPicker);
-  }, [activeSet, route]);
+  }, [activeSet, knowledgeGroupConfig, route]);
 
   const parsedQuestions = useMemo(() => {
     if (!isAuthenticated) return [];
@@ -442,7 +310,7 @@ export default function App() {
       const effectiveRaw = activeSet.rawText || loadedRawTexts[activeSet.id] || '';
       if (!effectiveRaw) return [];
       const parsed = parseQuizText(effectiveRaw, activeSet.questionIds);
-      const researchedAnswers = MLN_RESEARCH_ANSWER_KEYS[activeSet.id];
+      const researchedAnswers = mlnResearchAnswerKeys?.[activeSet.id];
 
       if (!researchedAnswers) return parsed;
 
@@ -454,7 +322,7 @@ export default function App() {
       });
     }
     return [];
-  }, [activeSet, isAuthenticated, loadedRawTexts]);
+  }, [activeSet, isAuthenticated, loadedRawTexts, mlnResearchAnswerKeys]);
 
   const knowledgeGroupQuestions = useMemo(() => {
     if (!knowledgeGroupId || !knowledgeGroupConfig) return parsedQuestions;
@@ -584,9 +452,9 @@ export default function App() {
   const handleRetry = () => {
     const baseSetId = activeSet?.id ?? (route.type === 'quiz' ? route.setId : undefined);
     const activeGroupId =
-      knowledgeGroupId ?? (baseSetId ? getKnowledgeGroupIdFromUrl(baseSetId) : null);
+      knowledgeGroupId ?? (baseSetId ? getKnowledgeGroupIdFromUrl(baseSetId, knowledgeGroupConfig) : null);
     const targetSetId = baseSetId
-      ? activeGroupId && KNOWLEDGE_GROUP_CONFIGS[baseSetId]
+      ? activeGroupId && hasKnowledgeGroups(baseSetId)
         ? `${baseSetId}_group_${activeGroupId}`
         : baseSetId
       : undefined;
@@ -657,6 +525,7 @@ export default function App() {
       data-doraemon-scene={doraemonScene}
     >
       <main className="app-main">
+        <Suspense fallback={ROUTE_FALLBACK}>
         {/* 1. Màn hình danh sách môn học */}
         {route.type === 'course_list' && (
           <CourseSelector
@@ -855,44 +724,62 @@ export default function App() {
             <p>Hệ thống đang đồng bộ và gộp tiến độ học tập của bạn. Vui lòng đợi trong giây lát.</p>
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* Modal tạo môn học mới */}
-      <CreateCourseModal
-        isOpen={isCreateCourseOpen}
-        onClose={() => setIsCreateCourseOpen(false)}
-        onCreateCourse={handleCreateCourse}
-      />
+      {isCreateCourseOpen && (
+        <Suspense fallback={null}>
+          <CreateCourseModal
+            isOpen={isCreateCourseOpen}
+            onClose={() => setIsCreateCourseOpen(false)}
+            onCreateCourse={handleCreateCourse}
+          />
+        </Suspense>
+      )}
 
-      {/* Ambient WebGL / Interactive Particle & Cursor Layer */}
-      <ThemeAmbientCanvas theme={theme} />
+      {/* Ambient Interactive Particle & Cursor Layer (desktop pointer viewports only, deferred until idle) */}
+      {isDecorationsReady && isDesktopViewport && mouseEffectsEnabled && (
+        <Suspense fallback={null}>
+          <ThemeAmbientCanvas theme={theme} />
+        </Suspense>
+      )}
 
-      {/* Floating Chibi Spidey Đu Tơ (Home / Library / Stats / Course Detail — quiz screen renders its own reactive sidebar Chibi) */}
-      {theme === 'spidey-night' &&
+      {/* Floating Mascots (desktop > 1180px only, deferred until idle) */}
+      {isDecorationsReady && isDesktopViewport && theme === 'spidey-night' &&
         !(isAuthenticated && route.type === 'quiz' && !isLoadingActiveSetText && !isResultView && activeSet && activeSet.kind !== 'image' && !isKnowledgeGroupPickerOpen) && (
-          <SpideyChibiMascot variant="floating" mouseEffectsEnabled={mouseEffectsEnabled} />
+          <Suspense fallback={null}>
+            <SpideyChibiMascot variant="floating" mouseEffectsEnabled={mouseEffectsEnabled} />
+          </Suspense>
         )}
 
-      {/* Floating Sticker Bé Shin (Home / Library / Stats / Course Detail — quiz screen renders its own reactive sidebar Shin) */}
-      {theme === 'shin-kasukabe' &&
+      {isDecorationsReady && isDesktopViewport && theme === 'shin-kasukabe' &&
         !(isAuthenticated && route.type === 'quiz' && !isLoadingActiveSetText && !isResultView && activeSet && activeSet.kind !== 'image' && !isKnowledgeGroupPickerOpen) && (
-          <ShinMascot variant="floating" scene={shinScene} mouseEffectsEnabled={mouseEffectsEnabled} />
+          <Suspense fallback={null}>
+            <ShinMascot variant="floating" scene={shinScene} mouseEffectsEnabled={mouseEffectsEnabled} />
+          </Suspense>
         )}
 
-      {/* Floating Mascot Cọc Đô Có Cánh (Home / Library / Stats / Course Detail — quiz screen renders its own reactive sidebar Mascot) */}
-      {theme === 'billionaire-vault' &&
+      {isDecorationsReady && isDesktopViewport && theme === 'billionaire-vault' &&
         !(isAuthenticated && route.type === 'quiz' && !isLoadingActiveSetText && !isResultView && activeSet && activeSet.kind !== 'image' && !isKnowledgeGroupPickerOpen) && (
-          <MoneyWingsMascot variant="floating" finish={moneyFinish} mouseEffectsEnabled={mouseEffectsEnabled} />
+          <Suspense fallback={null}>
+            <MoneyWingsMascot variant="floating" finish={moneyFinish} mouseEffectsEnabled={mouseEffectsEnabled} />
+          </Suspense>
         )}
 
-      {/* Floating Mascot Doraemon (Home / Library / Stats / Course Detail — quiz screen renders its own reactive sidebar Doraemon) */}
-      {theme === 'doraemon-gadget' &&
+      {isDecorationsReady && isDesktopViewport && theme === 'doraemon-gadget' &&
         !(isAuthenticated && route.type === 'quiz' && !isLoadingActiveSetText && !isResultView && activeSet && activeSet.kind !== 'image' && !isKnowledgeGroupPickerOpen) && (
-          <DoraemonMascot variant="floating" scene={doraemonScene} mouseEffectsEnabled={mouseEffectsEnabled} />
+          <Suspense fallback={null}>
+            <DoraemonMascot variant="floating" scene={doraemonScene} mouseEffectsEnabled={mouseEffectsEnabled} />
+          </Suspense>
         )}
 
-      {/* Widget Gõ Mõ Tịnh Tâm / Nút Bắn Tơ Spidey */}
-      <WoodenFish />
+      {/* Widget Gõ Mõ Tịnh Tâm / Nút Bắn Tơ Spidey (deferred until idle) */}
+      {isDecorationsReady && (
+        <Suspense fallback={null}>
+          <WoodenFish />
+        </Suspense>
+      )}
     </div>
   );
 }

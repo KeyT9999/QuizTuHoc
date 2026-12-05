@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import doraemonWinkImg from '../assets/doraemon_wink.png';
-import doraemonPeekImg from '../assets/doraemon_peek.png';
+import doraemonWinkImg from '../assets/doraemon_wink.webp';
+import doraemonPeekImg from '../assets/doraemon_peek.webp';
 import { playDoraemonBellSound, playDoraemonGadgetSound } from '../utils/soundEffects';
 import type { DoraemonSceneId } from '../utils/studyStats';
 
@@ -179,6 +179,8 @@ export default function DoraemonMascot({
             src={usePeekSprite ? doraemonPeekImg : doraemonWinkImg}
             alt="Doraemon"
             className={`doraemon-mascot-img ${usePeekSprite ? 'is-peek' : 'is-wink'}`}
+            loading="lazy"
+            decoding="async"
             draggable={false}
           />
           {clickBurst > 0 && (
@@ -215,6 +217,8 @@ export default function DoraemonMascot({
           src={usePeekSprite ? doraemonPeekImg : doraemonWinkImg}
           alt="Doraemon đồng hành"
           className={`doraemon-mascot-img ${usePeekSprite ? 'is-peek' : 'is-wink'}`}
+          loading="lazy"
+          decoding="async"
           draggable={false}
         />
 

@@ -1,22 +1,20 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useDeferredValue, useTransition, useRef, lazy, Suspense } from 'react';
 import type { Course } from '../data/courses';
 import type { QuizSetInfo } from '../data/quizSets';
 import type { FlashcardSet } from '../data/flashcardData';
 import {
-  calculateCourseProgress,
   getFlashcardProgress,
-  getQuizSetProgress,
+  getQuizSetProgressFromMap,
   loadRecentCourseIds,
+  readMasteredStorageMap,
 } from '../utils/courseStorage';
 import type { HomeNavTab } from '../utils/router';
 import PassedBadge from './PassedBadge';
 import UserAccountMenu from './UserAccountMenu';
 import AnnouncementBanner from './AnnouncementBanner';
 import HomeBentoHub from './HomeBentoHub';
-import StatsDashboard from './StatsDashboard';
 import { PROGRESS_SYNCED_EVENT } from '../utils/studyProgressEvents';
 import { useTheme } from '../context/ThemeContext';
-import ThemeHero3DDiorama from './ThemeHero3DDiorama';
 import {
   COURSE_CATEGORIES,
   CATEGORY_META_MAP,
@@ -26,6 +24,32 @@ import {
   type MajorCategoryKey,
 } from '../utils/courseCategories';
 import './CourseSelector.css';
+
+const StatsDashboard = lazy(() => import('./StatsDashboard'));
+const ThemeHero3DDiorama = lazy(() => import('./ThemeHero3DDiorama'));
+
+const INITIAL_LIBRARY_BATCH = 24;
+const LIBRARY_BATCH_STEP = 24;
+
+function formatViNumber(value: number): string {
+  return String(Math.max(0, Math.round(value))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+interface CourseProgressSummary {
+  totalSets: number;
+  totalQuestions: number;
+  masteredQuestions: number;
+  percent: number;
+  isPassed: boolean;
+}
+
+const EMPTY_COURSE_PROGRESS: CourseProgressSummary = {
+  totalSets: 0,
+  totalQuestions: 0,
+  masteredQuestions: 0,
+  percent: 0,
+  isPassed: false,
+};
 
 interface CourseSelectorProps {
   courses: Course[];
@@ -424,6 +448,305 @@ function getHomeHeroDetails(theme: string) {
   }
 }
 
+interface SubjectCardProps {
+  course: Course;
+  compact: boolean;
+  theme: string;
+  mouseEffectsEnabled: boolean;
+  progress: CourseProgressSummary;
+  flashcardSet?: FlashcardSet;
+  onSelectCourse: (course: Course) => void;
+  onSelectFlashcard: (fcSet: FlashcardSet) => void;
+  onDeleteCourse: (e: React.MouseEvent, course: Course) => void;
+}
+
+const SubjectCard = React.memo(function SubjectCard({
+  course,
+  compact,
+  theme,
+  mouseEffectsEnabled,
+  progress,
+  flashcardSet,
+  onSelectCourse,
+  onSelectFlashcard,
+  onDeleteCourse,
+}: SubjectCardProps) {
+  const courseTheme = getCourseTheme(course, theme);
+  const courseCategories = getCourseCategories(course);
+
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!mouseEffectsEnabled) return;
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4.2;
+    const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4.2;
+    el.style.setProperty('--mouse-x', `${x}px`);
+    el.style.setProperty('--mouse-y', `${y}px`);
+    el.style.setProperty('--card-rx', `${rx.toFixed(2)}deg`);
+    el.style.setProperty('--card-ry', `${ry.toFixed(2)}deg`);
+  };
+
+  const handleCardPointerLeave = (e: React.MouseEvent<HTMLElement>) => {
+    if (!mouseEffectsEnabled) return;
+    const el = e.currentTarget;
+    el.style.setProperty('--card-rx', '0deg');
+    el.style.setProperty('--card-ry', '0deg');
+  };
+
+  const TitleTag = compact ? 'h3' : 'h2';
+  const courseHref = getCourseHref(course);
+
+  if (course.id === 'flashcard' && flashcardSet) {
+    const total = progress.totalQuestions;
+    const known = progress.masteredQuestions;
+    const percent = progress.percent;
+    const isPassed = progress.isPassed;
+
+    return (
+      <article
+        className={`subject-card ${compact ? 'subject-card--compact' : ''}`}
+        style={{
+          '--subj-primary': courseTheme.primary,
+          '--subj-soft': courseTheme.soft,
+          '--subj-border': courseTheme.border,
+          '--subj-hover-shadow': courseTheme.hoverShadow,
+        } as React.CSSProperties}
+        onMouseMove={mouseEffectsEnabled ? handleCardPointerMove : undefined}
+        onMouseLeave={mouseEffectsEnabled ? handleCardPointerLeave : undefined}
+      >
+        <div className="subject-card-header">
+          <div className="subject-icon-box">
+            {renderSubjectIcon(courseTheme.icon)}
+          </div>
+
+          <div className="subject-info-body">
+            <div className="subject-pill-row">
+              <span className="subject-code-badge">🔄 Thẻ ghi nhớ</span>
+            </div>
+            <TitleTag className="subject-code-title">
+              <a
+                href="/flashcards"
+                className="subject-card-title-link"
+                aria-label={`FLASHCARD — ${course.name}`}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onSelectFlashcard(flashcardSet);
+                  }
+                }}
+              >
+                FLASHCARD
+              </a>
+            </TitleTag>
+            <p className="subject-name-text">{course.name}</p>
+            {!compact && <p className="subject-desc-text">{course.description}</p>}
+          </div>
+
+          <div className="subject-top-actions">
+            <PassedBadge isPassed={isPassed} />
+            <span className="subject-open-arrow" aria-hidden="true">↗</span>
+          </div>
+        </div>
+
+        <div className="subject-progress-section">
+          <div className="subject-progress-header">
+            <span className="subject-progress-label">Tiến độ ôn tập</span>
+            <span className="subject-progress-percent">{percent}%</span>
+          </div>
+          <div className="subject-progress-track">
+            <div className="subject-progress-bar" style={{ width: `${percent}%` }} />
+          </div>
+        </div>
+
+        <div className="subject-card-footer">
+          <div className="subject-stats-row">
+            <div className="subject-stat-item">
+              <div className="subject-stat-icon-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <rect x="2" y="7" width="16" height="14" rx="2" />
+                  <path d="M6 3h12a2 2 0 0 1 2 2v12" />
+                </svg>
+              </div>
+              <div className="subject-stat-text">
+                <span className="subject-stat-value">{total}</span>
+                <span className="subject-stat-label">Thuật ngữ</span>
+              </div>
+            </div>
+
+            <div className="subject-stat-item">
+              <div className="subject-stat-icon-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <div className="subject-stat-text">
+                <span className="subject-stat-value">{known}</span>
+                <span className="subject-stat-label">Đã thuộc</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="/flashcards"
+            className="subject-cta-btn"
+            tabIndex={-1}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isPlainLeftClick(e)) {
+                e.preventDefault();
+                onSelectFlashcard(flashcardSet);
+              }
+            }}
+          >
+            <span>{known > 0 ? 'Tiếp tục học' : 'Lật thẻ ngay'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article
+      className={`subject-card ${compact ? 'subject-card--compact' : ''}`}
+      style={{
+        '--subj-primary': courseTheme.primary,
+        '--subj-soft': courseTheme.soft,
+        '--subj-border': courseTheme.border,
+        '--subj-hover-shadow': courseTheme.hoverShadow,
+      } as React.CSSProperties}
+      onMouseMove={mouseEffectsEnabled ? handleCardPointerMove : undefined}
+      onMouseLeave={mouseEffectsEnabled ? handleCardPointerLeave : undefined}
+    >
+      <div className="subject-card-header">
+        <div className="subject-icon-box">
+          {renderSubjectIcon(courseTheme.icon)}
+        </div>
+
+        <div className="subject-info-body">
+          <div className="subject-pill-row">
+            <span className="subject-code-badge">Môn {course.code}</span>
+            {courseCategories.map((catKey) => {
+              const cm = CATEGORY_META_MAP[catKey];
+              return (
+                <span
+                  key={catKey}
+                  className="subject-major-tag"
+                  style={
+                    {
+                      '--tag-color': cm.primary,
+                      '--tag-bg': cm.soft,
+                      '--tag-border': cm.border,
+                    } as React.CSSProperties
+                  }
+                >
+                  {cm.shortLabel}
+                </span>
+              );
+            })}
+            {course.isCustom && (
+              <span className="subject-custom-tag">Tự tạo</span>
+            )}
+          </div>
+          <TitleTag className="subject-code-title">
+            <a
+              href={courseHref}
+              className="subject-card-title-link"
+              aria-label={`${course.code} — ${course.name}`}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onSelectCourse(course);
+                }
+              }}
+            >
+              {course.code}
+            </a>
+          </TitleTag>
+          <p className="subject-name-text">{course.name}</p>
+          {!compact && <p className="subject-desc-text">{course.description}</p>}
+        </div>
+
+        <div className="subject-top-actions">
+          <PassedBadge isPassed={progress.isPassed} />
+
+          {course.isCustom && (
+            <button
+              type="button"
+              className="subject-delete-btn"
+              title="Xóa môn học này"
+              onClick={(e) => onDeleteCourse(e, course)}
+            >
+              🗑️
+            </button>
+          )}
+
+          <span className="subject-open-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+
+      <div className="subject-progress-section">
+        <div className="subject-progress-header">
+          <span className="subject-progress-label">Tiến độ ôn tập</span>
+          <span className="subject-progress-percent">{progress.percent}%</span>
+        </div>
+        <div className="subject-progress-track">
+          <div className="subject-progress-bar" style={{ width: `${progress.percent}%` }} />
+        </div>
+      </div>
+
+      <div className="subject-card-footer">
+        <div className="subject-stats-row">
+          <div className="subject-stat-item">
+            <div className="subject-stat-icon-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <div className="subject-stat-text">
+              <span className="subject-stat-value">{progress.totalSets}</span>
+              <span className="subject-stat-label">Bộ đề</span>
+            </div>
+          </div>
+
+          <div className="subject-stat-item">
+            <div className="subject-stat-icon-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div className="subject-stat-text">
+              <span className="subject-stat-value">{progress.totalQuestions}</span>
+              <span className="subject-stat-label">Câu hỏi</span>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={courseHref}
+          className="subject-cta-btn"
+          tabIndex={-1}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (isPlainLeftClick(e)) {
+              e.preventDefault();
+              onSelectCourse(course);
+            }
+          }}
+        >
+          <span>Xem bộ đề ({progress.totalSets})</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  );
+});
+
 export default function CourseSelector({
   courses,
   quizSets,
@@ -459,6 +782,115 @@ export default function CourseSelector({
   const [homeSubFilter, setHomeSubFilter] = useState<'all' | 'studying' | 'passed' | 'recent'>('all');
   const [homeQuickSearch, setHomeQuickSearch] = useState('');
   const [syncTick, setSyncTick] = useState(0);
+  const [visibleLibraryCount, setVisibleLibraryCount] = useState(INITIAL_LIBRARY_BATCH);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const deferredHomeQuickSearch = useDeferredValue(homeQuickSearch);
+  const [, startTransition] = useTransition();
+  const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [isWideHeroViewport, setIsWideHeroViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 960 : false
+  );
+  const [isHero3DActivated, setIsHero3DActivated] = useState(false);
+  const initialThemeRef = useRef(theme);
+
+  // Only load Three.js WebGL diorama on desktop (> 960px) on explicit hero interaction or theme switch
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 961px)');
+    const onChange = (e: MediaQueryListEvent) => setIsWideHeroViewport(e.matches);
+    setIsWideHeroViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (isWideHeroViewport && theme !== initialThemeRef.current && !isHero3DActivated) {
+      setIsHero3DActivated(true);
+    }
+  }, [isWideHeroViewport, theme, isHero3DActivated]);
+
+  const activateHero3D = useCallback(() => {
+    if (isWideHeroViewport) {
+      setIsHero3DActivated(true);
+    }
+  }, [isWideHeroViewport]);
+
+  const renderHeroStageFallback = (height: number) => (
+    <div
+      className={`home-hero-3d-placeholder theme-hero-emblem--${theme}`}
+      style={{ height }}
+      role="button"
+      tabIndex={0}
+      aria-label="Kích hoạt mô hình 3D tương tác"
+      onClick={activateHero3D}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') activateHero3D();
+      }}
+    >
+      <div className="home-hero-emblem-aura" aria-hidden="true" />
+      {theme === 'hon-viet' ? (
+        <svg
+          className="home-hero-emblem-svg"
+          width="156"
+          height="156"
+          viewBox="0 0 160 160"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="keytDrumBronze" cx="50%" cy="46%" r="54%">
+              <stop offset="0%" stopColor="#fde047" />
+              <stop offset="42%" stopColor="#d97706" />
+              <stop offset="82%" stopColor="#92400e" />
+              <stop offset="100%" stopColor="#581c0c" />
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="68" fill="url(#keytDrumBronze)" stroke="#fef08a" strokeWidth="2.5" />
+          <circle cx="80" cy="80" r="56" stroke="#fde68a" strokeWidth="1.4" strokeDasharray="4 4" opacity="0.85" />
+          <circle cx="80" cy="80" r="43" stroke="#fef08a" strokeWidth="1.6" opacity="0.9" />
+          <circle cx="80" cy="80" r="28" stroke="#fde68a" strokeWidth="1.4" opacity="0.85" />
+          <polygon
+            points="80,56 84,71 97,63 89,76 104,80 89,84 97,97 84,89 80,104 76,89 63,97 71,84 56,80 71,76 63,63 76,71"
+            fill="#fef08a"
+          />
+          <circle cx="80" cy="80" r="8" fill="#b91c1c" stroke="#fef08a" strokeWidth="1.5" />
+        </svg>
+      ) : (
+        <svg
+          className="home-hero-emblem-svg"
+          width="138"
+          height="138"
+          viewBox="0 0 140 140"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="keytHeroCrystalA" x1="20" y1="12" x2="120" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#6366f1" />
+              <stop offset="52%" stopColor="#3b82f6" />
+              <stop offset="100%" stopColor="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="keytHeroCrystalB" x1="70" y1="16" x2="70" y2="124" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#c7d2fe" stopOpacity="0.18" />
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="70" r="56" stroke="url(#keytHeroCrystalA)" strokeWidth="1.5" strokeDasharray="5 6" opacity="0.55" />
+          <ellipse cx="70" cy="70" rx="60" ry="24" transform="rotate(-24 70 70)" stroke="url(#keytHeroCrystalA)" strokeWidth="1.8" opacity="0.65" />
+          <polygon points="70,18 110,56 70,122 30,56" fill="url(#keytHeroCrystalA)" opacity="0.92" />
+          <polygon points="70,18 110,56 70,66" fill="url(#keytHeroCrystalB)" opacity="0.55" />
+          <polygon points="70,18 30,56 70,66" fill="#ffffff" opacity="0.34" />
+          <circle cx="114" cy="36" r="4.5" fill="#06b6d4" />
+          <circle cx="28" cy="96" r="3.5" fill="#6366f1" />
+        </svg>
+      )}
+      <span className="theme-diorama-interactive-hint">
+        {theme === 'hon-viet'
+          ? '🥁 Di chuột hoặc chạm để xoay Trống Đồng 3D'
+          : '✨ Di chuột hoặc chạm để xoay Khối Pha Lê 3D'}
+      </span>
+    </div>
+  );
 
   useEffect(() => {
     const handleProgressSynced = () => setSyncTick((prev) => prev + 1);
@@ -518,11 +950,14 @@ export default function CourseSelector({
   };
 
   const openLibraryWithCategory = (cat: CourseCategory) => {
-    setSelectedCategory(cat);
+    startTransition(() => {
+      setSelectedCategory(cat);
+      setVisibleLibraryCount(INITIAL_LIBRARY_BATCH);
+    });
     switchTab('library');
   };
 
-  const handleDeleteCourse = (e: React.MouseEvent, course: Course) => {
+  const handleDeleteCourse = useCallback((e: React.MouseEvent, course: Course) => {
     e.stopPropagation();
     const confirmed = window.confirm(
       `Bạn có chắc chắn muốn xóa môn học "${course.name}" (${course.code}) cùng toàn bộ các đề thi tự tạo thuộc môn này không?`
@@ -530,7 +965,7 @@ export default function CourseSelector({
     if (confirmed) {
       onDeleteCourse(course.id);
     }
-  };
+  }, [onDeleteCourse]);
 
   // Đếm số lượng môn học thuộc từng khối ngành (bao gồm các môn học chung 2-3 ngành)
   const categoryCounts = useMemo(() => {
@@ -552,7 +987,7 @@ export default function CourseSelector({
     return counts;
   }, [courses]);
 
-  // Tổng hợp dữ liệu thống kê học tập & tiến độ cho cả Trang chủ và Thống kê
+  // Tổng hợp dữ liệu thống kê học tập & tiến độ cho cả Trang chủ và Thống kê (O(C + S) single pass)
   const studyStats = useMemo(() => {
     void syncTick;
     const recentIds = loadRecentCourseIds();
@@ -561,10 +996,67 @@ export default function CourseSelector({
       courseMap.set(c.id, c);
     }
 
-    const courseProgressMap = new Map<
+    // Single pass over quizSets using one localStorage scan (zero per-set IPC calls)
+    const masteredMap = readMasteredStorageMap();
+    const courseAggMap = new Map<
       string,
-      { totalSets: number; totalQuestions: number; masteredQuestions: number; percent: number; isPassed: boolean }
+      { totalSets: number; totalQuestions: number; masteredQuestions: number }
     >();
+    let totalQuestions = 0;
+    let totalMastered = 0;
+    const startedSets: Array<{
+      set: QuizSetInfo;
+      course: Course | undefined;
+      total: number;
+      mastered: number;
+      percent: number;
+    }> = [];
+    const completedSets: QuizSetInfo[] = [];
+
+    for (const set of quizSets) {
+      const prog = getQuizSetProgressFromMap(set, masteredMap);
+      totalQuestions += prog.total;
+      totalMastered += prog.mastered;
+
+      if (set.courseId) {
+        const agg = courseAggMap.get(set.courseId);
+        if (agg) {
+          agg.totalSets += 1;
+          agg.totalQuestions += prog.total;
+          agg.masteredQuestions += prog.mastered;
+        } else {
+          courseAggMap.set(set.courseId, {
+            totalSets: 1,
+            totalQuestions: prog.total,
+            masteredQuestions: prog.mastered,
+          });
+        }
+      }
+
+      if (prog.mastered > 0) {
+        startedSets.push({
+          set,
+          course: set.courseId ? courseMap.get(set.courseId) : undefined,
+          total: prog.total,
+          mastered: prog.mastered,
+          percent: prog.percent,
+        });
+      }
+      if (prog.total > 0 && prog.percent >= 100) {
+        completedSets.push(set);
+      }
+    }
+
+    startedSets.sort((a, b) => {
+      if (b.percent !== a.percent) return b.percent - a.percent;
+      return b.mastered - a.mastered;
+    });
+
+    const fcProg = flashcardSets.length > 0
+      ? getFlashcardProgress(flashcardSets[0])
+      : { total: 0, known: 0, percent: 0 };
+
+    const courseProgressMap = new Map<string, CourseProgressSummary>();
 
     const studiedCourses: Course[] = [];
     const inProgressCourses: Course[] = [];
@@ -572,7 +1064,6 @@ export default function CourseSelector({
 
     for (const course of courses) {
       if (course.id === 'flashcard' && flashcardSets.length > 0) {
-        const fcProg = getFlashcardProgress(flashcardSets[0]);
         const isPassed = (course as any).isPassed === true || fcProg.percent >= 100;
         courseProgressMap.set(course.id, {
           totalSets: 1,
@@ -589,13 +1080,23 @@ export default function CourseSelector({
         continue;
       }
 
-      const prog = calculateCourseProgress(course.id, quizSets);
-      const isPassed = (course as any).isPassed === true || (prog.totalQuestions > 0 && prog.percent >= 100);
-      courseProgressMap.set(course.id, { ...prog, isPassed });
+      const agg = courseAggMap.get(course.id);
+      const cTotalSets = agg?.totalSets ?? 0;
+      const cTotalQuestions = agg?.totalQuestions ?? 0;
+      const cMasteredQuestions = agg?.masteredQuestions ?? 0;
+      const cPercent = cTotalQuestions > 0 ? Math.round((cMasteredQuestions / cTotalQuestions) * 100) : 0;
+      const isPassed = (course as any).isPassed === true || (cTotalQuestions > 0 && cPercent >= 100);
+      courseProgressMap.set(course.id, {
+        totalSets: cTotalSets,
+        totalQuestions: cTotalQuestions,
+        masteredQuestions: cMasteredQuestions,
+        percent: cPercent,
+        isPassed,
+      });
 
-      if (prog.masteredQuestions > 0 || prog.percent > 0) {
+      if (cMasteredQuestions > 0 || cPercent > 0) {
         studiedCourses.push(course);
-        if (prog.percent < 100) {
+        if (cPercent < 100) {
           inProgressCourses.push(course);
         }
       }
@@ -640,52 +1141,12 @@ export default function CourseSelector({
       })
       .slice(0, 9);
 
-    // Thống kê trên toàn bộ các bộ đề (Quiz Sets)
-    let totalQuestions = 0;
-    let totalMastered = 0;
-    const startedSets: Array<{
-      set: QuizSetInfo;
-      course: Course | undefined;
-      total: number;
-      mastered: number;
-      percent: number;
-    }> = [];
-    const completedSets: QuizSetInfo[] = [];
-
-    for (const set of quizSets) {
-      const prog = getQuizSetProgress(set);
-      totalQuestions += prog.total;
-      totalMastered += prog.mastered;
-      if (prog.mastered > 0) {
-        startedSets.push({
-          set,
-          course: set.courseId ? courseMap.get(set.courseId) : undefined,
-          total: prog.total,
-          mastered: prog.mastered,
-          percent: prog.percent,
-        });
-      }
-      if (prog.total > 0 && prog.percent >= 100) {
-        completedSets.push(set);
-      }
-    }
-
-    startedSets.sort((a, b) => {
-      if (b.percent !== a.percent) return b.percent - a.percent;
-      return b.mastered - a.mastered;
-    });
-
     const overallPercent = totalQuestions > 0 ? Math.round((totalMastered / totalQuestions) * 100) : 0;
 
     let studiedCoursesTotalQuestions = 0;
     for (const c of studiedCourses) {
       studiedCoursesTotalQuestions += courseProgressMap.get(c.id)?.totalQuestions ?? 0;
     }
-
-    // Flashcard stats
-    const fcProg = flashcardSets.length > 0
-      ? getFlashcardProgress(flashcardSets[0])
-      : { total: 0, known: 0, percent: 0 };
 
     // Thống kê theo 7 khối ngành FPTU
     const majorKeys: MajorCategoryKey[] = [
@@ -753,9 +1214,9 @@ export default function CourseSelector({
     };
   }, [courses, quizSets, flashcardSets, syncTick]);
 
-  // Compute filtered & sorted courses for Library tab
+  // Compute filtered & sorted courses for Library tab (uses deferred query to keep typing instant)
   const displayedCourses = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredSearchQuery.trim().toLowerCase();
 
     // 1. Filter by search & category
     let list = courses.filter((course) => {
@@ -791,7 +1252,40 @@ export default function CourseSelector({
     }
 
     return list;
-  }, [courses, searchQuery, selectedCategory, sortOrder, studyStats.courseProgressMap]);
+  }, [courses, deferredSearchQuery, selectedCategory, sortOrder, studyStats.courseProgressMap]);
+
+  // Reset progressive batch size whenever library filter/sort/search changes
+  useEffect(() => {
+    setVisibleLibraryCount(INITIAL_LIBRARY_BATCH);
+  }, [deferredSearchQuery, selectedCategory, sortOrder]);
+
+  const visibleDisplayedCourses = useMemo(
+    () => displayedCourses.slice(0, visibleLibraryCount),
+    [displayedCourses, visibleLibraryCount]
+  );
+  const hasMoreLibraryCourses = visibleLibraryCount < displayedCourses.length;
+
+  // Progressively load next batch of subject cards as user scrolls near bottom
+  useEffect(() => {
+    if (activeTab !== 'library' || !hasMoreLibraryCourses) return;
+    const sentinel = loadMoreSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startTransition(() => {
+            setVisibleLibraryCount((prev) =>
+              Math.min(prev + LIBRARY_BATCH_STEP, displayedCourses.length)
+            );
+          });
+        }
+      },
+      { rootMargin: '100px 0px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [activeTab, hasMoreLibraryCourses, displayedCourses.length, startTransition]);
 
   // Danh sách môn hiển thị ở khu vực "Đang học & Gần đây" trên Trang chủ
   const homeActiveList = useMemo(() => {
@@ -802,7 +1296,7 @@ export default function CourseSelector({
   }, [homeSubFilter, studyStats]);
 
   const homeQuickMatches = useMemo(() => {
-    const q = homeQuickSearch.trim().toLowerCase();
+    const q = deferredHomeQuickSearch.trim().toLowerCase();
     if (!q) return [];
     return courses
       .filter(
@@ -812,7 +1306,7 @@ export default function CourseSelector({
           c.id.toLowerCase().includes(q)
       )
       .slice(0, 6);
-  }, [courses, homeQuickSearch]);
+  }, [courses, deferredHomeQuickSearch]);
 
   const hotShortcutCourses = useMemo(() => {
     const codes = ['MLN111', 'HCM202', 'PMG201c', 'SWD392', 'SDN302'];
@@ -821,288 +1315,20 @@ export default function CourseSelector({
       .filter((c): c is Course => Boolean(c));
   }, [courses]);
 
-  // Hàm render 1 thẻ môn học (dùng chung cho cả Trang chủ và Thư viện)
-  const renderCourseCard = (course: Course, compact = false) => {
-    const courseTheme = getCourseTheme(course, theme);
-    const courseCategories = getCourseCategories(course);
-
-    const handleCardPointerMove = (e: React.MouseEvent<HTMLElement>) => {
-      if (!mouseEffectsEnabled) return;
-      const el = e.currentTarget;
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4.2;
-      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4.2;
-      el.style.setProperty('--mouse-x', `${x}px`);
-      el.style.setProperty('--mouse-y', `${y}px`);
-      el.style.setProperty('--card-rx', `${rx.toFixed(2)}deg`);
-      el.style.setProperty('--card-ry', `${ry.toFixed(2)}deg`);
-    };
-
-    const handleCardPointerLeave = (e: React.MouseEvent<HTMLElement>) => {
-      const el = e.currentTarget;
-      el.style.setProperty('--card-rx', '0deg');
-      el.style.setProperty('--card-ry', '0deg');
-    };
-
-    const TitleTag = compact ? 'h3' : 'h2';
-    const courseHref = getCourseHref(course);
-
-    // 1. Flashcard Course
-    if (course.id === 'flashcard' && flashcardSets.length > 0) {
-      const fcSet = flashcardSets[0];
-      const { total, known, percent } = getFlashcardProgress(fcSet);
-      const isPassed = (course as any).isPassed === true || percent >= 100;
-
-      return (
-        <article
-          key={course.id}
-          className={`subject-card ${compact ? 'subject-card--compact' : ''}`}
-          style={{
-            '--subj-primary': courseTheme.primary,
-            '--subj-soft': courseTheme.soft,
-            '--subj-border': courseTheme.border,
-            '--subj-hover-shadow': courseTheme.hoverShadow,
-          } as React.CSSProperties}
-          onMouseMove={handleCardPointerMove}
-          onMouseLeave={handleCardPointerLeave}
-        >
-          <div className="subject-card-header">
-            <div className="subject-icon-box">
-              {renderSubjectIcon(courseTheme.icon)}
-            </div>
-
-            <div className="subject-info-body">
-              <div className="subject-pill-row">
-                <span className="subject-code-badge">🔄 Thẻ ghi nhớ</span>
-              </div>
-              <TitleTag className="subject-code-title">
-                <a
-                  href="/flashcards"
-                  className="subject-card-title-link"
-                  aria-label={`FLASHCARD — ${course.name}`}
-                  onClick={(e) => {
-                    if (isPlainLeftClick(e)) {
-                      e.preventDefault();
-                      onSelectFlashcard(fcSet);
-                    }
-                  }}
-                >
-                  FLASHCARD
-                </a>
-              </TitleTag>
-              <p className="subject-name-text">{course.name}</p>
-              {!compact && <p className="subject-desc-text">{course.description}</p>}
-            </div>
-
-            <div className="subject-top-actions">
-              <PassedBadge isPassed={isPassed} />
-              <span className="subject-open-arrow" aria-hidden="true">↗</span>
-            </div>
-          </div>
-
-          <div className="subject-progress-section">
-            <div className="subject-progress-header">
-              <span className="subject-progress-label">Tiến độ ôn tập</span>
-              <span className="subject-progress-percent">{percent}%</span>
-            </div>
-            <div className="subject-progress-track">
-              <div className="subject-progress-bar" style={{ width: `${percent}%` }} />
-            </div>
-          </div>
-
-          <div className="subject-card-footer">
-            <div className="subject-stats-row">
-              <div className="subject-stat-item">
-                <div className="subject-stat-icon-wrap">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <rect x="2" y="7" width="16" height="14" rx="2" />
-                    <path d="M6 3h12a2 2 0 0 1 2 2v12" />
-                  </svg>
-                </div>
-                <div className="subject-stat-text">
-                  <span className="subject-stat-value">{total}</span>
-                  <span className="subject-stat-label">Thuật ngữ</span>
-                </div>
-              </div>
-
-              <div className="subject-stat-item">
-                <div className="subject-stat-icon-wrap">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div className="subject-stat-text">
-                  <span className="subject-stat-value">{known}</span>
-                  <span className="subject-stat-label">Đã thuộc</span>
-                </div>
-              </div>
-            </div>
-
-            <a
-              href="/flashcards"
-              className="subject-cta-btn"
-              tabIndex={-1}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (isPlainLeftClick(e)) {
-                  e.preventDefault();
-                  onSelectFlashcard(fcSet);
-                }
-              }}
-            >
-              <span>{known > 0 ? 'Tiếp tục học' : 'Lật thẻ ngay'}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-      );
-    }
-
-    // 2. Normal Course
-    const progress = studyStats.courseProgressMap.get(course.id) ?? calculateCourseProgress(course.id, quizSets);
-    const isPassed = (course as any).isPassed === true || (progress.totalQuestions > 0 && progress.percent >= 100);
-
-    return (
-      <article
-        key={course.id}
-        className={`subject-card ${compact ? 'subject-card--compact' : ''}`}
-        style={{
-          '--subj-primary': courseTheme.primary,
-          '--subj-soft': courseTheme.soft,
-          '--subj-border': courseTheme.border,
-          '--subj-hover-shadow': courseTheme.hoverShadow,
-        } as React.CSSProperties}
-        onMouseMove={handleCardPointerMove}
-        onMouseLeave={handleCardPointerLeave}
-      >
-        <div className="subject-card-header">
-          <div className="subject-icon-box">
-            {renderSubjectIcon(courseTheme.icon)}
-          </div>
-
-          <div className="subject-info-body">
-            <div className="subject-pill-row">
-              <span className="subject-code-badge">Môn {course.code}</span>
-              {courseCategories.map((catKey) => {
-                const cm = CATEGORY_META_MAP[catKey];
-                return (
-                  <span
-                    key={catKey}
-                    className="subject-major-tag"
-                    style={
-                      {
-                        '--tag-color': cm.primary,
-                        '--tag-bg': cm.soft,
-                        '--tag-border': cm.border,
-                      } as React.CSSProperties
-                    }
-                  >
-                    {cm.shortLabel}
-                  </span>
-                );
-              })}
-              {course.isCustom && (
-                <span className="subject-custom-tag">Tự tạo</span>
-              )}
-            </div>
-            <TitleTag className="subject-code-title">
-              <a
-                href={courseHref}
-                className="subject-card-title-link"
-                aria-label={`${course.code} — ${course.name}`}
-                onClick={(e) => {
-                  if (isPlainLeftClick(e)) {
-                    e.preventDefault();
-                    onSelectCourse(course);
-                  }
-                }}
-              >
-                {course.code}
-              </a>
-            </TitleTag>
-            <p className="subject-name-text">{course.name}</p>
-            {!compact && <p className="subject-desc-text">{course.description}</p>}
-          </div>
-
-          <div className="subject-top-actions">
-            <PassedBadge isPassed={isPassed} />
-
-            {course.isCustom && (
-              <button
-                type="button"
-                className="subject-delete-btn"
-                title="Xóa môn học này"
-                onClick={(e) => handleDeleteCourse(e, course)}
-              >
-                🗑️
-              </button>
-            )}
-
-            <span className="subject-open-arrow" aria-hidden="true">↗</span>
-          </div>
-        </div>
-
-        <div className="subject-progress-section">
-          <div className="subject-progress-header">
-            <span className="subject-progress-label">Tiến độ ôn tập</span>
-            <span className="subject-progress-percent">{progress.percent}%</span>
-          </div>
-          <div className="subject-progress-track">
-            <div className="subject-progress-bar" style={{ width: `${progress.percent}%` }} />
-          </div>
-        </div>
-
-        <div className="subject-card-footer">
-          <div className="subject-stats-row">
-            <div className="subject-stat-item">
-              <div className="subject-stat-icon-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                </svg>
-              </div>
-              <div className="subject-stat-text">
-                <span className="subject-stat-value">{progress.totalSets}</span>
-                <span className="subject-stat-label">Bộ đề</span>
-              </div>
-            </div>
-
-            <div className="subject-stat-item">
-              <div className="subject-stat-icon-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
-              </div>
-              <div className="subject-stat-text">
-                <span className="subject-stat-value">{progress.totalQuestions}</span>
-                <span className="subject-stat-label">Câu hỏi</span>
-              </div>
-            </div>
-          </div>
-
-          <a
-            href={courseHref}
-            className="subject-cta-btn"
-            tabIndex={-1}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (isPlainLeftClick(e)) {
-                e.preventDefault();
-                onSelectCourse(course);
-              }
-            }}
-          >
-            <span>Xem bộ đề ({progress.totalSets})</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-    );
-  };
+  const renderCourseCard = (course: Course, compact = false) => (
+    <SubjectCard
+      key={course.id}
+      course={course}
+      compact={compact}
+      theme={theme}
+      mouseEffectsEnabled={mouseEffectsEnabled}
+      progress={studyStats.courseProgressMap.get(course.id) ?? EMPTY_COURSE_PROGRESS}
+      flashcardSet={flashcardSets[0]}
+      onSelectCourse={onSelectCourse}
+      onSelectFlashcard={onSelectFlashcard}
+      onDeleteCourse={handleDeleteCourse}
+    />
+  );
 
   return (
     <div className={`home-dashboard theme-${theme} home-${theme}`}>
@@ -1433,9 +1659,15 @@ export default function CourseSelector({
               )}
             </div>
 
-            <div className="home-hero-right">
-              <div className="home-hero-3d-stage">
-                <ThemeHero3DDiorama theme={theme} height={224} />
+            <div className="home-hero-right" onPointerEnter={activateHero3D}>
+              <div className="home-hero-3d-stage" style={{ minHeight: 224 }}>
+                {isWideHeroViewport && isHero3DActivated ? (
+                  <Suspense fallback={renderHeroStageFallback(224)}>
+                    <ThemeHero3DDiorama theme={theme} height={224} />
+                  </Suspense>
+                ) : (
+                  renderHeroStageFallback(224)
+                )}
               </div>
             </div>
           </section>
@@ -1451,6 +1683,7 @@ export default function CourseSelector({
             completedSetsCount={studyStats.completedSets.length}
             totalMastered={studyStats.totalMastered}
             studiedCoursesTotalQuestions={studyStats.studiedCoursesTotalQuestions}
+            flashcardKnown={studyStats.flashcardKnown}
             onSelectCourse={onSelectCourse}
             onSelectSet={onSelectSet}
             onSwitchTab={switchTab}
@@ -1574,7 +1807,7 @@ export default function CourseSelector({
                   </div>
                   <h3 className="home-major-title">{m.meta.label}</h3>
                   <p className="home-major-meta">
-                    {m.totalSets} bộ đề · {m.totalQuestions.toLocaleString('vi-VN')} câu hỏi
+                    {m.totalSets} bộ đề · {formatViNumber(m.totalQuestions)} câu hỏi
                   </p>
                   <div className="home-major-progress-row">
                     <span>Đã học: {m.studiedCourses}/{m.totalCourses} môn</span>
@@ -1703,9 +1936,15 @@ export default function CourseSelector({
               )}
             </div>
 
-            <div className="home-hero-right">
-              <div className="home-hero-3d-stage">
-                <ThemeHero3DDiorama theme={theme} height={250} />
+            <div className="home-hero-right" onPointerEnter={activateHero3D}>
+              <div className="home-hero-3d-stage" style={{ minHeight: 250 }}>
+                {isWideHeroViewport && isHero3DActivated ? (
+                  <Suspense fallback={renderHeroStageFallback(250)}>
+                    <ThemeHero3DDiorama theme={theme} height={250} />
+                  </Suspense>
+                ) : (
+                  renderHeroStageFallback(250)
+                )}
               </div>
             </div>
           </section>
@@ -1767,7 +2006,7 @@ export default function CourseSelector({
                       type="button"
                       className={`home-sort-option ${sortOrder === 'default' ? 'active' : ''}`}
                       onClick={() => {
-                        setSortOrder('default');
+                        startTransition(() => setSortOrder('default'));
                         setIsSortOpen(false);
                       }}
                     >
@@ -1777,7 +2016,7 @@ export default function CourseSelector({
                       type="button"
                       className={`home-sort-option ${sortOrder === 'name_asc' ? 'active' : ''}`}
                       onClick={() => {
-                        setSortOrder('name_asc');
+                        startTransition(() => setSortOrder('name_asc'));
                         setIsSortOpen(false);
                       }}
                     >
@@ -1787,7 +2026,7 @@ export default function CourseSelector({
                       type="button"
                       className={`home-sort-option ${sortOrder === 'progress_desc' ? 'active' : ''}`}
                       onClick={() => {
-                        setSortOrder('progress_desc');
+                        startTransition(() => setSortOrder('progress_desc'));
                         setIsSortOpen(false);
                       }}
                     >
@@ -1797,7 +2036,7 @@ export default function CourseSelector({
                       type="button"
                       className={`home-sort-option ${sortOrder === 'questions_desc' ? 'active' : ''}`}
                       onClick={() => {
-                        setSortOrder('questions_desc');
+                        startTransition(() => setSortOrder('questions_desc'));
                         setIsSortOpen(false);
                       }}
                     >
@@ -1814,7 +2053,7 @@ export default function CourseSelector({
                   key={cat.key}
                   type="button"
                   className={`home-category-chip ${selectedCategory === cat.key ? 'active' : ''}`}
-                  onClick={() => setSelectedCategory(cat.key)}
+                  onClick={() => startTransition(() => setSelectedCategory(cat.key))}
                 >
                   {cat.key === 'all' ? (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -1892,7 +2131,7 @@ export default function CourseSelector({
                   </button>
                 </div>
               ) : (
-                displayedCourses.map((course) => renderCourseCard(course))
+                visibleDisplayedCourses.map((course) => renderCourseCard(course))
               )}
 
               {/* Thẻ Tạo môn học mới */}
@@ -1931,6 +2170,38 @@ export default function CourseSelector({
                 </div>
               </article>
             </div>
+
+            {hasMoreLibraryCourses && (
+              <div className="home-load-more-bar" ref={loadMoreSentinelRef}>
+                <span className="home-load-more-status">
+                  Đang hiển thị {visibleDisplayedCourses.length} / {displayedCourses.length} môn học
+                </span>
+                <div className="home-load-more-actions">
+                  <button
+                    type="button"
+                    className="home-load-more-btn"
+                    onClick={() =>
+                      startTransition(() =>
+                        setVisibleLibraryCount((prev) =>
+                          Math.min(prev + LIBRARY_BATCH_STEP, displayedCourses.length)
+                        )
+                      )
+                    }
+                  >
+                    Xem thêm {Math.min(LIBRARY_BATCH_STEP, displayedCourses.length - visibleDisplayedCourses.length)} môn →
+                  </button>
+                  <button
+                    type="button"
+                    className="home-load-more-btn home-load-more-btn--secondary"
+                    onClick={() =>
+                      startTransition(() => setVisibleLibraryCount(displayedCourses.length))
+                    }
+                  >
+                    Hiển thị tất cả
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
         </>
       )}
@@ -1939,28 +2210,37 @@ export default function CourseSelector({
           TAB 3: THỐNG KÊ HỌC TẬP CÁ NHÂN (PERSONAL ANALYTICS DASHBOARD v2)
           ==================================================================== */}
       {activeTab === 'stats' && (
-        <StatsDashboard
-          courses={courses}
-          quizSets={quizSets}
-          flashcardSets={flashcardSets}
-          courseProgressMap={studyStats.courseProgressMap}
-          studiedCourses={studyStats.studiedCourses}
-          inProgressCourses={studyStats.inProgressCourses}
-          passedCourses={studyStats.passedCourses}
-          startedSets={studyStats.startedSets}
-          completedSets={studyStats.completedSets}
-          totalMastered={studyStats.totalMastered}
-          studiedCoursesTotalQuestions={studyStats.studiedCoursesTotalQuestions}
-          flashcardTotal={studyStats.flashcardTotal}
-          flashcardKnown={studyStats.flashcardKnown}
-          flashcardPercent={studyStats.flashcardPercent}
-          majorStats={studyStats.majorStats}
-          onSelectCourse={onSelectCourse}
-          onSelectSet={onSelectSet}
-          onSelectFlashcard={onSelectFlashcard}
-          onSwitchTab={switchTab}
-          onOpenMajorLibrary={(major) => openLibraryWithCategory(major)}
-        />
+        <Suspense
+          fallback={
+            <div className="app-error-state" role="status" aria-live="polite">
+              <h3>Đang tải bảng thống kê...</h3>
+              <p>Vui lòng đợi trong giây lát.</p>
+            </div>
+          }
+        >
+          <StatsDashboard
+            courses={courses}
+            quizSets={quizSets}
+            flashcardSets={flashcardSets}
+            courseProgressMap={studyStats.courseProgressMap}
+            studiedCourses={studyStats.studiedCourses}
+            inProgressCourses={studyStats.inProgressCourses}
+            passedCourses={studyStats.passedCourses}
+            startedSets={studyStats.startedSets}
+            completedSets={studyStats.completedSets}
+            totalMastered={studyStats.totalMastered}
+            studiedCoursesTotalQuestions={studyStats.studiedCoursesTotalQuestions}
+            flashcardTotal={studyStats.flashcardTotal}
+            flashcardKnown={studyStats.flashcardKnown}
+            flashcardPercent={studyStats.flashcardPercent}
+            majorStats={studyStats.majorStats}
+            onSelectCourse={onSelectCourse}
+            onSelectSet={onSelectSet}
+            onSelectFlashcard={onSelectFlashcard}
+            onSwitchTab={switchTab}
+            onOpenMajorLibrary={(major) => openLibraryWithCategory(major)}
+          />
+        </Suspense>
       )}
 
       {/* ====================================================================

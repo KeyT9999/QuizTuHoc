@@ -9,10 +9,10 @@ import type {
   ProgressSyncSetInput,
 } from './backendApi';
 import {
-  calculateCourseProgress,
   getFlashcardProgress,
-  getQuizSetProgress,
+  getQuizSetProgressFromMap,
   loadRecentCourseIds,
+  readMasteredStorageMap,
 } from './courseStorage';
 import { getStudyStreak, getUserXP, setUserXPExact, XP_RULES } from './studyStats';
 import {
@@ -70,24 +70,52 @@ export function collectLocalProgressSnapshot(
   const sets: ProgressSyncSetInput[] = [];
   const handledSetIds = new Set<string>();
   const touchedCourseIds = new Set<string>();
+  const masteredMap = readMasteredStorageMap();
+  const courseAgg = new Map<string, { totalSets: number; totalQuestions: number; masteredQuestions: number }>();
 
   let totalCatalogQuestions = 0;
 
   for (const set of quizSets) {
-    const prog = getQuizSetProgress(set);
+    const prog = getQuizSetProgressFromMap(set, masteredMap);
     totalCatalogQuestions += prog.total;
+
+    if (set.courseId) {
+      const agg = courseAgg.get(set.courseId);
+      if (agg) {
+        agg.totalSets += 1;
+        agg.totalQuestions += prog.total;
+        agg.masteredQuestions += prog.mastered;
+      } else {
+        courseAgg.set(set.courseId, {
+          totalSets: 1,
+          totalQuestions: prog.total,
+          masteredQuestions: prog.mastered,
+        });
+      }
+    }
 
     const storageKey =
       set.kind === 'image'
         ? `keyt_image_quiz_mastered_${set.id}`
         : `keyt_quiz_mastered_${set.id}`;
 
-    let masteredIds = readStoredIdArray(storageKey);
-    if (masteredIds.length === 0 && (set.id === 'cchn_426' || set.id === 'ccnc_426')) {
-      masteredIds = readStoredIdArray('keyt_quiz_mastered');
+    let rawIds = masteredMap.get(storageKey);
+    if ((!rawIds || rawIds.length === 0) && (set.id === 'cchn_426' || set.id === 'ccnc_426')) {
+      rawIds = masteredMap.get('keyt_quiz_mastered');
     }
 
-    if (set.questionIds && set.questionIds.length > 0) {
+    let masteredIds: number[] = [];
+    if (rawIds && rawIds.length > 0) {
+      const unique = new Set<number>();
+      for (const item of rawIds) {
+        if (typeof item === 'number' && Number.isSafeInteger(item) && item >= 0) {
+          unique.add(item);
+        }
+      }
+      masteredIds = Array.from(unique).sort((a, b) => a - b);
+    }
+
+    if (set.questionIds && set.questionIds.length > 0 && masteredIds.length > 0) {
       const validIds = new Set(set.questionIds);
       masteredIds = masteredIds.filter((id) => validIds.has(id));
     }
@@ -164,13 +192,13 @@ export function collectLocalProgressSnapshot(
   const courseCatalog: ProgressSyncCourseCatalogInput[] = [];
   for (const courseId of touchedCourseIds) {
     const course = courseMap.get(courseId);
-    const prog = calculateCourseProgress(courseId, quizSets);
+    const agg = courseAgg.get(courseId);
     courseCatalog.push({
       courseId,
       courseCode: course?.code || courseId.toUpperCase(),
       courseName: course?.name || course?.code || courseId,
-      totalSets: prog.totalSets,
-      totalQuestions: prog.totalQuestions,
+      totalSets: agg?.totalSets ?? 0,
+      totalQuestions: agg?.totalQuestions ?? 0,
     });
   }
 
@@ -222,10 +250,15 @@ export function computeLocalRealXP(
   const completedSets = mainSets.filter(
     (s) => s.totalQuestions > 0 && s.masteredIds.length >= s.totalQuestions
   ).length;
+  const masteredByCourse = new Map<string, number>();
+  for (const s of mainSets) {
+    if (!s.courseId) continue;
+    masteredByCourse.set(s.courseId, (masteredByCourse.get(s.courseId) ?? 0) + s.masteredIds.length);
+  }
   const passedCourses = snap.courseCatalog.filter((c) => {
     if (c.totalQuestions <= 0) return false;
-    const prog = calculateCourseProgress(c.courseId, quizSets);
-    return prog.totalQuestions > 0 && prog.percent >= 100;
+    const mastered = masteredByCourse.get(c.courseId) ?? 0;
+    return Math.round((mastered / c.totalQuestions) * 100) >= 100;
   }).length;
   const flashcardsKnown = snap.flashcards.reduce((sum, f) => sum + f.knownIds.length, 0);
   const studyDays = Math.max(snap.streakDays, masteredQuestions > 0 || flashcardsKnown > 0 ? 1 : 0);

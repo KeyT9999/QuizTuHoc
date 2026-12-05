@@ -68,7 +68,7 @@
   --theme-bg-body: #07120c;
   --theme-bg-body-img: 
     linear-gradient(rgba(7, 18, 12, 0.82), rgba(7, 18, 12, 0.9)),
-    url('../assets/fantasy_library_bg.jpg');
+    url('../assets/fantasy_library_bg.webp');
   --theme-bg-surface: rgba(13, 27, 20, 0.94);
   --theme-bg-card: rgba(15, 33, 24, 0.92);
   --theme-bg-card-hover: rgba(22, 46, 34, 0.97);
@@ -121,7 +121,7 @@
   --theme-bg-body: #090d16;
   --theme-bg-body-img:
     linear-gradient(rgba(11, 15, 25, 0.76), rgba(11, 15, 25, 0.88)),
-    url('../assets/lofi_cozy_night.jpg');
+    url('../assets/lofi_cozy_night.webp');
   --theme-bg-surface: rgba(17, 24, 39, 0.88);
   --theme-bg-card: rgba(24, 33, 53, 0.85);
   --theme-bg-card-hover: rgba(30, 42, 68, 0.94);
@@ -233,6 +233,9 @@
   background-image:
     linear-gradient(90deg, rgba(6, 9, 24, 0.94) 0%, rgba(6, 9, 24, 0.84) 48%, rgba(6, 9, 24, 0.56) 100%),
     url('../assets/spidey_night_bg.jpg');
+  background-image:
+    linear-gradient(90deg, rgba(6, 9, 24, 0.94) 0%, rgba(6, 9, 24, 0.84) 48%, rgba(6, 9, 24, 0.56) 100%),
+    image-set(url('../assets/spidey_night_bg.webp') type('image/webp') 1x, url('../assets/spidey_night_bg.jpg') type('image/jpeg') 1x);
   background-size: cover, auto 105%;
   background-position: center, right -30px center;
   background-repeat: no-repeat;
@@ -263,6 +266,9 @@
     background-image:
       linear-gradient(180deg, rgba(6, 9, 24, 0.78) 0%, rgba(6, 9, 24, 0.9) 100%),
       url('../assets/spidey_night_bg.jpg');
+    background-image:
+      linear-gradient(180deg, rgba(6, 9, 24, 0.78) 0%, rgba(6, 9, 24, 0.9) 100%),
+      image-set(url('../assets/spidey_night_bg.webp') type('image/webp') 1x, url('../assets/spidey_night_bg.jpg') type('image/jpeg') 1x);
     background-size: cover, cover;
     background-position: center, center top;
     opacity: 0.45;
@@ -2032,13 +2038,13 @@ body,
 .subject-card {
   position: relative;
   overflow: hidden;
-  transform: perspective(920px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
-  will-change: transform;
 }
 
-.subject-card:hover {
-  transform: perspective(920px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(-5px) !important;
+@media (hover: hover) {
+  .subject-card:hover {
+    transform: perspective(920px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(-5px) !important;
+  }
 }
 
 .subject-card::after {
@@ -2648,6 +2654,9 @@ body,
   background-image:
     linear-gradient(180deg, rgba(255, 253, 245, 0.56) 0%, rgba(255, 251, 235, 0.44) 52%, rgba(255, 253, 245, 0.62) 100%),
     url('../assets/shin_bg_room.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 245, 0.56) 0%, rgba(255, 251, 235, 0.44) 52%, rgba(255, 253, 245, 0.62) 100%),
+    image-set(url('../assets/shin_bg_room.webp') type('image/webp') 1x, url('../assets/shin_bg_room.jpg') type('image/jpeg') 1x);
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat;
@@ -2660,18 +2669,27 @@ body,
   background-image:
     linear-gradient(180deg, rgba(240, 253, 244, 0.52) 0%, rgba(254, 252, 232, 0.38) 52%, rgba(240, 253, 244, 0.58) 100%),
     url('../assets/shin_bg_meadow.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(240, 253, 244, 0.52) 0%, rgba(254, 252, 232, 0.38) 52%, rgba(240, 253, 244, 0.58) 100%),
+    image-set(url('../assets/shin_bg_meadow.webp') type('image/webp') 1x, url('../assets/shin_bg_meadow.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="shin-kasukabe"][data-shin-scene="hills"] .app::before {
   background-image:
     linear-gradient(180deg, rgba(255, 251, 235, 0.48) 0%, rgba(254, 243, 199, 0.36) 52%, rgba(255, 251, 235, 0.56) 100%),
     url('../assets/shin_bg_hills.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(255, 251, 235, 0.48) 0%, rgba(254, 243, 199, 0.36) 52%, rgba(255, 251, 235, 0.56) 100%),
+    image-set(url('../assets/shin_bg_hills.webp') type('image/webp') 1x, url('../assets/shin_bg_hills.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="shin-kasukabe"][data-shin-scene="rain"] .app::before {
   background-image:
     linear-gradient(180deg, rgba(9, 15, 34, 0.68) 0%, rgba(11, 20, 44, 0.54) 52%, rgba(7, 11, 26, 0.78) 100%),
     url('../assets/shin_bg_rain.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(9, 15, 34, 0.68) 0%, rgba(11, 20, 44, 0.54) 52%, rgba(7, 11, 26, 0.78) 100%),
+    image-set(url('../assets/shin_bg_rain.webp') type('image/webp') 1x, url('../assets/shin_bg_rain.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="shin-kasukabe"] .app > main,
@@ -3279,6 +3297,9 @@ body,
   background-image:
     linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(8, 10, 14, 0.66) 50%, rgba(5, 6, 9, 0.86) 100%),
     url('../assets/money_bg_obsidian.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(8, 10, 14, 0.66) 50%, rgba(5, 6, 9, 0.86) 100%),
+    image-set(url('../assets/money_bg_obsidian.webp') type('image/webp') 1x, url('../assets/money_bg_obsidian.jpg') type('image/jpeg') 1x);
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat;
@@ -3291,12 +3312,18 @@ body,
   background-image:
     linear-gradient(180deg, rgba(4, 16, 12, 0.78) 0%, rgba(6, 24, 18, 0.64) 50%, rgba(3, 12, 9, 0.86) 100%),
     url('../assets/money_bg_emerald.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(4, 16, 12, 0.78) 0%, rgba(6, 24, 18, 0.64) 50%, rgba(3, 12, 9, 0.86) 100%),
+    image-set(url('../assets/money_bg_emerald.webp') type('image/webp') 1x, url('../assets/money_bg_emerald.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="billionaire-vault"][data-money-finish="gold"] .app::before {
   background-image:
     linear-gradient(180deg, rgba(14, 10, 5, 0.76) 0%, rgba(18, 13, 6, 0.62) 50%, rgba(9, 7, 4, 0.86) 100%),
     url('../assets/money_bg_gold.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(14, 10, 5, 0.76) 0%, rgba(18, 13, 6, 0.62) 50%, rgba(9, 7, 4, 0.86) 100%),
+    image-set(url('../assets/money_bg_gold.webp') type('image/webp') 1x, url('../assets/money_bg_gold.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="billionaire-vault"] .app > main,
@@ -3877,6 +3904,9 @@ body,
   background-image:
     linear-gradient(180deg, rgba(7, 20, 43, 0.68) 0%, rgba(10, 26, 56, 0.5) 50%, rgba(5, 16, 36, 0.78) 100%),
     url('../assets/doraemon_bg_starry.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(7, 20, 43, 0.68) 0%, rgba(10, 26, 56, 0.5) 50%, rgba(5, 16, 36, 0.78) 100%),
+    image-set(url('../assets/doraemon_bg_starry.webp') type('image/webp') 1x, url('../assets/doraemon_bg_starry.jpg') type('image/jpeg') 1x);
   background-size: cover, cover;
   background-position: center, center bottom;
   background-repeat: no-repeat;
@@ -3889,12 +3919,18 @@ body,
   background-image:
     linear-gradient(180deg, rgba(224, 242, 254, 0.44) 0%, rgba(255, 255, 255, 0.28) 52%, rgba(224, 242, 254, 0.52) 100%),
     url('../assets/doraemon_bg_sky.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(224, 242, 254, 0.44) 0%, rgba(255, 255, 255, 0.28) 52%, rgba(224, 242, 254, 0.52) 100%),
+    image-set(url('../assets/doraemon_bg_sky.webp') type('image/webp') 1x, url('../assets/doraemon_bg_sky.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="doraemon-gadget"][data-doraemon-scene="room"] .app::before {
   background-image:
     linear-gradient(180deg, rgba(255, 247, 237, 0.48) 0%, rgba(255, 251, 235, 0.34) 52%, rgba(254, 243, 199, 0.54) 100%),
     url('../assets/doraemon_bg_room.jpg');
+  background-image:
+    linear-gradient(180deg, rgba(255, 247, 237, 0.48) 0%, rgba(255, 251, 235, 0.34) 52%, rgba(254, 243, 199, 0.54) 100%),
+    image-set(url('../assets/doraemon_bg_room.webp') type('image/webp') 1x, url('../assets/doraemon_bg_room.jpg') type('image/jpeg') 1x);
 }
 
 [data-theme="doraemon-gadget"] .app > main,

@@ -15,8 +15,9 @@ import ZenHangingLantern from './ZenHangingLantern';
 import ZenMalaBeads from './ZenMalaBeads';
 import ZenTempleSeal from './ZenTempleSeal';
 import ZenDharmaWheel from './ZenDharmaWheel';
-import zenWoodenFishImg from '../assets/zen_wooden_fish.jpg';
+import zenWoodenFishImg from '../assets/zen_wooden_fish.webp';
 import { playWoodFishSound, playClickSound } from '../utils/soundEffects';
+import '../styles/LotusZenTheme.css';
 
 interface QuizSplitPart {
   partIndex: number;
@@ -271,7 +272,7 @@ export default function LotusZenQuizView({
               className="zen-focus-woodfish-chip"
               title="Gõ Mõ tích công đức"
             >
-              <img src={zenWoodenFishImg} alt="Mõ" style={{ width: 18, height: 18, borderRadius: 4 }} />
+              <img src={zenWoodenFishImg} alt="Mõ" width={18} height={18} loading="lazy" decoding="async" style={{ width: 18, height: 18, borderRadius: 4 }} />
               <span>Gõ Mõ (+1)</span>
               <strong style={{ color: '#FEF08A' }}>{merits}</strong>
             </button>
@@ -457,6 +458,8 @@ export default function LotusZenQuizView({
                 <img
                   src={zenWoodenFishImg}
                   alt="Mõ Gỗ Tu Tâm"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     width: 98,
                     height: 98,

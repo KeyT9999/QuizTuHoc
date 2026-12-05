@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
 import type { Question } from '../utils/quizParser';
 import { isAnswerTextSelection, isModifiedQuizKey } from '../utils/quizTextSelection';
 import { MLN_RESEARCH_UNCERTAIN } from '../data/mlnResearchAnswerKeys';
@@ -9,14 +9,7 @@ import {
   calculateQuizParts,
   type QuizSplitSettings,
 } from '../utils/quizSplit';
-import QuizSplitModal from './QuizSplitModal';
 import { type QuizPlayMode } from './QuizModeBar';
-import TimeAttackGame from './games/TimeAttackGame';
-import SurvivalTowerGame from './games/SurvivalTowerGame';
-import TrueFalseGame from './games/TrueFalseGame';
-import MistakeBusterView from './games/MistakeBusterView';
-import MockExamView from './games/MockExamView';
-import QuestionListView from './QuestionListView';
 import AskAI from './AskAI';
 import { MOBILE_ASK_AI_STATE_EVENT } from '../utils/askAIConfig';
 import MobileQuizBottomBar from './MobileQuizBottomBar';
@@ -29,23 +22,40 @@ import {
   saveMistakeQuestion,
 } from '../utils/gameStorage';
 import { playCorrectSound, playWrongSound } from '../utils/soundEffects';
-import StudyMilestoneRain from './StudyMilestoneRain';
 import {
   addStudyXP,
   recordDailyStudy,
 } from '../utils/studyStats';
 import { notifyStudyProgressUpdated } from '../utils/studyProgressEvents';
 import { useTheme } from '../context/ThemeContext';
-import CozyNightQuizView from './CozyNightQuizView';
-import SpideyQuizView from './SpideyQuizView';
-import ShinQuizView from './ShinQuizView';
-import MoneyQuizView from './MoneyQuizView';
-import DoraemonQuizView from './DoraemonQuizView';
-import FantasyAcademyQuizView from './FantasyAcademyQuizView';
-import HonVietQuizView from './HonVietQuizView';
-import LotusZenQuizView from './LotusZenQuizView';
 import SharedQuizHeader from './SharedQuizHeader';
+import '../styles/quizApp.css';
+import '../styles/themeLearningModes.css';
 import '../styles/mobileQuizCompact.css';
+
+const QuizSplitModal = lazy(() => import('./QuizSplitModal'));
+const TimeAttackGame = lazy(() => import('./games/TimeAttackGame'));
+const SurvivalTowerGame = lazy(() => import('./games/SurvivalTowerGame'));
+const TrueFalseGame = lazy(() => import('./games/TrueFalseGame'));
+const MistakeBusterView = lazy(() => import('./games/MistakeBusterView'));
+const MockExamView = lazy(() => import('./games/MockExamView'));
+const QuestionListView = lazy(() => import('./QuestionListView'));
+const StudyMilestoneRain = lazy(() => import('./StudyMilestoneRain'));
+const CozyNightQuizView = lazy(() => import('./CozyNightQuizView'));
+const SpideyQuizView = lazy(() => import('./SpideyQuizView'));
+const ShinQuizView = lazy(() => import('./ShinQuizView'));
+const MoneyQuizView = lazy(() => import('./MoneyQuizView'));
+const DoraemonQuizView = lazy(() => import('./DoraemonQuizView'));
+const FantasyAcademyQuizView = lazy(() => import('./FantasyAcademyQuizView'));
+const HonVietQuizView = lazy(() => import('./HonVietQuizView'));
+const LotusZenQuizView = lazy(() => import('./LotusZenQuizView'));
+
+const QUIZ_VIEW_FALLBACK = (
+  <div className="app-error-state" role="status" aria-live="polite">
+    <h3>Đang tải chế độ ôn tập...</h3>
+    <p>Vui lòng đợi trong giây lát.</p>
+  </div>
+);
 
 const ACTIVE_STUDY_SECONDS_KEY = 'keyt_active_study_seconds';
 const STUDY_MILESTONE_SECONDS = 30 * 60;
@@ -890,6 +900,7 @@ export default function Quiz({
 
 
       {/* Active Game / View Mode Rendering */}
+      <Suspense fallback={QUIZ_VIEW_FALLBACK}>
       {activeMode === 'time_attack' && (
         <TimeAttackGame
           setId={setId || 'default'}
@@ -1518,20 +1529,29 @@ export default function Quiz({
 
 
       {/* Part Complete Celebration Modal */}
+      </Suspense>
       {renderPartCompleteModal()}
 
       {/* Split Settings Modal */}
-      <QuizSplitModal
-        isOpen={isSplitModalOpen}
-        onClose={() => setIsSplitModalOpen(false)}
-        totalQuestions={questions.length}
-        settings={splitSettings}
-        masteredIds={masteredIds}
-        questions={questions}
-        onApply={handleApplySplitSettings}
-      />
+      {isSplitModalOpen && (
+        <Suspense fallback={null}>
+          <QuizSplitModal
+            isOpen={isSplitModalOpen}
+            onClose={() => setIsSplitModalOpen(false)}
+            totalQuestions={questions.length}
+            settings={splitSettings}
+            masteredIds={masteredIds}
+            questions={questions}
+            onApply={handleApplySplitSettings}
+          />
+        </Suspense>
+      )}
 
-      {showStudyRain && <StudyMilestoneRain onClose={closeStudyRain} />}
+      {showStudyRain && (
+        <Suspense fallback={null}>
+          <StudyMilestoneRain onClose={closeStudyRain} />
+        </Suspense>
+      )}
     </div>
   );
 }

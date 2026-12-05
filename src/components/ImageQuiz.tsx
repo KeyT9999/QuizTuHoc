@@ -3,6 +3,7 @@ import { MLN_RESEARCH_ANSWER_KEYS, MLN_RESEARCH_UNCERTAIN } from '../data/mlnRes
 import { notifyStudyProgressUpdated } from '../utils/studyProgressEvents';
 import { addStudyXP, recordDailyStudy } from '../utils/studyStats';
 import QuizHomeLink from './QuizHomeLink';
+import '../styles/quizApp.css';
 
 interface ImageQuizProps {
   setId: string;

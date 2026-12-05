@@ -3,6 +3,7 @@ import QuizModeBar, { type QuizPlayMode } from './QuizModeBar';
 import QuizHomeLink from './QuizHomeLink';
 import { type QuizSplitSettings } from '../utils/quizSplit';
 import { useTheme } from '../context/ThemeContext';
+import '../styles/themeTokens.css';
 
 export interface QuizSplitPart {
   partIndex: number;

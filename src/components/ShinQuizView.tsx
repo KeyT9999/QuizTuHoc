@@ -5,11 +5,11 @@ import type { QuizPlayMode } from './QuizModeBar';
 import AskAI from './AskAI';
 import QuestionImages from './QuestionImages';
 import ShinMascot, { type ShinMood } from './ShinMascot';
-import shinJumpImg from '../assets/shin_sticker_jump.png';
-import shinBgRoom from '../assets/shin_bg_room.jpg';
-import shinBgMeadow from '../assets/shin_bg_meadow.jpg';
-import shinBgHills from '../assets/shin_bg_hills.jpg';
-import shinBgRain from '../assets/shin_bg_rain.jpg';
+import shinJumpImg from '../assets/shin_sticker_jump.webp';
+import shinBgRoom from '../assets/shin_bg_room.webp';
+import shinBgMeadow from '../assets/shin_bg_meadow.webp';
+import shinBgHills from '../assets/shin_bg_hills.webp';
+import shinBgRain from '../assets/shin_bg_rain.webp';
 import { useTheme } from '../context/ThemeContext';
 import { playShinBoingSound, playActionBeamSound } from '../utils/soundEffects';
 import {

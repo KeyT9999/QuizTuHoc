@@ -3,7 +3,7 @@
    The Path of Wisdom · Vietnamese Buddhist Heritage × Cinematic 3D × Luxury UI/UX
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+/* Fonts (Cormorant Garamond, Playfair Display, Be Vietnam Pro) are loaded non-blockingly via index.html */
 
 /* --------------------------------------------------------------------------
    1. GLOBAL TOKENS & DOCUMENT ATTRIBUTES
@@ -255,6 +255,9 @@
   background-image: 
     linear-gradient(180deg, rgba(255, 248, 236, 0.94) 0%, rgba(247, 236, 214, 0.94) 100%),
     url('../assets/zen_do_paper.jpg') !important;
+  background-image: 
+    linear-gradient(180deg, rgba(255, 248, 236, 0.94) 0%, rgba(247, 236, 214, 0.94) 100%),
+    image-set(url('../assets/zen_do_paper.webp') type('image/webp') 1x, url('../assets/zen_do_paper.jpg') type('image/jpeg') 1x) !important;
   background-size: cover !important;
   border: 1.8px solid #A77636 !important;
   border-radius: 20px !important;
@@ -468,6 +471,10 @@
     radial-gradient(circle at 50% 15%, rgba(216, 179, 106, 0.12) 0%, transparent 50%),
     linear-gradient(180deg, rgba(20, 10, 6, 0.82) 0%, rgba(14, 7, 4, 0.92) 100%),
     url('../assets/zen_temple_bg.jpg') !important;
+  background-image: 
+    radial-gradient(circle at 50% 15%, rgba(216, 179, 106, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(20, 10, 6, 0.82) 0%, rgba(14, 7, 4, 0.92) 100%),
+    image-set(url('../assets/zen_temple_bg.webp') type('image/webp') 1x, url('../assets/zen_temple_bg.jpg') type('image/jpeg') 1x) !important;
   background-size: cover !important;
   background-position: center top !important;
   background-attachment: fixed !important;
@@ -781,6 +788,10 @@
     radial-gradient(circle at 50% 0%, rgba(216, 179, 106, 0.12) 0%, transparent 65%),
     linear-gradient(180deg, rgba(255, 248, 236, 0.94) 0%, rgba(247, 236, 214, 0.94) 100%),
     url('../assets/zen_do_paper.jpg') !important;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(216, 179, 106, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 248, 236, 0.94) 0%, rgba(247, 236, 214, 0.94) 100%),
+    image-set(url('../assets/zen_do_paper.webp') type('image/webp') 1x, url('../assets/zen_do_paper.jpg') type('image/jpeg') 1x) !important;
   background-size: cover !important;
   background-position: center !important;
   border: 2px solid #A77636 !important;
@@ -988,6 +999,10 @@
     radial-gradient(circle at 50% 18%, rgba(216, 179, 106, 0.16) 0%, transparent 60%),
     linear-gradient(180deg, rgba(20, 10, 6, 0.85) 0%, rgba(12, 6, 3, 0.95) 100%),
     url('../assets/zen_temple_bg.jpg') !important;
+  background-image: 
+    radial-gradient(circle at 50% 18%, rgba(216, 179, 106, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(20, 10, 6, 0.85) 0%, rgba(12, 6, 3, 0.95) 100%),
+    image-set(url('../assets/zen_temple_bg.webp') type('image/webp') 1x, url('../assets/zen_temple_bg.jpg') type('image/jpeg') 1x) !important;
   background-size: cover !important;
   background-position: center !important;
   background-attachment: fixed !important;

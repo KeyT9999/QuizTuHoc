@@ -5,7 +5,7 @@ import './index.css'
 import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
 import App from './App.tsx'
-import HoverTranslate from './components/HoverTranslate'
+import HoverTranslateGate from './components/HoverTranslateGate'
 
 initializeGoogleAnalytics()
 
@@ -15,7 +15,7 @@ createRoot(document.getElementById('root')!).render(
       <AuthProvider>
         <>
           <App />
-          <HoverTranslate />
+          <HoverTranslateGate />
         </>
       </AuthProvider>
     </ThemeProvider>

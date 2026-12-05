@@ -21,9 +21,9 @@ import AskAI from './AskAI';
 import QuestionImages from './QuestionImages';
 import DoraemonMascot, { type DoraemonMood } from './DoraemonMascot';
 import { useQuizSwipe } from '../utils/useQuizSwipe';
-import doraemonBgStarry from '../assets/doraemon_bg_starry.jpg';
-import doraemonBgSky from '../assets/doraemon_bg_sky.jpg';
-import doraemonBgRoom from '../assets/doraemon_bg_room.jpg';
+import doraemonBgStarry from '../assets/doraemon_bg_starry.webp';
+import doraemonBgSky from '../assets/doraemon_bg_sky.webp';
+import doraemonBgRoom from '../assets/doraemon_bg_room.webp';
 import './DoraemonTheme.css';
 
 interface QuizSplitPart {

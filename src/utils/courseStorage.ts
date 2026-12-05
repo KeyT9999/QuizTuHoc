@@ -82,6 +82,69 @@ function getSetQuestionCount(set: QuizSetInfo): number {
   return count;
 }
 
+function parseStoredIdArray(raw: string | null): number[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Single O(localStorage.length) scan for all mastered quiz set keys.
+ * Avoids 670+ synchronous localStorage.getItem() IPC calls on startup.
+ */
+export function readMasteredStorageMap(): Map<string, number[]> {
+  const map = new Map<string, number[]>();
+  try {
+    const len = localStorage.length;
+    for (let i = 0; i < len; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      if (
+        key.startsWith('keyt_quiz_mastered_')
+        || key.startsWith('keyt_image_quiz_mastered_')
+        || key === 'keyt_quiz_mastered'
+      ) {
+        const ids = parseStoredIdArray(localStorage.getItem(key));
+        if (ids.length > 0) {
+          map.set(key, ids);
+        }
+      }
+    }
+  } catch {
+    // ignore storage access errors
+  }
+  return map;
+}
+
+export function getQuizSetProgressFromMap(
+  set: QuizSetInfo,
+  masteredMap: ReadonlyMap<string, number[]>
+): { total: number; mastered: number; percent: number } {
+  const total = getSetQuestionCount(set);
+  if (total === 0) return { total: 0, mastered: 0, percent: 0 };
+
+  const storageKey = set.kind === 'image'
+    ? `keyt_image_quiz_mastered_${set.id}`
+    : `keyt_quiz_mastered_${set.id}`;
+  let masteredIds = masteredMap.get(storageKey);
+  if (!masteredIds && (set.id === 'cchn_426' || set.id === 'ccnc_426')) {
+    masteredIds = masteredMap.get('keyt_quiz_mastered');
+  }
+  if (!masteredIds || masteredIds.length === 0) {
+    return { total, mastered: 0, percent: 0 };
+  }
+  const questionIds = set.questionIds && new Set(set.questionIds);
+  const mastered = questionIds
+    ? masteredIds.filter((id) => questionIds.has(id)).length
+    : masteredIds.length;
+  const percent = Math.round((mastered / total) * 100);
+  return { total, mastered, percent };
+}
+
 export function getQuizSetProgress(set: QuizSetInfo): { total: number; mastered: number; percent: number } {
   const total = getSetQuestionCount(set);
   if (total === 0) return { total: 0, mastered: 0, percent: 0 };

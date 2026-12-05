@@ -1,0 +1,341 @@
+/* ==========================================================================
+   BASE DESIGN TOKENS — DEFAULT THEME & LIGHTWEIGHT SHARED SHELL CONTROLS
+   Custom themes (8 packs) are lazy-loaded via ThemeContext in themeTokens.css
+   ========================================================================== */
+
+:root,
+[data-theme="default"] {
+  --theme-id: "default";
+  --theme-bg-body: #f8fafc;
+  --theme-bg-body-img: radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.05), transparent 32rem),
+    radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.04), transparent 30rem);
+  --theme-bg-surface: #ffffff;
+  --theme-bg-card: #ffffff;
+  --theme-bg-card-hover: #ffffff;
+  --theme-bg-header: rgba(255, 255, 255, 0.94);
+  --theme-bg-subtle: #f1f5f9;
+  --theme-bg-input: #ffffff;
+  --theme-border: #e2e8f0;
+  --theme-border-hover: #cbd5e1;
+  --theme-border-accent: #6366f1;
+  --theme-text-primary: #0f172a;
+  --theme-text-secondary: #475569;
+  --theme-text-muted: #64748b;
+  --theme-text-sub: #94a3b8;
+  --theme-accent-primary: #4f46e5;
+  --theme-accent-primary-hover: #4338ca;
+  --theme-accent-soft: #eef2ff;
+  --theme-accent-text: #ffffff;
+  --theme-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --theme-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --theme-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.08);
+
+  --home-bg: var(--theme-bg-body);
+  --home-card-bg: var(--theme-bg-card);
+  --home-border: var(--theme-border);
+  --home-border-hover: var(--theme-border-hover);
+  --home-text-main: var(--theme-text-primary);
+  --home-text-muted: var(--theme-text-muted);
+  --home-text-sub: var(--theme-text-sub);
+  --home-primary: var(--theme-accent-primary);
+  --home-primary-hover: var(--theme-accent-primary-hover);
+  --home-primary-soft: var(--theme-accent-soft);
+
+  --course-bg: var(--theme-bg-body);
+  --course-card-bg: var(--theme-bg-card);
+  --course-border: var(--theme-border);
+  --course-border-hover: var(--theme-border-hover);
+  --course-text-main: var(--theme-text-primary);
+  --course-text-muted: var(--theme-text-muted);
+  --course-text-sub: var(--theme-text-sub);
+  --course-primary: var(--theme-accent-primary);
+  --course-primary-hover: var(--theme-accent-primary-hover);
+  --course-primary-soft: var(--theme-accent-soft);
+}
+
+html,
+body,
+#root {
+  background-color: var(--theme-bg-body) !important;
+  color: var(--theme-text-primary);
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+.app {
+  background-color: var(--theme-bg-body) !important;
+  background-image: var(--theme-bg-body-img) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+  color: var(--theme-text-primary) !important;
+  min-height: 100vh;
+}
+
+/* Preserve GPU scroll compositing & avoid full-document 4800px gradient rasterization on mobile/iPad */
+@media (hover: none), (max-width: 1024px) {
+  .app {
+    background-attachment: scroll !important;
+    background-size: 100% 920px !important;
+    background-repeat: no-repeat !important;
+  }
+}
+
+.home-dashboard,
+.course-quiz-dashboard {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* Universal Theme Switcher Button in Navbar */
+.global-theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--theme-border);
+  color: var(--theme-text-primary);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.global-theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--theme-border-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--theme-shadow-sm);
+}
+
+/* Hero 3D Stage & Zero-JS Emblem Placeholder */
+.home-hero-3d-stage {
+  position: relative;
+  width: 360px;
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.home-hero-3d-placeholder {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: visible;
+  background: radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.1) 0%, rgba(59, 130, 246, 0.04) 55%, transparent 78%);
+}
+
+.home-hero-emblem-aura {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(6, 182, 212, 0.12) 44%, transparent 72%);
+  pointer-events: none;
+}
+
+.theme-hero-emblem--hon-viet {
+  background: radial-gradient(circle at 50% 48%, rgba(245, 158, 11, 0.14) 0%, rgba(185, 28, 28, 0.06) 52%, transparent 76%);
+}
+
+.theme-hero-emblem--hon-viet .home-hero-emblem-aura {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, rgba(185, 28, 28, 0.14) 46%, transparent 72%);
+}
+
+.theme-hero-emblem--hon-viet .home-hero-emblem-svg {
+  filter: drop-shadow(0 14px 28px rgba(153, 27, 27, 0.32));
+}
+
+.home-hero-emblem-svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 14px 26px rgba(79, 70, 229, 0.22));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-hero-3d-placeholder:hover .home-hero-emblem-svg {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.theme-diorama-aura {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  animation: dioramaAuraBreathe 5s ease-in-out infinite alternate;
+}
+
+.theme-diorama-aura.aura-default {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(6, 182, 212, 0.18) 55%, transparent 75%);
+}
+
+.theme-diorama-aura.is-pulsing {
+  animation: dioramaPulseBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dioramaAuraBreathe {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.08); opacity: 0.82; }
+}
+
+@keyframes dioramaPulseBurst {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  50% { transform: scale(1.32); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.65; }
+}
+
+.theme-diorama-interactive-hint {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fef08a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  opacity: 0.85;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme="default"] .theme-diorama-interactive-hint {
+  background: rgba(255, 255, 255, 0.92);
+  color: #4f46e5;
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+}
+
+.theme-hero-3d-diorama:hover .theme-diorama-interactive-hint,
+.home-hero-3d-placeholder:hover .theme-diorama-interactive-hint {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* 3D Hover Tilt & Specular Spotlight on Course Cards */
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+@media (hover: hover) {
+  .subject-card:hover {
+    transform: perspective(920px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(-5px) !important;
+  }
+}
+
+.subject-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.13),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.subject-card:hover::after {
+  opacity: 1;
+}
+
+/* Mouse Sparkle & Hover Auto-Translate Navbar Toggle Buttons */
+.global-mouse-fx-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.global-mouse-fx-toggle-btn:hover {
+  transform: translateY(-1px);
+}
+
+.global-mouse-fx-toggle-btn.is-on {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fef08a;
+}
+
+.global-mouse-fx-toggle-btn.is-off {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.38);
+  color: #cbd5e1;
+  opacity: 0.88;
+}
+
+[data-theme="default"] .global-mouse-fx-toggle-btn.is-on {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+}
+
+[data-theme="default"] .global-mouse-fx-toggle-btn.is-off {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.global-translate-toggle-btn.is-on {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(14, 165, 233, 0.18);
+  color: #bae6fd;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="default"] .global-translate-toggle-btn.is-on {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+  box-shadow: none;
+}
+
+[data-mouse-effects="off"] .subject-card {
+  transform: none !important;
+}
+
+[data-mouse-effects="off"] .subject-card:hover {
+  transform: translateY(-3px) !important;
+}
+
+[data-mouse-effects="off"] .subject-card::after {
+  display: none !important;
+}
+
+@media (max-width: 1120px) {
+  .global-mouse-fx-toggle-btn span:last-child {
+    display: none;
+  }
+}

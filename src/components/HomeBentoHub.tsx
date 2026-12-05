@@ -8,8 +8,7 @@ import {
   isBackendConfigured,
   type LeaderboardResponse,
 } from '../utils/backendApi';
-import { computeLocalRealXP } from '../utils/progressSync';
-import { calculateLevel, getStudyStreak, getVietnamDateKey } from '../utils/studyStats';
+import { calculateLevel, getStudyStreak, getVietnamDateKey, XP_RULES } from '../utils/studyStats';
 import { navigateTo, type HomeNavTab } from '../utils/router';
 import './HomeBentoHub.css';
 
@@ -31,9 +30,14 @@ interface HomeBentoHubProps {
   completedSetsCount: number;
   totalMastered: number;
   studiedCoursesTotalQuestions: number;
+  flashcardKnown?: number;
   onSelectCourse: (course: Course) => void;
   onSelectSet?: (set: QuizSetInfo) => void;
   onSwitchTab: (tab: HomeNavTab) => void;
+}
+
+function formatViNumber(value: number): string {
+  return String(Math.max(0, Math.round(value))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
 function buildGuestRecent7Days(streakDays: number): Array<{ date: string; studied: boolean }> {
@@ -55,13 +59,14 @@ function buildGuestRecent7Days(streakDays: number): Array<{ date: string; studie
 export default function HomeBentoHub({
   courses,
   quizSets,
-  flashcardSets,
+  flashcardSets: _flashcardSets,
   studiedCourses,
   passedCourses,
   startedSets,
   completedSetsCount,
   totalMastered,
   studiedCoursesTotalQuestions,
+  flashcardKnown = 0,
   onSelectCourse,
   onSelectSet,
   onSwitchTab,
@@ -74,36 +79,59 @@ export default function HomeBentoHub({
   useEffect(() => {
     if (!isBackendConfigured()) return;
     let cancelled = false;
-    setLbLoading(true);
-    fetchLeaderboard(lbSort, 5)
-      .then((data) => {
-        if (!cancelled) setLeaderboard(data);
-      })
-      .catch(() => {
-        // Keep graceful empty state if offline
-      })
-      .finally(() => {
-        if (!cancelled) setLbLoading(false);
-      });
+    const loadLeaderboard = () => {
+      if (cancelled) return;
+      setLbLoading(true);
+      fetchLeaderboard(lbSort, 5)
+        .then((data) => {
+          if (!cancelled) setLeaderboard(data);
+        })
+        .catch(() => {
+          // Keep graceful empty state if offline
+        })
+        .finally(() => {
+          if (!cancelled) setLbLoading(false);
+        });
+    };
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(loadLeaderboard, { timeout: 300 });
+      return () => {
+        cancelled = true;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timerId = window.setTimeout(loadLeaderboard, 120);
     return () => {
       cancelled = true;
+      window.clearTimeout(timerId);
     };
   }, [lbSort, user?.xp, user?.streakDays]);
 
+  const streakDays = profile?.summary.streakDays ?? getStudyStreak();
+  const longestStreak = profile?.summary.longestStreakDays ?? streakDays;
+  const studiedToday = profile?.summary.studiedToday ?? streakDays > 0;
+
   const activeXp = useMemo(() => {
     if (profile?.summary) return profile.summary.xp;
-    return computeLocalRealXP(courses, quizSets, flashcardSets);
-  }, [courses, flashcardSets, profile?.summary, quizSets]);
+    const studyDays = Math.max(streakDays, totalMastered > 0 || flashcardKnown > 0 ? 1 : 0);
+    return (
+      totalMastered * XP_RULES.perMasteredQuestion +
+      flashcardKnown * XP_RULES.perKnownFlashcard +
+      completedSetsCount * XP_RULES.perCompletedSet +
+      passedCourses.length * XP_RULES.perPassedCourse +
+      studyDays * XP_RULES.perStudyDay
+    );
+  }, [profile?.summary, streakDays, totalMastered, flashcardKnown, completedSetsCount, passedCourses.length]);
 
   const levelInfo = useMemo(() => calculateLevel(activeXp), [activeXp]);
   const xpBarPercent = Math.min(
     100,
     Math.round((levelInfo.currentLevelXp / Math.max(1, levelInfo.nextLevelXp)) * 100)
   );
-
-  const streakDays = profile?.summary.streakDays ?? getStudyStreak();
-  const longestStreak = profile?.summary.longestStreakDays ?? streakDays;
-  const studiedToday = profile?.summary.studiedToday ?? streakDays > 0;
   const recent7Days = useMemo(
     () => profile?.summary.recent7Days ?? buildGuestRecent7Days(streakDays),
     [profile?.summary.recent7Days, streakDays]
@@ -187,7 +215,7 @@ export default function HomeBentoHub({
                 title="Xem chi tiết nguồn XP & Hồ sơ học tập"
               >
                 <span className="bento-xp-lv">Lv.{levelInfo.level}</span>
-                <span className="bento-xp-num">{activeXp.toLocaleString('vi-VN')} XP</span>
+                <span className="bento-xp-num">{formatViNumber(activeXp)} XP</span>
               </button>
             ) : (
               <button

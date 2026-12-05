@@ -1,130 +1,4 @@
-import { SAMPLE_QUIZ_TEXT } from './sampleQuiz';
-import { SAMPLE_QUIZ_SWD392 } from './sampleQuizSWD392';
-import { SAMPLE_QUIZ_SDN302 } from './sampleQuizSDN302';
-import { SAMPLE_QUIZ_SDN302_SU25_RE } from './sampleQuizSDN302SU25RE';
-import { SAMPLE_QUIZ_SDN302_SU25_B5_1 } from './sampleQuizSDN302SU25B51';
-import { SAMPLE_QUIZ_SDN302_FA2024_FE } from './sampleQuizSDN302FA2024FE';
-import { SAMPLE_QUIZ_SWD392_SU26_FE } from './sampleQuizSWD392SU26FE';
-import { SAMPLE_QUIZ_SWD392_SP26_FE } from './sampleQuizSWD392SP26FE';
-import { SAMPLE_QUIZ_SWD392_SP26_RE } from './sampleQuizSWD392SP26RE';
-import { SAMPLE_QUIZ_SWD392_SU25_RE } from './sampleQuizSWD392SU25RE';
-import { SAMPLE_QUIZ_SWD392_SU26_FE_FUO } from './sampleQuizSWD392SU26FEFUO';
-import { SAMPLE_QUIZ_SWD392_SU25_FINAL_EXAM } from './sampleQuizSWD392SU25FinalExam';
-import { SAMPLE_QUIZ_SWD392_FA25_FEB5 } from './sampleQuizSWD392FA25FEB5';
-import { SAMPLE_QUIZ_SWD392_SP2025_FE } from './sampleQuizSWD392SP2025FE';
-import { SAMPLE_QUIZ_SWD392_SP2024_FE } from './sampleQuizSWD392SP2024FE';
-import { SAMPLE_QUIZ_SWD392_SU2024_FE } from './sampleQuizSWD392SU2024FE';
-import { SAMPLE_QUIZ_SWD392_FA2024_FE } from './sampleQuizSWD392FA2024FE';
-import { SAMPLE_QUIZ_PMG201C_SP26_RE } from './sampleQuizPMG201cSP26RE';
-import { SAMPLE_QUIZ_PMG201C_FA25_FE } from './sampleQuizPMG201cFA25FE';
-import { SAMPLE_QUIZ_PMG201C_FA25_RE } from './sampleQuizPMG201cFA25RE';
-import { SAMPLE_QUIZ_PMG201C_CODECRAFTERS } from './sampleQuizPMG201cCodeCrafters';
-import { SAMPLE_QUIZ_PMG201C_SU25_FE } from './sampleQuizPMG201cSU25FE';
-import { SAMPLE_QUIZ_PMG201C_CAU_LAP } from './sampleQuizPMG201cCauLap';
-import { SAMPLE_QUIZ_PMG201C_SP24_FE } from './sampleQuizPMG201cSP24FE';
-import { SAMPLE_QUIZ_PMG201C_SU24_FE1 } from './sampleQuizPMG201cSU24FE1';
-import { SAMPLE_QUIZ_PMG201C_BAKHI } from './sampleQuizPMG201cBaKhi';
-import { SAMPLE_QUIZ_MLN111_FULL } from './sampleQuizMLN111Full';
-import { SAMPLE_QUIZ_HCM202_FULL } from './sampleQuizHCM202';
-import { SAMPLE_QUIZ_HCM202_BAKHI } from './sampleQuizHCM202BaKhi';
-import { SAMPLE_QUIZ_MLN111_SU26_C1FE } from './sampleQuizMLN111SU26C1FE';
-import { SAMPLE_QUIZ_MLN111_SU26_C2FE } from './sampleQuizMLN111SU26C2FE';
-import { SAMPLE_QUIZ_MLN111_SU26_RE } from './sampleQuizMLN111SU26RE';
-import { SAMPLE_QUIZ_MLN111_SP25_FE } from './sampleQuizMLN111SP25FE';
-import { SAMPLE_QUIZ_MLN111_SP25_RE } from './sampleQuizMLN111SP25RE';
-import { SAMPLE_QUIZ_MLN111_SU25_BL5_FE } from './sampleQuizMLN111SU25BL5FE';
-import { SAMPLE_QUIZ_MLN122_FULL } from './sampleQuizMLN122Full';
-import { SAMPLE_QUIZ_MLN122_FA23_FEB5 } from './sampleQuizMLN122FA23FEB5';
-import { SAMPLE_QUIZ_MLN122_SP26_C2FE } from './sampleQuizMLN122SP26C2FE';
-import { SAMPLE_QUIZ_JPD123_PT1 } from './sampleQuizJPD123PT1';
-import {
-  SAMPLE_QUIZ_JPD123_FA25_RE_MC,
-  SAMPLE_QUIZ_JPD123_SP26_C1FE,
-  SAMPLE_QUIZ_JPD123_SP26_C2FE,
-  SAMPLE_QUIZ_JPD123_SU26_FE,
-  SAMPLE_QUIZ_JPD123_SU26_RE,
-} from './sampleQuizJPD123More';
-import { SAMPLE_QUIZ_MLN122_SU25_B5_1 } from './sampleQuizMLN122SU25B51';
-import { SAMPLE_QUIZ_MLN122_SU26_FE_C1 } from './sampleQuizMLN122SU26C1FE';
-import { SAMPLE_QUIZ_MLN122_SU26_RE } from './sampleQuizMLN122SU26RE';
-import { SAMPLE_QUIZ_MLN122_SU25_FE_C1_4330 } from './sampleQuizMLN122SU25FEC14330';
-import { SAMPLE_QUIZ_MLN122_QUIZ_THAY_CHO } from './sampleQuizMLN122QuizThayCho';
-import { SAMPLE_QUIZ_MKT209M } from './sampleQuizMKT209m';
-import { SAMPLE_QUIZ_MKT301 } from './sampleQuizMKT301';
-import { SAMPLE_QUIZ_CCM301 } from './sampleQuizCCM301';
-import { SAMPLE_QUIZ_BRA301 } from './sampleQuizBRA301';
-import { BRA301_QUESTION_IDS } from './bra301KnowledgeGroups';
-import { SAMPLE_QUIZ_EVN301 } from './sampleQuizEVN301';
-import { SAMPLE_QUIZ_VNC } from './sampleQuizVNC';
-import { SAMPLE_QUIZ_SSA } from './sampleQuizSSA';
-import { SAMPLE_QUIZ_SSA2 } from './sampleQuizSSA2';
-import { SAMPLE_QUIZ_MMK } from './sampleQuizMMK';
-import { SAMPLE_QUIZ_MMK2 } from './sampleQuizMMK2';
-import { SAMPLE_QUIZ_MCO302 } from './sampleQuizMCO302';
-import { SAMPLE_QUIZ_VNR202_BAKHI } from './sampleQuizVNR202BaKhi';
-import { SAMPLE_QUIZ_MLN131_BAKHI } from './sampleQuizMLN131BaKhi';
-import { SAMPLE_QUIZ_BCJ201C_BAKHI } from './sampleQuizBCJ201cBaKhi';
-import {
-  SAMPLE_QUIZ_IPR102_SU26_FE_873863,
-  SAMPLE_QUIZ_IPR102_SP26_FE_138652,
-  SAMPLE_QUIZ_IPR102_SU25_FE_297132,
-} from './sampleQuizIPR102';
-import {
-  SAMPLE_QUIZ_EVN301_FA26_FE_795371,
-  SAMPLE_QUIZ_EVN301_SU26_RE_927997,
-  SAMPLE_QUIZ_EVN301_SU26_FE_256728,
-  SAMPLE_QUIZ_EVN301_SP26_RE_732984,
-  SAMPLE_QUIZ_EVN301_SP26_FE_462861,
-} from './sampleQuizEVN301Exams';
-import {
-  SAMPLE_QUIZ_MCO302_SU26_FE_944071,
-  SAMPLE_QUIZ_MCO302_SP26_FE_683609,
-} from './sampleQuizMCO302Exams';
-import {
-  SAMPLE_QUIZ_BRA301_SU26_RE_536668,
-  SAMPLE_QUIZ_BRA301_SU26_FE_151258,
-  SAMPLE_QUIZ_BRA301_SP26_RE_698261,
-  SAMPLE_QUIZ_BRA301_SP26_FE_264891,
-} from './sampleQuizBRA301Exams';
-import {
-  SAMPLE_QUIZ_PRM393_SU26_B5_FE,
-  SAMPLE_QUIZ_PRM393_SU26_RE_395814,
-  SAMPLE_QUIZ_PRM393_SU26_FE_887674,
-  SAMPLE_QUIZ_PRM393_SP26_B5_FE,
-  SAMPLE_QUIZ_PRM393_SP26_RE_749532,
-  SAMPLE_QUIZ_PRM393_SP26_FE_604728,
-} from './sampleQuizPRM393';
-import {
-  SAMPLE_QUIZ_ITE302C_SU26_RE_609964,
-  SAMPLE_QUIZ_ITE302C_SU26_FE_254304,
-  SAMPLE_QUIZ_ITE302C_SP26_FE_481293,
-  SAMPLE_QUIZ_ITE302C_SP26_RE_454214,
-  SAMPLE_QUIZ_ITE302C_FA25_RE,
-  SAMPLE_QUIZ_ITE302C_FA25_FE,
-  SAMPLE_QUIZ_ITE302C_SU25_RE_588210,
-  SAMPLE_QUIZ_ITE302C_SU25_FE_613752,
-  SAMPLE_QUIZ_ITE302C_SP25_RE,
-  SAMPLE_QUIZ_ITE302C_SP25_FE,
-  SAMPLE_QUIZ_ITE302C_FA24_RE,
-  SAMPLE_QUIZ_ITE302C_FA24_FE,
-  SAMPLE_QUIZ_ITE302C_SU24_RE,
-  SAMPLE_QUIZ_ITE302C_SU24_FE,
-  SAMPLE_QUIZ_ITE302C_SP24_RE,
-  SAMPLE_QUIZ_ITE302C_SP24_FE,
-} from './sampleQuizITE302c';
-import {
-  SAMPLE_QUIZ_ADA201C_SU26_RE_461006,
-  SAMPLE_QUIZ_ADA201C_SU26_FE,
-} from './sampleQuizADA201c';
-import {
-  SAMPLE_QUIZ_JPD123_FA26_PT1_573928,
-  SAMPLE_QUIZ_JPD123_FA26_PT1_753826,
-  SAMPLE_QUIZ_JPD123_SU26_B5_FE_157915,
-  SAMPLE_QUIZ_JPD123_SU26_RE_721295,
-  SAMPLE_QUIZ_JPD123_SU26_FE_276190,
-  SAMPLE_QUIZ_JPD123_SP26_C1FE_860933,
-  SAMPLE_QUIZ_JPD123_SP26_C1FE_128307,
-} from './sampleQuizJPD123Fustation';
+import { BRA301_QUESTION_IDS } from './bra301QuestionIds';
 import { FUSTATION_QUIZ_SETS } from './fustationQuizSets';
 
 export interface QuizSetInfo {
@@ -154,7 +28,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn PMG201c',
     badge: 'Quiz_BaKhi - 332 câu · 10 nhóm',
     questionCount: 332,
-    rawText: SAMPLE_QUIZ_PMG201C_BAKHI,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cBaKhi').then((module) => module.SAMPLE_QUIZ_PMG201C_BAKHI),
   },
   {
     id: 'pmg201c_cau_lap',
@@ -163,7 +38,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 80 câu hỏi PMG201c bị lặp giữa các đề; 19 câu xuất hiện trong ít nhất 3 đề và được xếp ở đầu.',
     category: 'Môn PMG201c',
     badge: 'PMG201c Câu lặp - 80 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_CAU_LAP,
+    questionCount: 80,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cCauLap').then((module) => module.SAMPLE_QUIZ_PMG201C_CAU_LAP),
   },
   {
     id: 'pmg201c_su24_fe1',
@@ -172,7 +49,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c SU24 FE1 về khởi tạo, phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c SU24 FE1 - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_SU24_FE1,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cSU24FE1').then((module) => module.SAMPLE_QUIZ_PMG201C_SU24_FE1),
   },
   {
     id: 'pmg201c_sp24_fe',
@@ -181,7 +60,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c SP24 FE về khởi tạo, phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c SP24 FE - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_SP24_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cSP24FE').then((module) => module.SAMPLE_QUIZ_PMG201C_SP24_FE),
   },
   {
     id: 'pmg201c_su25_fe',
@@ -190,7 +71,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c SU25 FE về tổ chức, phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c SU25 FE - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_SU25_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cSU25FE').then((module) => module.SAMPLE_QUIZ_PMG201C_SU25_FE),
   },
   {
     id: 'pmg201c_codecrafters',
@@ -199,7 +82,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ câu hỏi PMG201c CodeCrafters về phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c CodeCrafters - 315 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_CODECRAFTERS,
+    questionCount: 311,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cCodeCrafters').then((module) => module.SAMPLE_QUIZ_PMG201C_CODECRAFTERS),
   },
   {
     id: 'pmg201c_fa25_re',
@@ -208,7 +93,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c FA25 RE về khởi tạo, phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c FA25 RE - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_FA25_RE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cFA25RE').then((module) => module.SAMPLE_QUIZ_PMG201C_FA25_RE),
   },
   {
     id: 'pmg201c_fa25_fe',
@@ -217,7 +104,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c FA25 FE về tổ chức, phạm vi, tiến độ, chi phí, chất lượng, giao tiếp, rủi ro và stakeholder.',
     category: 'Môn PMG201c',
     badge: 'PMG201c FA25 FE - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_FA25_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cFA25FE').then((module) => module.SAMPLE_QUIZ_PMG201C_FA25_FE),
   },
   {
     id: 'pmg201c_sp26_re',
@@ -226,7 +115,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi PMG201c SP26 RE về quản lý dự án, giao tiếp, phạm vi, tiến độ, chi phí, chất lượng và rủi ro.',
     category: 'Môn PMG201c',
     badge: 'PMG201c SP26 RE - 50 câu',
-    rawText: SAMPLE_QUIZ_PMG201C_SP26_RE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPMG201cSP26RE').then((module) => module.SAMPLE_QUIZ_PMG201C_SP26_RE),
   },
   {
     id: 'cchn_426',
@@ -235,7 +126,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 426 câu hỏi trắc nghiệm Quản trị Thương hiệu & Chăm sóc khách hàng (CBBE, Brand Elements, Brand Architecture, Marketing Communication...)',
     category: 'Môn CCHN',
     badge: 'Đề chuẩn 426 câu',
-    rawText: SAMPLE_QUIZ_TEXT,
+    questionCount: 426,
+    rawText: '',
+    loadRawText: () => import('./sampleQuiz').then((module) => module.SAMPLE_QUIZ_TEXT),
   },
   {
     id: 'swd392_197',
@@ -244,7 +137,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 197 câu hỏi trắc nghiệm Software Architecture and Design (UML, Use Case, Object-Oriented Design, Testing, Design Patterns, SOA, Centralized/Distributed Control...)',
     category: 'Môn SWD392',
     badge: 'Đề chuẩn 197 câu',
-    rawText: SAMPLE_QUIZ_SWD392,
+    questionCount: 197,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392').then((module) => module.SAMPLE_QUIZ_SWD392),
   },
   {
     id: 'sdn302_sp26_b5fe_352719',
@@ -253,7 +148,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi trắc nghiệm SDN302 về Node.js, Express, MongoDB, Mongoose, REST API, bảo mật và BaaS.',
     category: 'Môn SDN302',
     badge: 'Đề SDN302_SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_SDN302,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSDN302').then((module) => module.SAMPLE_QUIZ_SDN302),
   },
   {
     id: 'sdn302_su25_re',
@@ -262,7 +159,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi ôn tập SDN302 SU25 về Node.js, Express, MongoDB, Mongoose, REST API, NestJS, CORS và xác thực.',
     category: 'Môn SDN302',
     badge: 'Đề SDN302 SU25 - 50 câu',
-    rawText: SAMPLE_QUIZ_SDN302_SU25_RE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSDN302SU25RE').then((module) => module.SAMPLE_QUIZ_SDN302_SU25_RE),
   },
   {
     id: 'sdn302_su25_b5_1',
@@ -271,7 +170,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi SDN302 SU25 B5 về Node.js, Express, MongoDB, Mongoose, REST API, NestJS, CORS, OAuth và bảo mật.',
     category: 'Môn SDN302',
     badge: 'Đề SDN302 SU25 B5 - 50 câu',
-    rawText: SAMPLE_QUIZ_SDN302_SU25_B5_1,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSDN302SU25B51').then((module) => module.SAMPLE_QUIZ_SDN302_SU25_B5_1),
   },
   {
     id: 'sdn302_fa2024_fe',
@@ -280,7 +181,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi SDN302 Final Exam FA 2024 về Node.js, Express, MongoDB, Mongoose, REST API, CORS, HTTPS, OAuth và EJS.',
     category: 'Môn SDN302',
     badge: 'Đề SDN302 FA 2024 - 50 câu',
-    rawText: SAMPLE_QUIZ_SDN302_FA2024_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSDN302FA2024FE').then((module) => module.SAMPLE_QUIZ_SDN302_FA2024_FE),
   },
   {
     id: 'swd392_su26_fe',
@@ -289,7 +192,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam SU26 về UML, COMET, kiến trúc phần mềm, thiết kế hướng đối tượng, SOA, Software Product Line và design patterns.',
     category: 'Môn SWD392',
     badge: 'Đề SWD392 SU26 FE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SU26_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SU26FE').then((module) => module.SAMPLE_QUIZ_SWD392_SU26_FE),
   },
   {
     id: 'swd392_sp26_fe',
@@ -298,7 +203,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam SP26 về UML, COMET, kiến trúc phần mềm, thiết kế hướng đối tượng, SOA, component-based architecture và Software Product Line.',
     category: 'Môn SWD392',
     badge: 'Đề SWD392 SP26 FE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SP26_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SP26FE').then((module) => module.SAMPLE_QUIZ_SWD392_SP26_FE),
   },
   {
     id: 'swd392_sp26_re',
@@ -307,7 +214,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 kỳ SP26 RE về UML, COMET, mô hình hóa, kiến trúc phần mềm, cơ sở dữ liệu và design patterns.',
     category: 'Môn SWD392',
     badge: 'SWD392 SP26 RE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SP26_RE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SP26RE').then((module) => module.SAMPLE_QUIZ_SWD392_SP26_RE),
   },
   {
     id: 'swd392_su25_re',
@@ -316,7 +225,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 kỳ SU25 RE về UML, vòng đời phần mềm, phân tích thiết kế, subsystem, SOA và kiến trúc thành phần.',
     category: 'Môn SWD392',
     badge: 'SWD392 SU25 RE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SU25_RE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SU25RE').then((module) => module.SAMPLE_QUIZ_SWD392_SU25_RE),
   },
   {
     id: 'swd392_su26_fe_fuo',
@@ -325,7 +236,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam SU26 về UML, COMET, kiến trúc phần mềm, hệ phân tán, cơ sở dữ liệu và design patterns.',
     category: 'Môn SWD392',
     badge: 'SWD392 SU26 FE_FUO - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SU26_FE_FUO,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SU26FEFUO').then((module) => module.SAMPLE_QUIZ_SWD392_SU26_FE_FUO),
   },
   {
     id: 'swd392_su25_final_exam',
@@ -334,7 +247,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam SU25 về mô hình hóa, UML, COMET, kiến trúc client/server, SOA và chất lượng phần mềm.',
     category: 'Môn SWD392',
     badge: 'SWD392 SU25 Final Exam - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SU25_FINAL_EXAM,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SU25FinalExam').then((module) => module.SAMPLE_QUIZ_SWD392_SU25_FINAL_EXAM),
   },
   {
     id: 'swd392_fa25_feb5',
@@ -343,7 +258,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam B5 kỳ FA25 về UML, COMET, thiết kế subsystem, SOA, cơ sở dữ liệu và Software Product Line.',
     category: 'Môn SWD392',
     badge: 'SWD392 FA25 FEB5 - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_FA25_FEB5,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392FA25FEB5').then((module) => module.SAMPLE_QUIZ_SWD392_FA25_FEB5),
   },
   {
     id: 'swd392_sp2025_fe',
@@ -352,7 +269,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 50 câu hỏi SWD392 Final Exam kỳ SP 2025 về UML, COMET, kiến trúc phần mềm, thiết kế hướng đối tượng, SOA và cơ sở dữ liệu.',
     category: 'Môn SWD392',
     badge: 'SWD392 SP 2025 FE - 50 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SP2025_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SP2025FE').then((module) => module.SAMPLE_QUIZ_SWD392_SP2025_FE),
   },
   {
     id: 'swd392_sp2024_fe',
@@ -361,7 +280,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam kỳ SP 2024 về UML, thiết kế hướng đối tượng, kiến trúc điều khiển, Software Product Line và cơ sở dữ liệu.',
     category: 'Môn SWD392',
     badge: 'SWD392 SP 2024 FE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SP2024_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SP2024FE').then((module) => module.SAMPLE_QUIZ_SWD392_SP2024_FE),
   },
   {
     id: 'swd392_su2024_fe',
@@ -370,7 +291,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam kỳ SU 2024 về UML, mô hình hóa, subsystem, hệ thời gian thực, bảo mật và chất lượng phần mềm.',
     category: 'Môn SWD392',
     badge: 'SWD392 SU 2024 FE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_SU2024_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392SU2024FE').then((module) => module.SAMPLE_QUIZ_SWD392_SU2024_FE),
   },
   {
     id: 'swd392_fa2024_fe',
@@ -379,7 +302,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi SWD392 Final Exam kỳ FA 2024 về UML, use case, kiến trúc phần mềm, thiết kế subsystem, SOA và cơ sở dữ liệu.',
     category: 'Môn SWD392',
     badge: 'SWD392 FA 2024 FE - 60 câu',
-    rawText: SAMPLE_QUIZ_SWD392_FA2024_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSWD392FA2024FE').then((module) => module.SAMPLE_QUIZ_SWD392_FA2024_FE),
   },
   {
     id: 'mln111_full',
@@ -388,7 +313,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 556 câu hỏi trắc nghiệm Triết học Mác - Lênin tổng hợp chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 556 câu',
-    rawText: SAMPLE_QUIZ_MLN111_FULL,
+    questionCount: 592,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111Full').then((module) => module.SAMPLE_QUIZ_MLN111_FULL),
   },
   {
     id: 'hcm292_fullsrc',
@@ -397,7 +324,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 656 câu hỏi trắc nghiệm Tư tưởng Hồ Chí Minh.',
     category: 'Môn HCM202',
     badge: 'Đề chuẩn 656 câu',
-    rawText: SAMPLE_QUIZ_HCM202_FULL,
+    questionCount: 656,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizHCM202').then((module) => module.SAMPLE_QUIZ_HCM202_FULL),
   },
   {
     id: 'hcm202_bakhi',
@@ -406,7 +335,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 640 câu hỏi trắc nghiệm Tư tưởng Hồ Chí Minh.',
     category: 'Môn HCM202',
     badge: 'Đề chuẩn 640 câu',
-    rawText: SAMPLE_QUIZ_HCM202_BAKHI,
+    questionCount: 640,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizHCM202BaKhi').then((module) => module.SAMPLE_QUIZ_HCM202_BAKHI),
   },
   {
     id: 'mln111_su26_c1fe',
@@ -415,7 +346,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Triết học Mác - Lênin Final Exam SU26 Ca 1.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SU26_C1FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SU26C1FE').then((module) => module.SAMPLE_QUIZ_MLN111_SU26_C1FE),
   },
   {
     id: 'mln111_su26_c2fe',
@@ -424,7 +357,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Triết học Mác - Lênin Final Exam SU26 Ca 2.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SU26_C2FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SU26C2FE').then((module) => module.SAMPLE_QUIZ_MLN111_SU26_C2FE),
   },
   {
     id: 'mln111_su26_re',
@@ -433,7 +368,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm ôn tập Triết học Mác - Lênin kỳ SU26 RE.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SU26_RE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SU26RE').then((module) => module.SAMPLE_QUIZ_MLN111_SU26_RE),
   },
   {
     id: 'mln111_sp25_fe',
@@ -442,7 +379,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 61 câu hỏi trắc nghiệm Triết học Mác - Lênin Final Exam SP25 chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 61 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SP25_FE,
+    questionCount: 61,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SP25FE').then((module) => module.SAMPLE_QUIZ_MLN111_SP25_FE),
   },
   {
     id: 'mln111_sp25_re',
@@ -451,7 +390,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Triết học Mác - Lênin kỳ SP25 RE chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SP25_RE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SP25RE').then((module) => module.SAMPLE_QUIZ_MLN111_SP25_RE),
   },
   {
     id: 'mln111_su25_bl5_fe',
@@ -460,7 +401,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Triết học Mác - Lênin SU25 BL5 FE chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN111',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN111_SU25_BL5_FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN111SU25BL5FE').then((module) => module.SAMPLE_QUIZ_MLN111_SU25_BL5_FE),
   },
   {
     id: 'mln122_full',
@@ -469,7 +412,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 510 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin tổng hợp chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 510 câu',
-    rawText: SAMPLE_QUIZ_MLN122_FULL,
+    questionCount: 540,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122Full').then((module) => module.SAMPLE_QUIZ_MLN122_FULL),
   },
   {
     id: 'mln122_fa23_feb5',
@@ -478,7 +423,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin FA23 FEB5 chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_FA23_FEB5,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122FA23FEB5').then((module) => module.SAMPLE_QUIZ_MLN122_FA23_FEB5),
   },
   {
     id: 'mln122_sp26_c2fe',
@@ -487,7 +434,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin SP26 Ca 2 chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_SP26_C2FE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122SP26C2FE').then((module) => module.SAMPLE_QUIZ_MLN122_SP26_C2FE),
   },
   {
     id: 'mln122_su26_fe_c1',
@@ -496,7 +445,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin SU26 Ca 1 chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_SU26_FE_C1,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122SU26C1FE').then((module) => module.SAMPLE_QUIZ_MLN122_SU26_FE_C1),
   },
   {
     id: 'mln122_su26_re',
@@ -505,7 +456,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin kỳ SU26 RE chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_SU26_RE,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122SU26RE').then((module) => module.SAMPLE_QUIZ_MLN122_SU26_RE),
   },
   {
     id: 'mln122_su25_b5_1',
@@ -514,7 +467,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin SU25 B5 chuẩn tiếng Việt có dấu.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_SU25_B5_1,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122SU25B51').then((module) => module.SAMPLE_QUIZ_MLN122_SU25_B5_1),
   },
   {
     id: 'mln122_su25_fe_c1_4330',
@@ -523,7 +478,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 60 câu hỏi trắc nghiệm Kinh tế chính trị Mác - Lênin SU25 FE C1, mã đề 4330.',
     category: 'Môn MLN122',
     badge: 'Đề chuẩn 60 câu',
-    rawText: SAMPLE_QUIZ_MLN122_SU25_FE_C1_4330,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122SU25FEC14330').then((module) => module.SAMPLE_QUIZ_MLN122_SU25_FE_C1_4330),
   },
   {
     id: 'mln122_quiz_thay_cho',
@@ -532,7 +489,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: '393 câu hỏi không trùng (trắc nghiệm và trả lời ngắn) tổng hợp từ tài liệu tham khảo Chương I-VI.',
     category: 'Môn MLN122',
     badge: 'Chương I-VI - 393 câu',
-    rawText: SAMPLE_QUIZ_MLN122_QUIZ_THAY_CHO,
+    questionCount: 393,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN122QuizThayCho').then((module) => module.SAMPLE_QUIZ_MLN122_QUIZ_THAY_CHO),
   },
   {
     id: 'jpd123_pt1',
@@ -541,7 +500,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 35 câu hỏi chữ tiếng Nhật JPD123 PT1 (đã loại 1 ảnh trùng).',
     category: 'Môn JPD123',
     badge: 'JPD123 PT1 - 35 câu',
-    rawText: SAMPLE_QUIZ_JPD123_PT1,
+    questionCount: 35,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123PT1').then((module) => module.SAMPLE_QUIZ_JPD123_PT1),
   },
   {
     id: 'jpd123_fa25_re_mc',
@@ -550,7 +511,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 30 câu hỏi tiếng Nhật FA25 RE MC dạng chữ.',
     category: 'Môn JPD123',
     badge: 'FA25 RE MC - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_FA25_RE_MC,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123More').then((module) => module.SAMPLE_QUIZ_JPD123_FA25_RE_MC),
   },
   {
     id: 'jpd123_sp26_c1fe',
@@ -559,7 +522,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 30 câu hỏi tiếng Nhật SP26 C1FE dạng chữ.',
     category: 'Môn JPD123',
     badge: 'SP26 C1FE - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SP26_C1FE,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123More').then((module) => module.SAMPLE_QUIZ_JPD123_SP26_C1FE),
   },
   {
     id: 'jpd123_sp26_c2fe',
@@ -568,7 +533,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 31 câu hỏi tiếng Nhật SP26 C2FE dạng chữ.',
     category: 'Môn JPD123',
     badge: 'SP26 C2FE - 31 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SP26_C2FE,
+    questionCount: 31,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123More').then((module) => module.SAMPLE_QUIZ_JPD123_SP26_C2FE),
   },
   {
     id: 'jpd123_su26_fe',
@@ -577,7 +544,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 30 câu hỏi tiếng Nhật SU26 FE dạng chữ.',
     category: 'Môn JPD123',
     badge: 'SU26 FE - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SU26_FE,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123More').then((module) => module.SAMPLE_QUIZ_JPD123_SU26_FE),
   },
   {
     id: 'jpd123_su26_re',
@@ -586,7 +555,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 30 câu hỏi tiếng Nhật SU26 RE dạng chữ.',
     category: 'Môn JPD123',
     badge: 'SU26 RE - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SU26_RE,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123More').then((module) => module.SAMPLE_QUIZ_JPD123_SU26_RE),
   },
   {
     id: 'jpd123_fa26_pt1_573928',
@@ -595,7 +566,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề Progress Test 1 JPD123 kỳ FA26 (HOLA · 08/10/2026) gồm 30 câu hỏi từ vựng, chữ Hán, ngữ pháp, sắp xếp câu và dịch Việt - Nhật.',
     category: 'Môn JPD123',
     badge: 'PT1 FA26 - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_FA26_PT1_573928,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_FA26_PT1_573928),
   },
   {
     id: 'jpd123_fa26_pt1_753826',
@@ -604,7 +577,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề Progress Test 1 JPD123 kỳ FA26 (HOLA · 03/10/2026) gồm 32 câu hỏi chữ Hán, hội thoại, dịch câu hai chiều và đọc hiểu ngắn.',
     category: 'Môn JPD123',
     badge: 'PT1 FA26 - 32 câu',
-    rawText: SAMPLE_QUIZ_JPD123_FA26_PT1_753826,
+    questionCount: 32,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_FA26_PT1_753826),
   },
   {
     id: 'jpd123_su26_b5_fe_157915',
@@ -613,7 +588,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Block 5 JPD123 kỳ SU26 (XAVALO · 27/08/2026) gồm 31 câu hỏi chữ Hán, từ vựng, ngữ pháp và đoạn văn đọc hiểu.',
     category: 'Môn JPD123',
     badge: 'Final B5 SU26 - 31 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SU26_B5_FE_157915,
+    questionCount: 31,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_SU26_B5_FE_157915),
   },
   {
     id: 'jpd123_su26_re_721295',
@@ -622,7 +599,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Retake JPD123 kỳ SU26 (HOLA · 07/08/2026) gồm 30 câu hỏi từ vựng, chữ Hán, ngữ pháp và đọc hiểu đầy đủ.',
     category: 'Môn JPD123',
     badge: 'Retake SU26 - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SU26_RE_721295,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_SU26_RE_721295),
   },
   {
     id: 'jpd123_su26_fe_276190',
@@ -631,7 +610,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam JPD123 kỳ SU26 (XAVALO · 31/07/2026) gồm 30 câu hỏi chữ Hán, trợ từ, chia thể động từ và đoạn văn đọc hiểu.',
     category: 'Môn JPD123',
     badge: 'Final SU26 - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SU26_FE_276190,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_SU26_FE_276190),
   },
   {
     id: 'jpd123_sp26_c1fe_860933',
@@ -640,7 +621,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam JPD123 kỳ SP26 (ALL · 03/04/2026 · mã 860933) gồm 31 câu hỏi từ vựng, chữ Hán, ngữ pháp và đọc hiểu.',
     category: 'Môn JPD123',
     badge: 'Final SP26 - 31 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SP26_C1FE_860933,
+    questionCount: 31,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_SP26_C1FE_860933),
   },
   {
     id: 'jpd123_sp26_c1fe_128307',
@@ -649,7 +632,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam JPD123 kỳ SP26 (XAVALO · 03/04/2026 · mã 128307) gồm 30 câu hỏi chữ Hán, ngữ pháp, hội thoại và đọc hiểu.',
     category: 'Môn JPD123',
     badge: 'Final SP26 - 30 câu',
-    rawText: SAMPLE_QUIZ_JPD123_SP26_C1FE_128307,
+    questionCount: 30,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizJPD123Fustation').then((module) => module.SAMPLE_QUIZ_JPD123_SP26_C1FE_128307),
   },
   {
     id: 'mkt209m_full',
@@ -658,7 +643,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 284 câu hỏi trắc nghiệm môn MKT209M (Content Marketing).',
     category: 'Môn MKT209M',
     badge: 'Đề chuẩn 284 câu',
-    rawText: SAMPLE_QUIZ_MKT209M,
+    questionCount: 284,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMKT209m').then((module) => module.SAMPLE_QUIZ_MKT209M),
   },
   {
     id: 'mkt301_full',
@@ -667,7 +654,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ ngân hàng 458 câu hỏi trắc nghiệm môn MKT301 (Marketing Research).',
     category: 'Môn MKT301',
     badge: 'Đề chuẩn 458 câu',
-    rawText: SAMPLE_QUIZ_MKT301,
+    questionCount: 458,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMKT301').then((module) => module.SAMPLE_QUIZ_MKT301),
   },
   {
     id: 'ccm301_hoc_bao_pass',
@@ -676,7 +665,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 444 câu hỏi CCM301 về quản lý khủng hoảng, truyền thông, các bên liên quan và danh tiếng tổ chức.',
     category: 'Môn CCM301',
     badge: '444 câu',
-    rawText: SAMPLE_QUIZ_CCM301,
+    questionCount: 444,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizCCM301').then((module) => module.SAMPLE_QUIZ_CCM301),
   },
   {
     id: 'bra301_quiz_ba_khi',
@@ -687,7 +678,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     badge: `${BRA301_QUESTION_IDS.length} câu · Update 23.11`,
     questionCount: BRA301_QUESTION_IDS.length,
     questionIds: BRA301_QUESTION_IDS,
-    rawText: SAMPLE_QUIZ_BRA301,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBRA301').then((module) => module.SAMPLE_QUIZ_BRA301),
   },
   {
     id: 'evn301_quiz_ba_khi',
@@ -696,7 +688,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 279 câu hỏi EVN301 về lập kế hoạch, ngân sách, địa điểm, vận hành, marketing và đánh giá sự kiện.',
     category: 'Môn EVN301',
     badge: '279 câu',
-    rawText: SAMPLE_QUIZ_EVN301,
+    questionCount: 279,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301').then((module) => module.SAMPLE_QUIZ_EVN301),
   },
   {
     id: 'vnc_quiz_ba_khi',
@@ -706,7 +700,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn VNC',
     badge: '498 câu · 12 nhóm',
     questionCount: 498,
-    rawText: SAMPLE_QUIZ_VNC,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizVNC').then((module) => module.SAMPLE_QUIZ_VNC),
   },
   {
     id: 'ssa_quiz_ba_khi',
@@ -716,7 +711,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn SSA101',
     badge: '153 câu · 6 nhóm',
     questionCount: 153,
-    rawText: SAMPLE_QUIZ_SSA,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSSA').then((module) => module.SAMPLE_QUIZ_SSA),
   },
   {
     id: 'ssa2_quiz_ba_khi',
@@ -726,7 +722,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn SSA101',
     badge: '251 câu · 8 nhóm',
     questionCount: 251,
-    rawText: SAMPLE_QUIZ_SSA2,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizSSA2').then((module) => module.SAMPLE_QUIZ_SSA2),
   },
   {
     id: 'mmk_final_full',
@@ -736,7 +733,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn MMK101',
     badge: '183 câu · 7 nhóm',
     questionCount: 183,
-    rawText: SAMPLE_QUIZ_MMK,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMMK').then((module) => module.SAMPLE_QUIZ_MMK),
   },
   {
     id: 'mmk2_quiz_ba_khi',
@@ -746,7 +744,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn MMK101',
     badge: '274 câu · 7 nhóm',
     questionCount: 274,
-    rawText: SAMPLE_QUIZ_MMK2,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMMK2').then((module) => module.SAMPLE_QUIZ_MMK2),
   },
   {
     id: 'mco302_quiz_ba_khi',
@@ -755,7 +754,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Bộ 316 câu hỏi trắc nghiệm MCO302 (gồm 31 câu mới update 23.11) về văn hóa, bản sắc, ngôn ngữ, phi ngôn từ, di cư, văn hóa đại chúng và quản trị xung đột.',
     category: 'Môn MCO302',
     badge: '316 câu · Update 23.11',
-    rawText: SAMPLE_QUIZ_MCO302,
+    questionCount: 316,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMCO302').then((module) => module.SAMPLE_QUIZ_MCO302),
   },
   {
     id: 'vnr202_quiz_ba_khi',
@@ -765,7 +766,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn VNR202',
     badge: 'Đề chuẩn 440 câu',
     questionCount: 440,
-    rawText: SAMPLE_QUIZ_VNR202_BAKHI,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizVNR202BaKhi').then((module) => module.SAMPLE_QUIZ_VNR202_BAKHI),
   },
   {
     id: 'mln131_quiz_ba_khi',
@@ -775,7 +777,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn MLN131',
     badge: 'Đề chuẩn 464 câu',
     questionCount: 464,
-    rawText: SAMPLE_QUIZ_MLN131_BAKHI,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN131BaKhi').then((module) => module.SAMPLE_QUIZ_MLN131_BAKHI),
   },
   {
     id: 'ipr102_su26_fe_873863',
@@ -784,7 +787,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam IPR102 kỳ SU26 (HOLA · 26/07/2026) gồm 50 câu hỏi về Copyright, Trade Mark, Design Right, Passing-off, Licensing và Luật SHTT Việt Nam.',
     category: 'Môn IPR102',
     badge: 'Final Exam SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_IPR102_SU26_FE_873863,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizIPR102').then((module) => module.SAMPLE_QUIZ_IPR102_SU26_FE_873863),
   },
   {
     id: 'ipr102_sp26_fe_138652',
@@ -793,7 +798,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam IPR102 kỳ SP26 (HOLA · 29/03/2026) gồm 50 câu hỏi về Reproduction, Moral Rights, TRIPS, Domain Names, Trade Mark và Design Registration.',
     category: 'Môn IPR102',
     badge: 'Final Exam SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_IPR102_SP26_FE_138652,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizIPR102').then((module) => module.SAMPLE_QUIZ_IPR102_SP26_FE_138652),
   },
   {
     id: 'ipr102_su25_fe_297132',
@@ -802,7 +809,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam IPR102 kỳ SU25 (XAVALO · 31/07/2025) gồm 50 câu hỏi về Public Domain, Berne/Paris/Madrid/TRIPS, Get-up, Passing-off và thực thi quyền SHTT.',
     category: 'Môn IPR102',
     badge: 'Final Exam SU25 - 50 câu',
-    rawText: SAMPLE_QUIZ_IPR102_SU25_FE_297132,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizIPR102').then((module) => module.SAMPLE_QUIZ_IPR102_SU25_FE_297132),
   },
   {
     id: 'evn301_fa26_fe_795371',
@@ -811,7 +820,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam EVN301 kỳ FA26 (XAVALO · 15/11/2026) gồm 50 câu hỏi về sàng lọc ý tưởng, lập kế hoạch, vận hành, quản trị rủi ro và đánh giá sự kiện.',
     category: 'Môn EVN301',
     badge: 'Final Exam FA26 - 50 câu',
-    rawText: SAMPLE_QUIZ_EVN301_FA26_FE_795371,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301Exams').then((module) => module.SAMPLE_QUIZ_EVN301_FA26_FE_795371),
   },
   {
     id: 'evn301_su26_re_927997',
@@ -820,7 +831,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake EVN301 kỳ SU26 (XAVALO · 02/08/2026) gồm 50 câu hỏi về khảo sát địa điểm, logistics, ngân sách, truyền thông và xử lý tình huống sự kiện.',
     category: 'Môn EVN301',
     badge: 'Retake SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_EVN301_SU26_RE_927997,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301Exams').then((module) => module.SAMPLE_QUIZ_EVN301_SU26_RE_927997),
   },
   {
     id: 'evn301_su26_fe_256728',
@@ -829,7 +842,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam EVN301 kỳ SU26 (XAVALO · 26/07/2026) gồm 50 câu hỏi về hậu cần sự kiện, tiến độ, điều phối nhân sự, an toàn và báo cáo sự cố.',
     category: 'Môn EVN301',
     badge: 'Final Exam SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_EVN301_SU26_FE_256728,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301Exams').then((module) => module.SAMPLE_QUIZ_EVN301_SU26_FE_256728),
   },
   {
     id: 'evn301_sp26_re_732984',
@@ -838,7 +853,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake EVN301 kỳ SP26 (HOLA · 05/04/2026) gồm 50 câu hỏi về lựa chọn địa điểm, quản lý nhà cung cấp, tài trợ, truyền thông và vận hành sự kiện.',
     category: 'Môn EVN301',
     badge: 'Retake SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_EVN301_SP26_RE_732984,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301Exams').then((module) => module.SAMPLE_QUIZ_EVN301_SP26_RE_732984),
   },
   {
     id: 'evn301_sp26_fe_462861',
@@ -847,7 +864,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam EVN301 kỳ SP26 (HOLA · 31/03/2026) gồm 50 câu hỏi về mô hình lập kế hoạch sự kiện, marketing, an ninh và đo lường phản hồi.',
     category: 'Môn EVN301',
     badge: 'Final Exam SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_EVN301_SP26_FE_462861,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizEVN301Exams').then((module) => module.SAMPLE_QUIZ_EVN301_SP26_FE_462861),
   },
   {
     id: 'mco302_su26_fe_944071',
@@ -856,7 +875,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam MCO302 kỳ SU26 (XAVALO · 28/07/2026) gồm 50 câu hỏi về đa dạng văn hóa, bản sắc, ngôn ngữ/phi ngôn từ, định kiến và xung đột liên văn hóa.',
     category: 'Môn MCO302',
     badge: 'Final Exam SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_MCO302_SU26_FE_944071,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMCO302Exams').then((module) => module.SAMPLE_QUIZ_MCO302_SU26_FE_944071),
   },
   {
     id: 'mco302_sp26_fe_683609',
@@ -865,7 +886,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam MCO302 kỳ SP26 (HOLA · 28/03/2026) gồm 50 câu hỏi về các góc nhìn bản sắc, biện chứng văn hóa, thích nghi và bối cảnh giao tiếp.',
     category: 'Môn MCO302',
     badge: 'Final Exam SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_MCO302_SP26_FE_683609,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMCO302Exams').then((module) => module.SAMPLE_QUIZ_MCO302_SP26_FE_683609),
   },
   {
     id: 'bra301_su26_re_536668',
@@ -874,7 +897,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake BRA301 kỳ SU26 (HOLA · 04/08/2026) gồm 50 câu hỏi về CBBE, định vị thương hiệu, phương pháp so sánh, truyền thông tích hợp và đo lường giá trị thương hiệu.',
     category: 'Môn BRA301',
     badge: 'Retake SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_BRA301_SU26_RE_536668,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBRA301Exams').then((module) => module.SAMPLE_QUIZ_BRA301_SU26_RE_536668),
   },
   {
     id: 'bra301_su26_fe_151258',
@@ -883,7 +908,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam BRA301 kỳ SU26 (HOLA · 26/07/2026) gồm 50 câu hỏi về Brand Elements, Brand Equity, Co-branding, Brand Extension và quản trị danh mục thương hiệu.',
     category: 'Môn BRA301',
     badge: 'Final Exam SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_BRA301_SU26_FE_151258,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBRA301Exams').then((module) => module.SAMPLE_QUIZ_BRA301_SU26_FE_151258),
   },
   {
     id: 'bra301_sp26_re_698261',
@@ -892,7 +919,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake BRA301 kỳ SP26 (XAVALO · 06/04/2026) gồm 50 câu hỏi về Licensing, định giá thương hiệu (Interbrand/BrandZ), Brand Architecture và Brand Resonance.',
     category: 'Môn BRA301',
     badge: 'Retake SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_BRA301_SP26_RE_698261,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBRA301Exams').then((module) => module.SAMPLE_QUIZ_BRA301_SP26_RE_698261),
   },
   {
     id: 'bra301_sp26_fe_264891',
@@ -901,7 +930,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam BRA301 kỳ SP26 (HOLA · 29/03/2026) gồm 50 câu hỏi về USP, Conjoint Analysis, Neuromarketing, chiến lược định giá và đặt tên thương hiệu.',
     category: 'Môn BRA301',
     badge: 'Final Exam SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_BRA301_SP26_FE_264891,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBRA301Exams').then((module) => module.SAMPLE_QUIZ_BRA301_SP26_FE_264891),
   },
   {
     id: 'prm393_su26_b5_fe',
@@ -910,7 +941,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Block 5 PRM393 kỳ SU26 (FuExam · 28/08/2026) gồm 50 câu hỏi về Flutter SDK, Widgets, CustomScrollView/Slivers, BLoC/Cubit, SharedPreferences/Hive, Animation và Testing.',
     category: 'Môn PRM393',
     badge: 'Final B5 SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SU26_B5_FE,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SU26_B5_FE),
   },
   {
     id: 'prm393_su26_re_395814',
@@ -919,7 +952,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake PRM393 kỳ SU26 (FuExam · 06/08/2026) gồm 50 câu hỏi về Dart OOP/Null Safety, MaterialApp/Column/GridView, Navigator, Provider/BLoC, REST API và SQLite.',
     category: 'Môn PRM393',
     badge: 'Retake SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SU26_RE_395814,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SU26_RE_395814),
   },
   {
     id: 'prm393_su26_fe_887674',
@@ -928,7 +963,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam PRM393 kỳ SU26 (XAVALO · 29/07/2026) gồm 50 câu hỏi về Flutter Widgets, Authentication Stream, Navigation, REST API, Async/Future và State Management (BLoC).',
     category: 'Môn PRM393',
     badge: 'Final Exam SU26 - 50 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SU26_FE_887674,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SU26_FE_887674),
   },
   {
     id: 'prm393_sp26_b5_fe',
@@ -937,7 +974,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Block 5 PRM393 kỳ SP26 (FuExam · 09/05/2026) gồm 48 câu hỏi về Widget Tree, BuildContext, BLoC/Stream/Cubit, Hive/SharedPreferences, Token Auth, Testing và Git.',
     category: 'Môn PRM393',
     badge: 'Final B5 SP26 - 48 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SP26_B5_FE,
+    questionCount: 48,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SP26_B5_FE),
   },
   {
     id: 'prm393_sp26_re_749532',
@@ -946,7 +985,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Retake PRM393 kỳ SP26 (XAVALO · 12/04/2026) gồm 50 câu hỏi về Dart, Flutter SDK, Stateful/Stateless Widgets, JWT, SQLite/SharedPreferences và kiến trúc ứng dụng di động.',
     category: 'Môn PRM393',
     badge: 'Retake SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SP26_RE_749532,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SP26_RE_749532),
   },
   {
     id: 'prm393_sp26_fe_604728',
@@ -955,7 +996,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam PRM393 kỳ SP26 (HOLA · 07/04/2026) gồm 50 câu hỏi về lập trình hướng đối tượng trong Dart, Layout Widgets, Form Validation, HTTP/JSON và triển khai Flutter.',
     category: 'Môn PRM393',
     badge: 'Final Exam SP26 - 50 câu',
-    rawText: SAMPLE_QUIZ_PRM393_SP26_FE_604728,
+    questionCount: 50,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SP26_FE_604728),
   },
   {
     id: 'ite302c_su26_re_609964',
@@ -965,7 +1008,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake SU26 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SU26_RE_609964,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU26_RE_609964),
   },
   {
     id: 'ite302c_su26_fe_254304',
@@ -974,7 +1018,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam ITE302c kỳ SU26 (XAVALO · 16/08/2026) gồm 60 câu hỏi về đạo đức nghề nghiệp CNTT, bảo mật & quyền riêng tư, sở hữu trí tuệ, trách nhiệm AI và phân tích rủi ro đạo đức.',
     category: 'Môn ITE302c',
     badge: 'Final Exam SU26 - 60 câu',
-    rawText: SAMPLE_QUIZ_ITE302C_SU26_FE_254304,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU26_FE_254304),
   },
   {
     id: 'ite302c_sp26_fe_481293',
@@ -983,7 +1029,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam ITE302c kỳ SP26 (ALL/HOLA · 06/05/2026) gồm 60 câu hỏi về các học thuyết đạo đức (Deontology, Utilitarianism, Virtue Ethics), GDPR, Cyberethics và trách nhiệm nghề nghiệp.',
     category: 'Môn ITE302c',
     badge: 'Final Exam SP26 - 60 câu',
-    rawText: SAMPLE_QUIZ_ITE302C_SP26_FE_481293,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP26_FE_481293),
   },
   {
     id: 'ite302c_sp26_re_454214',
@@ -992,7 +1040,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Retake ITE302c kỳ SP26 (ALL · 06/05/2026) gồm 60 câu hỏi về tuân thủ pháp lý, quyền riêng tư dữ liệu, sở hữu trí tuệ phần mềm, whistleblowing và quản trị AI.',
     category: 'Môn ITE302c',
     badge: 'Retake SP26 - 60 câu',
-    rawText: SAMPLE_QUIZ_ITE302C_SP26_RE_454214,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP26_RE_454214),
   },
   {
     id: 'ite302c_fa25_re',
@@ -1002,7 +1052,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake FA25 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_FA25_RE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_FA25_RE),
   },
   {
     id: 'ite302c_fa25_fe',
@@ -1012,7 +1063,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam FA25 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_FA25_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_FA25_FE),
   },
   {
     id: 'ite302c_su25_re_588210',
@@ -1021,7 +1073,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam Retake ITE302c kỳ SU25 (XAVALO · 30/08/2025) gồm 60 câu hỏi về quy tắc đạo đức ACM/IEEE, tội phạm mạng, kiểm duyệt Internet, tự do ngôn luận và chất lượng phần mềm.',
     category: 'Môn ITE302c',
     badge: 'Retake SU25 - 60 câu',
-    rawText: SAMPLE_QUIZ_ITE302C_SU25_RE_588210,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU25_RE_588210),
   },
   {
     id: 'ite302c_su25_fe_613752',
@@ -1030,7 +1084,9 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     description: 'Đề thi Final Exam ITE302c kỳ SU25 (XAVALO · 23/08/2025) gồm 60 câu hỏi về đạo đức doanh nghiệp CNTT, giám sát nơi làm việc, an toàn hệ thống trọng yếu và tác động xã hội của tự động hóa.',
     category: 'Môn ITE302c',
     badge: 'Final Exam SU25 - 60 câu',
-    rawText: SAMPLE_QUIZ_ITE302C_SU25_FE_613752,
+    questionCount: 60,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU25_FE_613752),
   },
   {
     id: 'ite302c_sp25_re',
@@ -1040,7 +1096,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake SP25 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SP25_RE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP25_RE),
   },
   {
     id: 'ite302c_sp25_fe',
@@ -1050,7 +1107,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam SP25 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SP25_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP25_FE),
   },
   {
     id: 'ite302c_fa24_re',
@@ -1060,7 +1118,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake FA24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_FA24_RE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_FA24_RE),
   },
   {
     id: 'ite302c_fa24_fe',
@@ -1070,7 +1129,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam FA24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_FA24_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_FA24_FE),
   },
   {
     id: 'ite302c_su24_re',
@@ -1080,7 +1140,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake SU24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SU24_RE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU24_RE),
   },
   {
     id: 'ite302c_su24_fe',
@@ -1090,7 +1151,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam SU24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SU24_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SU24_FE),
   },
   {
     id: 'ite302c_sp24_re',
@@ -1100,7 +1162,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Retake SP24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SP24_RE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP24_RE),
   },
   {
     id: 'ite302c_sp24_fe',
@@ -1110,7 +1173,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ITE302c',
     badge: 'Final Exam SP24 - 60 câu',
     questionCount: 60,
-    rawText: SAMPLE_QUIZ_ITE302C_SP24_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302c').then((module) => module.SAMPLE_QUIZ_ITE302C_SP24_FE),
   },
   {
     id: 'ada201c_su26_re_461006',
@@ -1120,7 +1184,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ADA201c',
     badge: 'Retake SU26 - 50 câu',
     questionCount: 50,
-    rawText: SAMPLE_QUIZ_ADA201C_SU26_RE_461006,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizADA201c').then((module) => module.SAMPLE_QUIZ_ADA201C_SU26_RE_461006),
   },
   {
     id: 'ada201c_su26_fe',
@@ -1130,7 +1195,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn ADA201c',
     badge: 'Final Exam SU26 - 50 câu',
     questionCount: 50,
-    rawText: SAMPLE_QUIZ_ADA201C_SU26_FE,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizADA201c').then((module) => module.SAMPLE_QUIZ_ADA201C_SU26_FE),
   },
   {
     id: 'bcj201c_quiz_ba_khi',
@@ -1140,7 +1206,8 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     category: 'Môn BCJ201c',
     badge: '203 câu · 7 nhóm',
     questionCount: 203,
-    rawText: SAMPLE_QUIZ_BCJ201C_BAKHI,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizBCJ201cBaKhi').then((module) => module.SAMPLE_QUIZ_BCJ201C_BAKHI),
   },
   {
     id: 'dps201c_quiz_ba_khi',

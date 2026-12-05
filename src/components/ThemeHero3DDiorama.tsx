@@ -1722,9 +1722,19 @@ export default function ThemeHero3DDiorama({
     window.addEventListener('resize', handleResize);
 
     let frameId = 0;
+    let isRunning = false;
+    let isIntersecting = true;
     let prevTime = performance.now() * 0.001;
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const animate = () => {
+      if (document.hidden || !isIntersecting) {
+        isRunning = false;
+        frameId = 0;
+        return;
+      }
       frameId = requestAnimationFrame(animate);
       const now = performance.now() * 0.001;
       const dt = Math.min(0.05, now - prevTime);
@@ -1757,10 +1767,49 @@ export default function ThemeHero3DDiorama({
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (prefersReducedMotion || isRunning || document.hidden || !isIntersecting) return;
+      isRunning = true;
+      prevTime = performance.now() * 0.001;
+      frameId = requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (!isRunning) return;
+      isRunning = false;
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isIntersecting = entries.some((entry) => entry.isIntersecting);
+          if (isIntersecting) startLoop();
+          else stopLoop();
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(container);
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    if (prefersReducedMotion) {
+      renderer.render(scene, camera);
+    } else {
+      startLoop();
+    }
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
       disposables.forEach((d) => d.dispose());

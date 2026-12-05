@@ -4,7 +4,7 @@ import { isAnswerTextSelection } from '../utils/quizTextSelection';
 import type { QuizPlayMode } from './QuizModeBar';
 import AskAI from './AskAI';
 import QuestionImages from './QuestionImages';
-import mascotCatImg from '../assets/mascot_cat.png';
+import mascotCatImg from '../assets/mascot_cat.webp';
 import {
   getUserXP,
   calculateLevel,
@@ -513,6 +513,8 @@ export default function CozyNightQuizView({
                 src={mascotCatImg}
                 alt="Scholar Cat Mascot"
                 className="cozy-xp-mascot-img"
+                loading="lazy"
+                decoding="async"
                 title="Mascot Mèo chăm chỉ"
               />
             </div>

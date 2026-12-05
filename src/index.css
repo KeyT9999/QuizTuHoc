@@ -1,6 +1,5 @@
-@import './styles/themeTokens.css';
-@import './styles/themeLearningModes.css';
-@import './styles/LotusZenTheme.css';
+@import './styles/themeBase.css';
+@import './styles/honVietBase.css';
 
 :root {
   font-family: Arial, Helvetica, sans-serif;

@@ -11,6 +11,7 @@ import {
   playWrongSound,
   playClickSound,
 } from '../utils/soundEffects';
+import '../styles/quizApp.css';
 import './Result.css';
 
 export interface ResultProps {

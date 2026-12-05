@@ -111,7 +111,6 @@
   background-position: center;
   background-repeat: no-repeat;
   transition: background-image 0.55s ease, transform 0.25s ease-out, filter 0.45s ease;
-  will-change: transform;
 }
 
 .shin-kasukabe-theme.is-focus-active .shin-stage-wallpaper {

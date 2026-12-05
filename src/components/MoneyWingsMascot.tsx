@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import flyingWingsImg from '../assets/money_flying_wings.png';
+import flyingWingsImg from '../assets/money_flying_wings.webp';
 import { playCashRegisterSound, playMoneyCountSound } from '../utils/soundEffects';
 import type { MoneyVaultFinish } from '../utils/studyStats';
 
@@ -217,6 +217,8 @@ export default function MoneyWingsMascot({
           src={flyingWingsImg}
           alt="Cọc tiền Đô la Mỹ có cánh"
           className="money-wings-img"
+          loading="lazy"
+          decoding="async"
           draggable={false}
         />
       </div>

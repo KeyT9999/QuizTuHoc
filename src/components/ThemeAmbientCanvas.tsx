@@ -115,20 +115,32 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
 
   useEffect(() => {
     if (!mouseEffectsEnabled) return;
+    if (
+      typeof window !== 'undefined'
+      && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isLowPowerViewport =
+      window.innerWidth <= 1024
+      || (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const cfg = THEME_CONFIG[theme] || THEME_CONFIG.default;
+    const activeMoteCount = isLowPowerViewport ? Math.max(10, Math.round(cfg.moteCount * 0.45)) : cfg.moteCount;
 
     // Initialize ambient motes
-    const motes: AmbientMote[] = Array.from({ length: cfg.moteCount }, (_, i) => {
+    const motes: AmbientMote[] = Array.from({ length: activeMoteCount }, (_, i) => {
       const color = cfg.colors[i % cfg.colors.length];
-      const isRainDrop = cfg.isRain && i < cfg.moteCount * 0.55;
+      const isRainDrop = cfg.isRain && i < activeMoteCount * 0.55;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -238,9 +250,35 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
 
     let frameId = 0;
     let tick = 0;
+    let lastFrameTime = 0;
+    let isRunning = false;
+    let scrollPauseUntil = 0;
 
-    const render = () => {
+    const handleScroll = () => {
+      scrollPauseUntil = performance.now() + 180;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const render = (now: number) => {
+      if (document.hidden) {
+        isRunning = false;
+        frameId = 0;
+        return;
+      }
       frameId = requestAnimationFrame(render);
+
+      // Pause canvas redraws while actively scrolling so compositor stays locked at 60fps
+      if (now < scrollPauseUntil) {
+        return;
+      }
+
+      // Throttle idle ambient frames on mobile/tablet to preserve smooth 60fps scrolling
+      const hasInteractiveBurst = trailSparks.length > 0 || webBursts.length > 0;
+      const minFrameInterval = isLowPowerViewport && !hasInteractiveBurst ? 33 : 0;
+      if (minFrameInterval > 0 && now - lastFrameTime < minFrameInterval) {
+        return;
+      }
+      lastFrameTime = now;
       tick += 0.016;
 
       ctx.clearRect(0, 0, width, height);
@@ -249,7 +287,7 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
       smoothMouseX += (mouseX - smoothMouseX) * 0.14;
       smoothMouseY += (mouseY - smoothMouseY) * 0.14;
 
-      if (isPointerActive) {
+      if (isPointerActive && !isLowPowerViewport) {
         const cursorGrad = ctx.createRadialGradient(
           smoothMouseX,
           smoothMouseY,
@@ -269,7 +307,7 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
       // Update & draw ambient motes
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        const isRainDrop = cfg.isRain && i < cfg.moteCount * 0.55;
+        const isRainDrop = cfg.isRain && i < activeMoteCount * 0.55;
 
         // Gentle cursor repulsion/swirl
         const dx = m.x - smoothMouseX;
@@ -313,8 +351,10 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
           ctx.fillText(m.glyph, m.x, m.y);
         } else {
           ctx.fillStyle = m.color;
-          ctx.shadowColor = m.color;
-          ctx.shadowBlur = 8;
+          if (!isLowPowerViewport) {
+            ctx.shadowColor = m.color;
+            ctx.shadowBlur = 8;
+          }
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
           ctx.fill();
@@ -463,10 +503,34 @@ export default function ThemeAmbientCanvas({ theme }: ThemeAmbientCanvasProps) {
       }
     };
 
-    render();
+    const startLoop = () => {
+      if (isRunning || document.hidden) return;
+      isRunning = true;
+      frameId = requestAnimationFrame(render);
+    };
+
+    const stopLoop = () => {
+      if (!isRunning) return;
+      isRunning = false;
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('theme-particle-burst', handleCustomBurst);

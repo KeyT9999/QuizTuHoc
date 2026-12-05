@@ -115,7 +115,11 @@ export const CATEGORY_META_MAP: Record<CourseCategory, CategoryMeta> = Object.fr
  * Một môn học có thể thuộc 1, 2, 3 hoặc 4 khối ngành (ví dụ: PMG201c thuộc CNTT + Kinh tế;
  * BRA301 / EVN301 thuộc Marketing + Truyền thông + Kinh tế; WDU202c/203c thuộc Design + CNTT).
  */
+const courseCategoriesCache = new WeakMap<Pick<Course, 'code' | 'name' | 'description'>, MajorCategoryKey[]>();
+
 export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'description'>): MajorCategoryKey[] {
+  const cached = courseCategoriesCache.get(course);
+  if (cached) return cached;
   const code = String(course.code || '').toUpperCase().trim();
   const text = `${course.code} ${course.name} ${course.description || ''}`.toLowerCase();
   const cats = new Set<MajorCategoryKey>();
@@ -251,6 +255,7 @@ export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'desc
   // Sắp xếp ưu tiên khối ngành chính của môn học lên đầu để chọn màu sắc/icon đại diện chuẩn nhất
   const list = [...cats];
   list.sort((a, b) => getPrimaryPriority(code, a) - getPrimaryPriority(code, b));
+  courseCategoriesCache.set(course, list);
   return list;
 }
 

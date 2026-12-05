@@ -1,0 +1,653 @@
+/* ==========================================================================
+   HỒN VIỆT DEFAULT THEME — EAGER CORE CSS
+   Extracted from themeTokens.css so default first-paint loads zero extra theme packs.
+   ========================================================================== */
+
+[data-theme="hon-viet"] {
+  --theme-id: "hon-viet";
+  --theme-bg-body: #180406;
+  --theme-bg-body-img:
+    radial-gradient(circle at 50% 12%, rgba(245, 158, 11, 0.1), transparent 40%),
+    radial-gradient(circle at 10% 85%, rgba(185, 28, 28, 0.18), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(185, 28, 28, 0.18), transparent 40%),
+    linear-gradient(180deg, #250508 0%, #180305 50%, #0e0203 100%);
+  --theme-bg-surface: #fbf8f2;
+  --theme-bg-card: rgba(255, 255, 255, 0.95);
+  --theme-bg-card-hover: #ffffff;
+  --theme-bg-header: linear-gradient(90deg, #70060a 0%, #8f0d12 40%, #5e0508 100%);
+  --theme-bg-subtle: #f8f1e8;
+  --theme-bg-input: #ffffff;
+  --theme-border: rgba(245, 158, 11, 0.38);
+  --theme-border-hover: #b91c1c;
+  --theme-border-accent: #b91c1c;
+  --theme-text-primary: #1c1917;
+  --theme-text-secondary: #44403c;
+  --theme-text-muted: #78716c;
+  --theme-text-sub: #a8a29e;
+  --theme-accent-primary: #b91c1c;
+  --theme-accent-primary-hover: #991b1b;
+  --theme-accent-soft: rgba(185, 28, 28, 0.12);
+  --theme-accent-text: #ffffff;
+  --theme-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --theme-shadow-md: 0 6px 20px rgba(120, 2, 6, 0.18), 0 0 12px rgba(245, 158, 11, 0.15);
+  --theme-shadow-lg: 0 12px 32px rgba(120, 2, 6, 0.28), 0 0 22px rgba(245, 158, 11, 0.22);
+
+  --home-bg: var(--theme-bg-body);
+  --home-card-bg: var(--theme-bg-card);
+  --home-border: var(--theme-border);
+  --home-border-hover: var(--theme-border-hover);
+  --home-text-main: var(--theme-text-primary);
+  --home-text-muted: var(--theme-text-muted);
+  --home-text-sub: var(--theme-text-sub);
+  --home-primary: var(--theme-accent-primary);
+  --home-primary-hover: var(--theme-accent-primary-hover);
+  --home-primary-soft: var(--theme-accent-soft);
+
+  --course-bg: var(--theme-bg-body);
+  --course-card-bg: var(--theme-bg-card);
+  --course-border: var(--theme-border);
+  --course-border-hover: var(--theme-border-hover);
+  --course-text-main: var(--theme-text-primary);
+  --course-text-muted: var(--theme-text-muted);
+  --course-text-sub: var(--theme-text-sub);
+  --course-primary: var(--theme-accent-primary);
+  --course-primary-hover: var(--theme-accent-primary-hover);
+  --course-primary-soft: var(--theme-accent-soft);
+}
+
+[data-theme="hon-viet"] .home-navbar,
+[data-theme="hon-viet"] .course-nav {
+  background: var(--theme-bg-header) !important;
+  border-bottom: 2px solid rgba(245, 158, 11, 0.5) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="hon-viet"] .home-brand-name,
+[data-theme="hon-viet"] .course-brand-name {
+  color: #ffffff !important;
+}
+
+[data-theme="hon-viet"] .home-brand-subtitle,
+[data-theme="hon-viet"] .course-brand-subtitle {
+  color: #fde68a !important;
+}
+
+[data-theme="hon-viet"] .home-nav-item,
+[data-theme="hon-viet"] .course-nav-item {
+  color: #fce7f3 !important;
+}
+
+[data-theme="hon-viet"] .course-back-btn {
+  color: #fef3c7 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(254, 240, 138, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .home-nav-item:hover,
+[data-theme="hon-viet"] .course-nav-item:hover,
+[data-theme="hon-viet"] .course-back-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="hon-viet"] .home-nav-item.active,
+[data-theme="hon-viet"] .course-nav-item.active {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(254, 240, 138, 0.4) !important;
+}
+
+[data-theme="hon-viet"] .home-hero-eyebrow,
+[data-theme="hon-viet"] .course-hero-badge,
+.theme-hon-viet .home-hero-eyebrow,
+.theme-hon-viet .course-hero-badge {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.55) !important;
+  color: #fef08a !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7) !important;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.2) !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="hon-viet"] .home-hero-title,
+[data-theme="hon-viet"] .course-hero-title,
+.theme-hon-viet .home-hero-title,
+.theme-hon-viet .course-hero-title {
+  color: #fffbeb !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(245, 158, 11, 0.25) !important;
+}
+
+[data-theme="hon-viet"] .home-gradient-text,
+.theme-hon-viet .home-gradient-text {
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #fef9c3 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.4)) !important;
+}
+
+[data-theme="hon-viet"] .home-hero-desc,
+[data-theme="hon-viet"] .course-hero-desc,
+.theme-hon-viet .home-hero-desc,
+.theme-hon-viet .course-hero-desc {
+  color: #fde68a !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="hon-viet"] .home-floating-grad-cap,
+.theme-hon-viet .home-floating-grad-cap {
+  background: linear-gradient(135deg, #fffcf5 0%, #fdf5e6 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.6) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(245, 158, 11, 0.25) !important;
+}
+
+[data-theme="hon-viet"] .subject-card,
+[data-theme="hon-viet"] .exam-card,
+.theme-hon-viet .subject-card,
+.theme-hon-viet .exam-card {
+  background: linear-gradient(155deg, #fffdf8 0%, #fdf6ea 60%, #faefe0 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(45, 4, 8, 0.28), 0 0 16px rgba(245, 158, 11, 0.12) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+[data-theme="hon-viet"] .subject-card:hover,
+[data-theme="hon-viet"] .exam-card:hover,
+.theme-hon-viet .subject-card:hover,
+.theme-hon-viet .exam-card:hover {
+  border-color: #f59e0b !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 36px rgba(45, 4, 8, 0.38), 0 0 24px rgba(245, 158, 11, 0.28) !important;
+}
+
+[data-theme="hon-viet"] .subject-code-title,
+[data-theme="hon-viet"] .exam-title,
+.theme-hon-viet .subject-code-title,
+.theme-hon-viet .exam-title {
+  color: #2a0508 !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.4px !important;
+}
+
+[data-theme="hon-viet"] .subject-name-text,
+[data-theme="hon-viet"] .exam-subject-sub,
+.theme-hon-viet .subject-name-text,
+.theme-hon-viet .exam-subject-sub {
+  color: #851015 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="hon-viet"] .subject-desc-text,
+[data-theme="hon-viet"] .exam-desc,
+.theme-hon-viet .subject-desc-text,
+.theme-hon-viet .exam-desc {
+  color: #4a1d0f !important;
+  line-height: 1.55 !important;
+}
+
+[data-theme="hon-viet"] .subject-stat-value,
+[data-theme="hon-viet"] .exam-stat-num,
+[data-theme="hon-viet"] .exam-progress-val,
+[data-theme="hon-viet"] .course-stat-number,
+.theme-hon-viet .subject-stat-value,
+.theme-hon-viet .exam-stat-num,
+.theme-hon-viet .exam-progress-val,
+.theme-hon-viet .course-stat-number {
+  color: #7f1d1d !important;
+  font-weight: 850 !important;
+}
+
+[data-theme="hon-viet"] .subject-stat-label,
+[data-theme="hon-viet"] .exam-stat-label,
+[data-theme="hon-viet"] .exam-progress-label,
+[data-theme="hon-viet"] .course-stat-label,
+.theme-hon-viet .subject-stat-label,
+.theme-hon-viet .exam-stat-label,
+.theme-hon-viet .exam-progress-label,
+.theme-hon-viet .course-stat-label {
+  color: #78350f !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="hon-viet"] .subject-stat-icon-wrap,
+[data-theme="hon-viet"] .exam-stat-pill,
+.theme-hon-viet .subject-stat-icon-wrap,
+.theme-hon-viet .exam-stat-pill {
+  background: rgba(254, 243, 199, 0.7) !important;
+  border: 1px solid rgba(217, 119, 6, 0.3) !important;
+  color: #78350f !important;
+}
+
+[data-theme="hon-viet"] .subject-icon-box,
+.theme-hon-viet .subject-icon-box {
+  background: linear-gradient(135deg, #fee2e2 0%, #fef3c7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  color: #991b1b !important;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.15) !important;
+}
+
+[data-theme="hon-viet"] .subject-code-badge,
+[data-theme="hon-viet"] .exam-badge,
+.theme-hon-viet .subject-code-badge,
+.theme-hon-viet .exam-badge {
+  background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+  color: #851015 !important;
+  border: 1px solid rgba(217, 119, 6, 0.45) !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="hon-viet"] .subject-cta-btn,
+[data-theme="hon-viet"] .exam-cta-btn,
+.theme-hon-viet .subject-cta-btn,
+.theme-hon-viet .exam-cta-btn {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+  color: #fffbeb !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .subject-cta-btn:hover,
+[data-theme="hon-viet"] .exam-cta-btn:hover,
+.theme-hon-viet .subject-cta-btn:hover,
+.theme-hon-viet .exam-cta-btn:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45) !important;
+  transform: translateY(-2px) !important;
+}
+
+[data-theme="hon-viet"] .course-stat-card,
+.theme-hon-viet .course-stat-card {
+  background: linear-gradient(155deg, #fffdf8 0%, #fdf6ea 60%, #faefe0 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  box-shadow: 0 6px 20px rgba(45, 4, 8, 0.22) !important;
+}
+
+[data-theme="hon-viet"] .course-stat-icon-wrap.purple,
+[data-theme="hon-viet"] .course-stat-icon-wrap.blue,
+[data-theme="hon-viet"] .course-stat-icon-wrap.ring-box,
+.theme-hon-viet .course-stat-icon-wrap.purple,
+.theme-hon-viet .course-stat-icon-wrap.blue,
+.theme-hon-viet .course-stat-icon-wrap.ring-box {
+  background: rgba(254, 243, 199, 0.8) !important;
+  border: 1px solid rgba(217, 119, 6, 0.4) !important;
+  color: #991b1b !important;
+}
+
+[data-theme="hon-viet"] .home-search-input,
+[data-theme="hon-viet"] .exam-search-input,
+.theme-hon-viet .home-search-input,
+.theme-hon-viet .exam-search-input {
+  background: #fffdfa !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  color: #2a0508 !important;
+}
+
+[data-theme="hon-viet"] .home-sort-btn,
+[data-theme="hon-viet"] .exam-sort-btn,
+.theme-hon-viet .home-sort-btn,
+.theme-hon-viet .exam-sort-btn {
+  background: #fffdfa !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  color: #2a0508 !important;
+}
+
+[data-theme="hon-viet"] .home-category-chip,
+.theme-hon-viet .home-category-chip {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.45) !important;
+  color: #fef08a !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="hon-viet"] .home-category-chip:hover,
+.theme-hon-viet .home-category-chip:hover {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+[data-theme="hon-viet"] .home-category-chip.active,
+.theme-hon-viet .home-category-chip.active {
+  background: linear-gradient(135deg, #b91c1c, #991b1b) !important;
+  border-color: #f59e0b !important;
+  color: #fffbeb !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .subject-card-add,
+.theme-hon-viet .subject-card-add {
+  background: linear-gradient(155deg, #fffdf8 0%, #fdf6ea 60%, #faefe0 100%) !important;
+  border: 1.5px dashed rgba(217, 119, 6, 0.5) !important;
+  box-shadow: 0 8px 24px rgba(45, 4, 8, 0.22) !important;
+}
+
+[data-theme="hon-viet"] .subject-card-add:hover,
+.theme-hon-viet .subject-card-add:hover {
+  border-color: #f59e0b !important;
+  background: #fffcf5 !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 14px 32px rgba(45, 4, 8, 0.32), 0 0 18px rgba(245, 158, 11, 0.2) !important;
+}
+
+[data-theme="hon-viet"] .add-info-text h3,
+.theme-hon-viet .add-info-text h3 {
+  color: #2a0508 !important;
+}
+
+[data-theme="hon-viet"] .add-info-text p,
+.theme-hon-viet .add-info-text p {
+  color: #4a1d0f !important;
+}
+
+[data-theme="hon-viet"] .add-icon-circle,
+.theme-hon-viet .add-icon-circle {
+  background: linear-gradient(135deg, #fee2e2 0%, #fef3c7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  color: #991b1b !important;
+}
+
+[data-theme="hon-viet"] .add-btn,
+.theme-hon-viet .add-btn {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+  color: #fffbeb !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  box-shadow: 0 4px 12px rgba(153, 27, 27, 0.3) !important;
+}
+
+[data-theme="hon-viet"] .home-empty-state,
+.theme-hon-viet .home-empty-state {
+  background: linear-gradient(155deg, #fffdf8 0%, #fdf6ea 100%) !important;
+  border: 1.5px dashed rgba(217, 119, 6, 0.5) !important;
+  color: #4a1d0f !important;
+}
+
+[data-theme="hon-viet"] .home-empty-state h3,
+.theme-hon-viet .home-empty-state h3 {
+  color: #2a0508 !important;
+}
+
+[data-theme="hon-viet"] .result-page {
+  background: transparent !important;
+}
+
+[data-theme="hon-viet"] .global-theme-toggle-btn {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+  border-color: #fef08a !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .global-theme-toggle-btn:hover {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-header,
+.theme-hon-viet .quiz-v2-header {
+  background: linear-gradient(135deg, #4d0a0e 0%, #6b0c10 45%, #851015 100%) !important;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.5) !important;
+  box-shadow: 0 4px 24px rgba(77, 10, 14, 0.5), 0 0 18px rgba(245, 158, 11, 0.15) !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-title,
+.theme-hon-viet .quiz-v2-title {
+  color: #fef08a !important;
+  text-shadow: 0 0 10px rgba(254, 240, 138, 0.4);
+}
+
+[data-theme="hon-viet"] .quiz-progress-ring-text,
+.theme-hon-viet .quiz-progress-ring-text {
+  color: #fef08a !important;
+}
+
+[data-theme="hon-viet"] .quiz-progress-ring-label strong,
+.theme-hon-viet .quiz-progress-ring-label strong {
+  color: #fef9c3 !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-part-selector,
+.theme-hon-viet .quiz-v2-part-selector {
+  background: rgba(60, 8, 12, 0.85) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-part-nav-btn,
+.theme-hon-viet .quiz-v2-part-nav-btn {
+  color: #fef08a !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-part-select,
+.theme-hon-viet .quiz-v2-part-select,
+[data-theme="hon-viet"] .quiz-v2-part-select-btn,
+.theme-hon-viet .quiz-v2-part-select-btn {
+  color: #fef08a !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-header-btn,
+.theme-hon-viet .quiz-v2-header-btn,
+[data-theme="hon-viet"] .quiz-v2-header-icon-btn,
+.theme-hon-viet .quiz-v2-header-icon-btn {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  color: #fef9c3 !important;
+}
+
+[data-theme="hon-viet"] .quiz-v2-header-btn:hover,
+.theme-hon-viet .quiz-v2-header-btn:hover,
+[data-theme="hon-viet"] .quiz-v2-header-icon-btn:hover,
+.theme-hon-viet .quiz-v2-header-icon-btn:hover {
+  background: rgba(245, 158, 11, 0.3) !important;
+  border-color: #fde047 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .quiz-mode-hub,
+.theme-hon-viet .quiz-mode-hub {
+  background: linear-gradient(90deg, rgba(45, 5, 8, 0.96) 0%, rgba(65, 8, 12, 0.96) 50%, rgba(38, 4, 7, 0.96) 100%) !important;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.38) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="hon-viet"] .quiz-mode-pill-btn,
+.theme-hon-viet .quiz-mode-pill-btn {
+  color: #fde68a !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(245, 158, 11, 0.2) !important;
+}
+
+[data-theme="hon-viet"] .quiz-mode-pill-btn:hover,
+.theme-hon-viet .quiz-mode-pill-btn:hover {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(254, 240, 138, 0.5) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="hon-viet"] .quiz-mode-pill-btn.is-active,
+.theme-hon-viet .quiz-mode-pill-btn.is-active {
+  background: linear-gradient(135deg, #b91c1c, #991b1b) !important;
+  color: #fef08a !important;
+  border-color: #f59e0b !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.32) !important;
+}
+
+.theme-diorama-aura.aura-hon-viet {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.45) 0%, rgba(185, 28, 28, 0.28) 55%, transparent 75%);
+}
+
+[data-theme="hon-viet"] .subject-progress-label {
+  color: #78350f !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="hon-viet"] .subject-progress-percent {
+  color: #b91c1c !important;
+  font-weight: 850 !important;
+}
+
+[data-theme="hon-viet"] .ask-ai {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme="hon-viet"] .ask-ai-toolbar,
+.ask-ai-theme-hon-viet .ask-ai-toolbar {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border: 1.5px solid #d97706 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.12) !important;
+}
+
+[data-theme="hon-viet"] .ask-ai-toolbar-icon,
+.ask-ai-theme-hon-viet .ask-ai-toolbar-icon {
+  background: linear-gradient(135deg, #b91c1c, #991b1b) !important;
+  border: 1px solid #f59e0b !important;
+  color: #fef08a !important;
+}
+
+[data-theme="hon-viet"] .ask-ai-toolbar-copy strong,
+.ask-ai-theme-hon-viet .ask-ai-toolbar-copy strong {
+  color: #7f1d1d !important;
+}
+
+[data-theme="hon-viet"] .ask-ai-toolbar-copy span,
+[data-theme="hon-viet"] .ask-ai-toolbar-copy span:last-child,
+.ask-ai-theme-hon-viet .ask-ai-toolbar-copy span,
+.ask-ai-theme-hon-viet .ask-ai-toolbar-copy span:last-child {
+  color: #92400e !important;
+}
+
+[data-theme="hon-viet"] .ask-ai-toggle,
+.ask-ai-theme-hon-viet .ask-ai-toggle {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
+  border: 1px solid #fcd34d !important;
+  color: #fef08a !important;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28) !important;
+}
+
+@media (max-width: 640px) {
+  [data-theme="hon-viet"] .quiz-mobile-back-btn,
+  .theme-hon-viet .quiz-mobile-back-btn,
+  [data-theme="hon-viet"] .quiz-mobile-icon-btn,
+  .theme-hon-viet .quiz-mobile-icon-btn {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.48) !important;
+    color: #fef9c3 !important;
+  }
+
+  [data-theme="hon-viet"] .quiz-mobile-count-pill,
+  .theme-hon-viet .quiz-mobile-count-pill {
+    background: rgba(245, 158, 11, 0.28) !important;
+    color: #fef08a !important;
+  }
+
+  [data-theme="hon-viet"] .quiz-mobile-more-btn.is-open,
+  .theme-hon-viet .quiz-mobile-more-btn.is-open {
+    background: rgba(245, 158, 11, 0.34) !important;
+    border-color: #fde047 !important;
+    color: #ffffff !important;
+  }
+
+  [data-theme="hon-viet"] .quiz-mobile-tools-drawer,
+  .theme-hon-viet .quiz-mobile-tools-drawer {
+    background: rgba(52, 6, 9, 0.98) !important;
+    border-bottom: 1.5px solid rgba(245, 158, 11, 0.45) !important;
+  }
+
+  [data-theme="hon-viet"] .quiz-mobile-tool-chip,
+  .theme-hon-viet .quiz-mobile-tool-chip {
+    background: rgba(127, 29, 29, 0.55) !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+    color: #fef9c3 !important;
+  }
+
+  [data-theme="hon-viet"] .quiz-mobile-tool-chip.is-highlighted,
+  .theme-hon-viet .quiz-mobile-tool-chip.is-highlighted {
+    background: rgba(245, 158, 11, 0.26) !important;
+    border-color: #f59e0b !important;
+    color: #ffffff !important;
+  }
+}
+
+[data-theme="hon-viet"] .quiz-v2-wrapper {
+  background: transparent !important;
+}
+
+[data-theme="hon-viet"] .home-footer,
+[data-theme="hon-viet"] .course-footer {
+  background: linear-gradient(90deg, rgba(46, 5, 8, 0.96), rgba(64, 8, 12, 0.95), rgba(38, 4, 7, 0.96)) !important;
+  border-top: 1.5px solid rgba(245, 158, 11, 0.42) !important;
+  color: #fde68a !important;
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="hon-viet"] .home-footer a,
+[data-theme="hon-viet"] .course-footer a {
+  color: #fef3c7 !important;
+}
+
+[data-theme="hon-viet"] .home-footer a:hover,
+[data-theme="hon-viet"] .course-footer a:hover {
+  color: #fbbf24 !important;
+}
+
+[data-theme="hon-viet"] .subject-card-add .home-hero-eyebrow {
+  background: linear-gradient(135deg, #991b1b, #7f1d1d) !important;
+  border: 1px solid rgba(245, 158, 11, 0.65) !important;
+  color: #fef08a !important;
+  text-shadow: none !important;
+}
+
+[data-theme="hon-viet"] .exam-add-card {
+  background: linear-gradient(155deg, #fffdf8 0%, #fdf6ea 60%, #faefe0 100%) !important;
+  border: 1.5px dashed rgba(217, 119, 6, 0.55) !important;
+  box-shadow: 0 10px 24px rgba(45, 4, 8, 0.24) !important;
+}
+
+[data-theme="hon-viet"] .exam-add-icon-box {
+  background: linear-gradient(135deg, #fee2e2 0%, #fef3c7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.45) !important;
+  color: #991b1b !important;
+}
+
+[data-theme="hon-viet"] .exam-add-badge {
+  color: #991b1b !important;
+}
+
+[data-theme="hon-viet"] .exam-add-title {
+  color: #2a0508 !important;
+}
+
+[data-theme="hon-viet"] .exam-add-desc {
+  color: #4a1d0f !important;
+}
+
+[data-theme="hon-viet"] .exam-add-btn {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.5) !important;
+  color: #fffbeb !important;
+}
+
+[data-theme="hon-viet"] .course-hero-icon-box {
+  background: linear-gradient(145deg, rgba(153, 27, 27, 0.55), rgba(120, 20, 20, 0.72)) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.58) !important;
+  color: #fde68a !important;
+  box-shadow: 0 8px 22px rgba(40, 2, 5, 0.45) !important;
+}
+
+/* Eliminate expensive offscreen blur/filter passes on touch & tablet viewports */
+@media (hover: none), (max-width: 1024px) {
+  [data-theme="hon-viet"] .home-gradient-text,
+  .theme-hon-viet .home-gradient-text {
+    filter: none !important;
+  }
+
+  [data-theme="hon-viet"] .home-navbar,
+  [data-theme="hon-viet"] .course-nav,
+  [data-theme="hon-viet"] .home-search-input,
+  [data-theme="hon-viet"] .home-sort-btn,
+  [data-theme="hon-viet"] .home-category-chip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

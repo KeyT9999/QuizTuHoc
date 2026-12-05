@@ -5,10 +5,10 @@ import type { QuizPlayMode } from './QuizModeBar';
 import AskAI from './AskAI';
 import QuestionImages from './QuestionImages';
 import MoneyWingsMascot, { type MoneyMood } from './MoneyWingsMascot';
-import moneyBgObsidian from '../assets/money_bg_obsidian.jpg';
-import moneyBgEmerald from '../assets/money_bg_emerald.jpg';
-import moneyBgGold from '../assets/money_bg_gold.jpg';
-import moneyUsdBillImg from '../assets/money_usd_bill.png';
+import moneyBgObsidian from '../assets/money_bg_obsidian.webp';
+import moneyBgEmerald from '../assets/money_bg_emerald.webp';
+import moneyBgGold from '../assets/money_bg_gold.webp';
+import moneyUsdBillImg from '../assets/money_usd_bill.webp';
 import { useTheme } from '../context/ThemeContext';
 import { playCashRegisterSound, playMoneyCountSound } from '../utils/soundEffects';
 import {
