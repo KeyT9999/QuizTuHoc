@@ -338,6 +338,8 @@
   .zen-temple-seal-wrap,
   .zen-multi-check-wrap,
   .hon-viet-multi-check-wrap,
+  .doraemon-progress-bar-wrap,
+  .doraemon-keyboard-hints,
   .cozy-bookmark-btn {
     display: none !important;
   }
@@ -374,7 +376,9 @@
   .cozy-actions-bar,
   .fantasy-actions-bar,
   .hon-viet-actions,
-  .zen-nav-bottom-row {
+  .zen-nav-bottom-row,
+  .doraemon-card-actions,
+  .doraemon-ask-ai-wrap {
     display: none !important;
   }
 
@@ -864,5 +868,53 @@
   .mobile-quiz-dock-lotus-zen-sanctuary .mobile-dock-next {
     background: linear-gradient(135deg, #7b3026 0%, #a77636 100%);
     box-shadow: 0 4px 14px rgba(167, 118, 54, 0.4);
+  }
+
+  /* ---- Theme: Doraemon Gadget ---- */
+  .mobile-quiz-dock-doraemon-gadget {
+    background: rgba(8, 22, 48, 0.96);
+    border-top-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .mobile-quiz-dock-doraemon-gadget .mobile-dock-prev,
+  .mobile-quiz-dock-doraemon-gadget .mobile-dock-reveal {
+    background: rgba(15, 34, 68, 0.9);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #e0f2fe;
+  }
+
+  .mobile-quiz-dock-doraemon-gadget .mobile-dock-ai {
+    background: rgba(250, 204, 21, 0.2);
+    border-color: rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+  }
+
+  .mobile-quiz-dock-doraemon-gadget .mobile-dock-next {
+    background: linear-gradient(135deg, #0096e6 0%, #0284c7 100%);
+    box-shadow: 0 4px 14px rgba(0, 150, 230, 0.4);
+  }
+
+  [data-theme="doraemon-gadget"][data-doraemon-scene="sky"] .mobile-quiz-dock-doraemon-gadget,
+  [data-theme="doraemon-gadget"][data-doraemon-scene="room"] .mobile-quiz-dock-doraemon-gadget {
+    background: rgba(240, 249, 255, 0.96);
+    border-top-color: rgba(0, 150, 230, 0.42);
+    box-shadow: 0 -8px 22px rgba(0, 150, 230, 0.14);
+  }
+
+  [data-theme="doraemon-gadget"][data-doraemon-scene="sky"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-prev,
+  [data-theme="doraemon-gadget"][data-doraemon-scene="sky"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-reveal,
+  [data-theme="doraemon-gadget"][data-doraemon-scene="room"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-prev,
+  [data-theme="doraemon-gadget"][data-doraemon-scene="room"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-reveal {
+    background: #ffffff;
+    border-color: #7dd3fc;
+    color: #0369a1;
+  }
+
+  [data-theme="doraemon-gadget"][data-doraemon-scene="sky"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-ai,
+  [data-theme="doraemon-gadget"][data-doraemon-scene="room"] .mobile-quiz-dock-doraemon-gadget .mobile-dock-ai {
+    background: #fef9c3;
+    border-color: #f59e0b;
+    color: #92400e;
   }
 }

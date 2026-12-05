@@ -128,6 +128,7 @@ import DoraemonMascot from './components/DoraemonMascot';
 import ThemeAmbientCanvas from './components/ThemeAmbientCanvas';
 import { useTheme } from './context/ThemeContext';
 import './App.css';
+import './styles/ipadResponsive.css';
 
 interface KnowledgeGroupConfig {
   courseLabel: string;

@@ -239,9 +239,12 @@ export default function Flashcard({ flashcardSet, onBack }: FlashcardProps) {
           ))}
         </div>
 
-        {/* Keyboard hint */}
+        {/* Keyboard & Touch hints */}
         <p className="fc-keyboard-hint">
           ⌨ Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ, <kbd>Space</kbd> để lật
+        </p>
+        <p className="fc-touch-hint">
+          👆 Chạm vào thẻ để lật · Bấm ‹ › hoặc chọn số bên trên để chuyển thẻ
         </p>
       </main>
     </div>

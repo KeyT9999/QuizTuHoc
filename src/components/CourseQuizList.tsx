@@ -1580,7 +1580,7 @@ export default function CourseQuizList({
                 className="exam-empty-btn"
                 onClick={onCreateQuizSet}
               >
-                + Tạo đề thi đầu tiên
+                {isAuthenticated ? '+ Tạo đề thi đầu tiên' : '🔒 Đăng nhập để tạo'}
               </button>
             </div>
           )}
