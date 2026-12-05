@@ -23,6 +23,10 @@ interface CourseQuizListProps {
 
 type SortType = 'default' | 'name_asc' | 'progress_desc' | 'questions_desc' | 'questions_asc';
 
+function isPlainLeftClick(e: React.MouseEvent<HTMLAnchorElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
 // 4-Color Accent System Cycling
 const CARD_COLOR_THEMES = [
   {
@@ -1000,32 +1004,53 @@ export default function CourseQuizList({
         <div className="course-nav-inner">
           {/* Left: Back button + Brand */}
           <div className="course-nav-left">
-            <button
-              type="button"
+            <a
+              href="/courses"
               className="course-back-btn"
-              onClick={onBack}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onBack();
+                }
+              }}
               title="Quay lại danh sách môn học"
               aria-label="Danh sách môn học"
             >
               <span className="course-back-arrow" aria-hidden="true">←</span>
               <span>Danh sách môn học</span>
-            </button>
+            </a>
 
-            <div className="course-brand" onClick={onBack} role="button" tabIndex={0}>
+            <a
+              href="/courses"
+              className="course-brand"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onBack();
+                }
+              }}
+              aria-label="KEYT — Quiz tự học, về Thư viện môn học"
+            >
               <div className="course-logo-box">K</div>
               <div className="course-brand-text">
                 <span className="course-brand-name">KEYT</span>
                 <span className="course-brand-subtitle">Quiz tự học</span>
               </div>
-            </div>
+            </a>
           </div>
 
           {/* Right: Nav Links + User Avatar */}
-          <nav className="course-nav-links">
-            <button
-              type="button"
+          <nav className="course-nav-links" aria-label="Điều hướng chính">
+            <a
+              href="/home"
               className="course-nav-item"
-              onClick={() => (onNavigateTab ? onNavigateTab('home') : onBack())}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  if (onNavigateTab) onNavigateTab('home');
+                  else onBack();
+                }
+              }}
               title="Về trang chủ ôn tập"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1033,12 +1058,18 @@ export default function CourseQuizList({
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
               <span>Trang chủ</span>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/courses"
               className="course-nav-item active"
-              onClick={() => (onNavigateTab ? onNavigateTab('library') : onBack())}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  if (onNavigateTab) onNavigateTab('library');
+                  else onBack();
+                }
+              }}
               title="Quay lại Thư viện môn học"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1046,12 +1077,18 @@ export default function CourseQuizList({
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
               <span>Thư viện</span>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/stats"
               className="course-nav-item"
-              onClick={() => (onNavigateTab ? onNavigateTab('stats') : onBack())}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  if (onNavigateTab) onNavigateTab('stats');
+                  else onBack();
+                }
+              }}
               title="Xem thống kê học tập cá nhân"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1060,7 +1097,7 @@ export default function CourseQuizList({
                 <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
               <span>Thống kê</span>
-            </button>
+            </a>
 
             {/* Quick Toggle: Hover Auto-Translate (Default OFF) */}
             <button
@@ -1113,7 +1150,47 @@ export default function CourseQuizList({
       {/* ====================================================================
           2. MAIN CONTENT
           ==================================================================== */}
-      <main className="course-main-content">
+      <div className="course-main-content">
+        <nav className="course-breadcrumb" aria-label="Breadcrumb">
+          <ol className="course-breadcrumb-list">
+            <li className="course-breadcrumb-item">
+              <a
+                href="/"
+                className="course-breadcrumb-link"
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    if (onNavigateTab) onNavigateTab('home');
+                    else onBack();
+                  }
+                }}
+              >
+                Trang chủ
+              </a>
+            </li>
+            <li className="course-breadcrumb-sep" aria-hidden="true">/</li>
+            <li className="course-breadcrumb-item">
+              <a
+                href="/courses"
+                className="course-breadcrumb-link"
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    if (onNavigateTab) onNavigateTab('library');
+                    else onBack();
+                  }
+                }}
+              >
+                Thư viện môn học
+              </a>
+            </li>
+            <li className="course-breadcrumb-sep" aria-hidden="true">/</li>
+            <li className="course-breadcrumb-item course-breadcrumb-current" aria-current="page">
+              {course.code}
+            </li>
+          </ol>
+        </nav>
+
         {/* ====================================================================
             3. COURSE HERO
             ==================================================================== */}
@@ -1143,7 +1220,12 @@ export default function CourseQuizList({
                   ? `🪷 TÀNG KINH CÁC · MÔN ${course.code}`
                   : `Môn ${course.code}`}
               </span>
-              <h1 className="course-hero-title">{course.name}</h1>
+              <h1 className="course-hero-title">
+                {!course.name.toLowerCase().includes(course.code.toLowerCase()) && (
+                  <span className="course-sr-only">{course.code} — </span>
+                )}
+                {course.name}
+              </h1>
               <p className="course-hero-desc">{course.description}</p>
             </div>
           </div>
@@ -1499,17 +1581,20 @@ export default function CourseQuizList({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
+                  <a
+                    href={`/course/${course.id}/${set.id}`}
                     className="exam-cta-btn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onSelectSet(set);
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        onSelectSet(set);
+                      }
                     }}
                   >
                     <span>{isAuthenticated ? 'Tiếp tục học' : '🔒 Đăng nhập để làm'}</span>
                     <span aria-hidden="true">→</span>
-                  </button>
+                  </a>
                 </div>
               </article>
             );
@@ -1585,7 +1670,7 @@ export default function CourseQuizList({
             </div>
           )}
         </section>
-      </main>
+      </div>
 
       {/* ====================================================================
           7. FOOTER
@@ -1594,6 +1679,17 @@ export default function CourseQuizList({
         <div className="course-footer-inner">
           <span>KEYT © 2026 · Nền tảng ôn thi trắc nghiệm thông minh</span>
           <div className="course-footer-links">
+            <a
+              href="/courses"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onBack();
+                }
+              }}
+            >
+              Thư viện môn học
+            </a>
             <a href="#privacy">Chính sách bảo mật</a>
             <a href="#terms">Điều khoản sử dụng</a>
             <a href="#contact">Hỗ trợ</a>

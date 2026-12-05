@@ -1,0 +1,19 @@
+{
+  "name": "Quiz Tự Học (KEYT) — Ôn Thi Trắc Nghiệm FPT University",
+  "short_name": "Quiz Tự Học",
+  "description": "Nền tảng ôn thi trắc nghiệm FE Đại học FPT miễn phí với 216+ môn học, 670+ bộ đề, Flashcard và giải thích đáp án bằng AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#180406",
+  "theme_color": "#7f1d1d",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

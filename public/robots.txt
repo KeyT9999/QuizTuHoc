@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /profile
+Disallow: /auth/
+Disallow: /api/
+Disallow: /stats
+
+Sitemap: https://www.quiztuhoc.io.vn/sitemap.xml

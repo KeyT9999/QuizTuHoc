@@ -42,6 +42,22 @@ interface CourseSelectorProps {
 
 type SortType = 'default' | 'name_asc' | 'progress_desc' | 'questions_desc';
 
+function isPlainLeftClick(e: React.MouseEvent<HTMLAnchorElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+function getCourseHref(course: Course): string {
+  return course.id === 'flashcard' ? '/flashcards' : `/course/${course.id}`;
+}
+
+function readSearchQueryFromUrl(): string {
+  try {
+    return new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+  } catch {
+    return '';
+  }
+}
+
 interface SubjectTheme {
   primary: string;
   soft: string;
@@ -436,7 +452,7 @@ export default function CourseSelector({
   } = useTheme();
   const heroDetails = getHomeHeroDetails(theme);
   const [activeTab, setActiveTab] = useState<HomeNavTab>(activeNavTab);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState<string>(() => readSearchQueryFromUrl());
   const [selectedCategory, setSelectedCategory] = useState<CourseCategory>('all');
   const [sortOrder, setSortOrder] = useState<SortType>('default');
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -449,6 +465,44 @@ export default function CourseSelector({
     window.addEventListener(PROGRESS_SYNCED_EVENT, handleProgressSynced);
     return () => window.removeEventListener(PROGRESS_SYNCED_EVENT, handleProgressSynced);
   }, []);
+
+  useEffect(() => {
+    const syncSearchFromUrl = () => {
+      const nextQuery = readSearchQueryFromUrl();
+      setSearchQuery((prev) => (prev === nextQuery ? prev : nextQuery));
+    };
+    window.addEventListener('popstate', syncSearchFromUrl);
+    window.addEventListener('app_route_change', syncSearchFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncSearchFromUrl);
+      window.removeEventListener('app_route_change', syncSearchFromUrl);
+    };
+  }, []);
+
+  const removeUrlSearchParam = () => {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('q')) {
+        url.searchParams.delete('q');
+        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        window.dispatchEvent(new Event('app_route_change'));
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const clearLibrarySearch = () => {
+    setSearchQuery('');
+    removeUrlSearchParam();
+  };
+
+  const handleLibrarySearchChange = (value: string) => {
+    setSearchQuery(value);
+    if (value.trim() === '') {
+      removeUrlSearchParam();
+    }
+  };
 
   useEffect(() => {
     setActiveTab(activeNavTab);
@@ -792,6 +846,9 @@ export default function CourseSelector({
       el.style.setProperty('--card-ry', '0deg');
     };
 
+    const TitleTag = compact ? 'h3' : 'h2';
+    const courseHref = getCourseHref(course);
+
     // 1. Flashcard Course
     if (course.id === 'flashcard' && flashcardSets.length > 0) {
       const fcSet = flashcardSets[0];
@@ -810,7 +867,6 @@ export default function CourseSelector({
           } as React.CSSProperties}
           onMouseMove={handleCardPointerMove}
           onMouseLeave={handleCardPointerLeave}
-          onClick={() => onSelectFlashcard(fcSet)}
         >
           <div className="subject-card-header">
             <div className="subject-icon-box">
@@ -821,7 +877,21 @@ export default function CourseSelector({
               <div className="subject-pill-row">
                 <span className="subject-code-badge">🔄 Thẻ ghi nhớ</span>
               </div>
-              <h2 className="subject-code-title">FLASHCARD</h2>
+              <TitleTag className="subject-code-title">
+                <a
+                  href="/flashcards"
+                  className="subject-card-title-link"
+                  aria-label={`FLASHCARD — ${course.name}`}
+                  onClick={(e) => {
+                    if (isPlainLeftClick(e)) {
+                      e.preventDefault();
+                      onSelectFlashcard(fcSet);
+                    }
+                  }}
+                >
+                  FLASHCARD
+                </a>
+              </TitleTag>
               <p className="subject-name-text">{course.name}</p>
               {!compact && <p className="subject-desc-text">{course.description}</p>}
             </div>
@@ -870,17 +940,21 @@ export default function CourseSelector({
               </div>
             </div>
 
-            <button
-              type="button"
+            <a
+              href="/flashcards"
               className="subject-cta-btn"
+              tabIndex={-1}
               onClick={(e) => {
                 e.stopPropagation();
-                onSelectFlashcard(fcSet);
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onSelectFlashcard(fcSet);
+                }
               }}
             >
               <span>{known > 0 ? 'Tiếp tục học' : 'Lật thẻ ngay'}</span>
               <span aria-hidden="true">→</span>
-            </button>
+            </a>
           </div>
         </article>
       );
@@ -902,7 +976,6 @@ export default function CourseSelector({
         } as React.CSSProperties}
         onMouseMove={handleCardPointerMove}
         onMouseLeave={handleCardPointerLeave}
-        onClick={() => onSelectCourse(course)}
       >
         <div className="subject-card-header">
           <div className="subject-icon-box">
@@ -934,7 +1007,21 @@ export default function CourseSelector({
                 <span className="subject-custom-tag">Tự tạo</span>
               )}
             </div>
-            <h2 className="subject-code-title">{course.code}</h2>
+            <TitleTag className="subject-code-title">
+              <a
+                href={courseHref}
+                className="subject-card-title-link"
+                aria-label={`${course.code} — ${course.name}`}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onSelectCourse(course);
+                  }
+                }}
+              >
+                {course.code}
+              </a>
+            </TitleTag>
             <p className="subject-name-text">{course.name}</p>
             {!compact && <p className="subject-desc-text">{course.description}</p>}
           </div>
@@ -997,17 +1084,21 @@ export default function CourseSelector({
             </div>
           </div>
 
-          <button
-            type="button"
+          <a
+            href={courseHref}
             className="subject-cta-btn"
+            tabIndex={-1}
             onClick={(e) => {
               e.stopPropagation();
-              onSelectCourse(course);
+              if (isPlainLeftClick(e)) {
+                e.preventDefault();
+                onSelectCourse(course);
+              }
             }}
           >
             <span>Xem bộ đề ({progress.totalSets})</span>
             <span aria-hidden="true">→</span>
-          </button>
+          </a>
         </div>
       </article>
     );
@@ -1021,53 +1112,72 @@ export default function CourseSelector({
       <header className="home-navbar">
         <div className="home-navbar-inner">
           {/* Brand Logo */}
-          <div
+          <a
+            href="/home"
             className="home-brand"
-            role="button"
-            tabIndex={0}
-            onClick={() => switchTab('home')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') switchTab('home');
+            aria-label="KEYT — Quiz tự học, về Trang chủ"
+            onClick={(e) => {
+              if (isPlainLeftClick(e)) {
+                e.preventDefault();
+                switchTab('home');
+              }
             }}
-            style={{ cursor: 'pointer' }}
           >
             <div className="home-logo-box">K</div>
             <div className="home-brand-text">
               <span className="home-brand-name">KEYT</span>
               <span className="home-brand-subtitle">Quiz tự học</span>
             </div>
-          </div>
+          </a>
 
           {/* Nav Links */}
-          <nav className="home-nav-links">
-            <button
-              type="button"
+          <nav className="home-nav-links" aria-label="Điều hướng chính">
+            <a
+              href="/home"
               className={`home-nav-item ${activeTab === 'home' ? 'active' : ''}`}
-              onClick={() => switchTab('home')}
+              aria-current={activeTab === 'home' ? 'page' : undefined}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  switchTab('home');
+                }
+              }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
               <span>Trang chủ</span>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/courses"
               className={`home-nav-item ${activeTab === 'library' ? 'active' : ''}`}
-              onClick={() => switchTab('library')}
+              aria-current={activeTab === 'library' ? 'page' : undefined}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  switchTab('library');
+                }
+              }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
               <span>Thư viện</span>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/stats"
               className={`home-nav-item ${activeTab === 'stats' ? 'active' : ''}`}
-              onClick={() => switchTab('stats')}
+              aria-current={activeTab === 'stats' ? 'page' : undefined}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  switchTab('stats');
+                }
+              }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <line x1="18" y1="20" x2="18" y2="10" />
@@ -1075,7 +1185,7 @@ export default function CourseSelector({
                 <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
               <span>Thống kê</span>
-            </button>
+            </a>
 
             {/* Quick Toggle: Hover Auto-Translate (Default OFF) */}
             <button
@@ -1142,21 +1252,31 @@ export default function CourseSelector({
               <p className="home-hero-desc">{heroDetails.desc}</p>
 
               <div className="home-hero-cta-row">
-                <button
-                  type="button"
+                <a
+                  href="/courses"
                   className="home-hero-primary-btn"
-                  onClick={() => switchTab('library')}
+                  onClick={(e) => {
+                    if (isPlainLeftClick(e)) {
+                      e.preventDefault();
+                      switchTab('library');
+                    }
+                  }}
                 >
                   <span>📚 Khám phá Thư viện ({courses.length} môn)</span>
                   <span aria-hidden="true">→</span>
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/stats"
                   className="home-hero-secondary-btn"
-                  onClick={() => switchTab('stats')}
+                  onClick={(e) => {
+                    if (isPlainLeftClick(e)) {
+                      e.preventDefault();
+                      switchTab('stats');
+                    }
+                  }}
                 >
                   <span>📊 Xem Thống kê học tập</span>
-                </button>
+                </a>
               </div>
 
               {/* Instant Quick Search right inside Home Hero */}
@@ -1197,13 +1317,16 @@ export default function CourseSelector({
                     {homeQuickMatches.map((match) => {
                       const prog = studyStats.courseProgressMap.get(match.id);
                       return (
-                        <button
+                        <a
                           key={match.id}
-                          type="button"
+                          href={getCourseHref(match)}
                           className="home-quick-option"
-                          onClick={() => {
-                            onSelectCourse(match);
-                            setHomeQuickSearch('');
+                          onClick={(e) => {
+                            if (isPlainLeftClick(e)) {
+                              e.preventDefault();
+                              onSelectCourse(match);
+                              setHomeQuickSearch('');
+                            }
                           }}
                         >
                           <span className="home-quick-code">{match.code}</span>
@@ -1211,7 +1334,7 @@ export default function CourseSelector({
                           <span className="home-quick-prog">
                             {prog ? `${prog.percent}% · ${prog.totalSets} đề` : ''}
                           </span>
-                        </button>
+                        </a>
                       );
                     })}
                   </div>
@@ -1221,14 +1344,19 @@ export default function CourseSelector({
                   <div className="home-quick-shortcuts">
                     <span className="home-quick-shortcuts-lbl">Môn hot:</span>
                     {hotShortcutCourses.map((c) => (
-                      <button
+                      <a
                         key={c.id}
-                        type="button"
+                        href={getCourseHref(c)}
                         className="home-quick-shortcut-chip"
-                        onClick={() => onSelectCourse(c)}
+                        onClick={(e) => {
+                          if (isPlainLeftClick(e)) {
+                            e.preventDefault();
+                            onSelectCourse(c);
+                          }
+                        }}
                       >
                         {c.code}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 )}
@@ -1377,17 +1505,22 @@ export default function CourseSelector({
                   <div>
                     <h3>Bạn chưa có môn nào ở mục này</h3>
                     <p>
-                      Hãy chọn một môn học bất kỳ bên dưới hoặc mở <strong>Thư viện 207 môn</strong> để bắt đầu làm đề — hệ thống sẽ tự động lưu lại tiến độ và các môn bạn vừa học tại đây!
+                      Hãy chọn một môn học bất kỳ bên dưới hoặc mở <strong>Thư viện {courses.length} môn</strong> để bắt đầu làm đề — hệ thống sẽ tự động lưu lại tiến độ và các môn bạn vừa học tại đây!
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
+                <a
+                  href="/courses"
                   className="home-empty-btn"
-                  onClick={() => switchTab('library')}
+                  onClick={(e) => {
+                    if (isPlainLeftClick(e)) {
+                      e.preventDefault();
+                      switchTab('library');
+                    }
+                  }}
                 >
-                  Mở Thư viện 207 môn →
-                </button>
+                  Mở Thư viện {courses.length} môn →
+                </a>
               </div>
             ) : (
               <div className="home-cards-grid home-cards-grid--compact">
@@ -1405,13 +1538,18 @@ export default function CourseSelector({
                   Bấm vào từng khối ngành để lọc toàn bộ các môn chuyên ngành và môn học giao thoa (2–4 ngành học chung).
                 </p>
               </div>
-              <button
-                type="button"
+              <a
+                href="/courses"
                 className="home-section-link-btn"
-                onClick={() => openLibraryWithCategory('all')}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    openLibraryWithCategory('all');
+                  }
+                }}
               >
                 Xem tất cả {courses.length} môn →
-              </button>
+              </a>
             </div>
 
             <div className="home-major-grid">
@@ -1459,13 +1597,18 @@ export default function CourseSelector({
                   Các môn đại cương, chính trị, quản lý dự án và chuyên ngành có kho đề lớn nhất tại FPTU.
                 </p>
               </div>
-              <button
-                type="button"
+              <a
+                href="/courses"
                 className="home-section-link-btn"
-                onClick={() => switchTab('library')}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    switchTab('library');
+                  }
+                }}
               >
                 Mở toàn bộ Thư viện ({courses.length} môn) →
-              </button>
+              </a>
             </div>
 
             <div className="home-cards-grid home-cards-grid--compact">
@@ -1587,13 +1730,13 @@ export default function CourseSelector({
                   className="home-search-input"
                   placeholder="Tìm kiếm mã môn hoặc tên môn học (VD: IPR102, SWD392, MKT, JPD...)"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleLibrarySearchChange(e.target.value)}
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     className="home-search-clear-btn"
-                    onClick={() => setSearchQuery('')}
+                    onClick={clearLibrarySearch}
                     title="Xóa tìm kiếm"
                   >
                     ✕
@@ -1731,7 +1874,7 @@ export default function CourseSelector({
             </div>
           </section>
 
-          <main className="home-cards-container">
+          <section className="home-cards-container" aria-label="Danh sách môn học">
             <div className="home-cards-grid">
               {displayedCourses.length === 0 ? (
                 <div className="home-empty-state">
@@ -1741,7 +1884,7 @@ export default function CourseSelector({
                     type="button"
                     className="home-empty-btn"
                     onClick={() => {
-                      setSearchQuery('');
+                      clearLibrarySearch();
                       setSelectedCategory('all');
                     }}
                   >
@@ -1788,7 +1931,7 @@ export default function CourseSelector({
                 </div>
               </article>
             </div>
-          </main>
+          </section>
         </>
       )}
 
@@ -1827,6 +1970,30 @@ export default function CourseSelector({
         <div className="home-footer-inner">
           <span>KEYT © 2026 · Nền tảng ôn thi trắc nghiệm sinh viên</span>
           <div className="home-footer-links">
+            <a
+              href="/courses"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  switchTab('library');
+                }
+              }}
+            >
+              Thư viện môn học
+            </a>
+            {flashcardSets.length > 0 && (
+              <a
+                href="/flashcards"
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onSelectFlashcard(flashcardSets[0]);
+                  }
+                }}
+              >
+                Flashcard
+              </a>
+            )}
             <a href="#privacy">Privacy & Legal</a>
             <a href="#contact">Contact Support</a>
           </div>

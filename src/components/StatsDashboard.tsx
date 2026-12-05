@@ -379,7 +379,7 @@ export default function StatsDashboard({
   ].filter((seg) => seg.val > 0);
 
   return (
-    <main className="s2-container">
+    <div className="s2-container">
       {/* ====================================================================
           1. PERSONALIZED ANALYTICS HERO
          ==================================================================== */}
@@ -1012,6 +1012,6 @@ export default function StatsDashboard({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

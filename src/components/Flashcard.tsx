@@ -146,7 +146,7 @@ export default function Flashcard({ flashcardSet, onBack }: FlashcardProps) {
       </div>
 
       {/* Main card area */}
-      <main className="fc-main">
+      <div className="fc-main">
         <div className="fc-card-container">
           <div
             className={`fc-card ${isFlipped ? 'fc-card--flipped' : ''}`}
@@ -246,7 +246,7 @@ export default function Flashcard({ flashcardSet, onBack }: FlashcardProps) {
         <p className="fc-touch-hint">
           👆 Chạm vào thẻ để lật · Bấm ‹ › hoặc chọn số bên trên để chuyển thẻ
         </p>
-      </main>
+      </div>
     </div>
   );
 }

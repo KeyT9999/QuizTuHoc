@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "seo:sitemap": "node tools/generate-sitemap.mjs",
+    "seo:prerender": "node tools/prerender-seo-routes.mjs",
+    "build": "tsc -b && node tools/generate-sitemap.mjs && vite build && node tools/prerender-seo-routes.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

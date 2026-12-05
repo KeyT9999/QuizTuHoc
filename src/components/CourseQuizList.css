@@ -244,6 +244,84 @@
   flex: 1;
 }
 
+.course-breadcrumb {
+  margin-bottom: 14px;
+}
+
+.course-breadcrumb-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--theme-text-muted, #64748b);
+}
+
+.course-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.course-breadcrumb-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.course-breadcrumb-link:hover {
+  color: var(--theme-accent-primary, #4f46e5);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.course-breadcrumb-sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
+.course-breadcrumb-current {
+  color: var(--theme-text-primary, #0f172a);
+  font-weight: 700;
+}
+
+.course-hon-viet .course-breadcrumb-list,
+.course-lotus-zen-sanctuary .course-breadcrumb-list,
+.course-cozy-night .course-breadcrumb-list,
+.course-spidey-night .course-breadcrumb-list,
+.course-fantasy-academy .course-breadcrumb-list,
+.course-billionaire-vault .course-breadcrumb-list,
+[data-theme="doraemon-gadget"]:not([data-doraemon-scene="sky"]):not([data-doraemon-scene="room"]) .course-breadcrumb-list,
+[data-theme="shin-kasukabe"][data-shin-scene="rain"] .course-breadcrumb-list {
+  color: rgba(255, 248, 236, 0.78);
+}
+
+.course-hon-viet .course-breadcrumb-current,
+.course-lotus-zen-sanctuary .course-breadcrumb-current,
+.course-cozy-night .course-breadcrumb-current,
+.course-spidey-night .course-breadcrumb-current,
+.course-fantasy-academy .course-breadcrumb-current,
+.course-billionaire-vault .course-breadcrumb-current,
+[data-theme="doraemon-gadget"]:not([data-doraemon-scene="sky"]):not([data-doraemon-scene="room"]) .course-breadcrumb-current,
+[data-theme="shin-kasukabe"][data-shin-scene="rain"] .course-breadcrumb-current {
+  color: #fff8ec;
+}
+
+.course-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ==========================================================================
    3. COURSE HERO
    ========================================================================== */
@@ -785,6 +863,7 @@
   font-size: 13.5px;
   font-weight: 700;
   border: none;
+  text-decoration: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;

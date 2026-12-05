@@ -119,6 +119,7 @@ import {
   recordRecentCourse,
 } from './utils/courseStorage';
 import { useAppRouter, type HomeNavTab } from './utils/router';
+import { useRouteSeo } from './utils/seo';
 import { clearQuizAttemptStorage } from './utils/quizSplit';
 import WoodenFish from './components/WoodenFish';
 import SpideyChibiMascot from './components/SpideyChibiMascot';
@@ -394,6 +395,25 @@ export default function App() {
   const knowledgeGroupConfig = activeSet
     ? KNOWLEDGE_GROUP_CONFIGS[activeSet.id]
     : undefined;
+
+  const selectedKnowledgeGroupLabel = useMemo(() => {
+    if (!knowledgeGroupId || !knowledgeGroupConfig) return null;
+    const matchedGroup = knowledgeGroupConfig.groups.find((group) => group.id === knowledgeGroupId);
+    return matchedGroup ? `Nhóm ${String(matchedGroup.number).padStart(2, '0')}` : null;
+  }, [knowledgeGroupConfig, knowledgeGroupId]);
+
+  useRouteSeo({
+    route,
+    pathname: window.location.pathname,
+    search: window.location.search,
+    selectedCourse: activeCourse,
+    selectedSet: activeSet,
+    selectedKnowledgeGroupId: knowledgeGroupId,
+    selectedKnowledgeGroupLabel,
+    currentFlashcardSet,
+    courses,
+    quizSets,
+  });
 
   const effectiveQuizSetId = useMemo(() => {
     const baseSetId = activeSet?.id ?? (route.type === 'quiz' ? route.setId : undefined);
