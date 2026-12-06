@@ -164,8 +164,8 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|exam-images/|images/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|og-cover\\.png|favicon\\.svg|icons\\.svg|passmon\\.jpg).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index"
     }
   ]
 }
