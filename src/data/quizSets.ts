@@ -781,6 +781,17 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     loadRawText: () => import('./sampleQuizMLN131BaKhi').then((module) => module.SAMPLE_QUIZ_MLN131_BAKHI),
   },
   {
+    id: 'mln131_quiz_thay_phu',
+    courseId: 'mln131',
+    title: 'Quiz_ThayPhu',
+    description: 'Bộ ngân hàng 441 câu hỏi trắc nghiệm MLN131 (Chủ nghĩa xã hội khoa học) - Quiz_ThayPhu có đáp án, gồm cả câu hỏi 1 đáp án và nhiều đáp án.',
+    category: 'Môn MLN131',
+    badge: 'Đề chuẩn 441 câu',
+    questionCount: 441,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN131ThayPhu').then((module) => module.SAMPLE_QUIZ_MLN131_THAY_PHU),
+  },
+  {
     id: 'ipr102_su26_fe_873863',
     courseId: 'ipr102',
     title: 'IPR102_SU26_FE_873863',
