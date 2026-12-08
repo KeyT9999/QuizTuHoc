@@ -508,7 +508,7 @@
     <loc>https://www.quiztuhoc.io.vn/course/swe202c</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/obe102c</loc>
@@ -562,7 +562,7 @@
     <loc>https://www.quiztuhoc.io.vn/course/mkt208c</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/imo301c</loc>
@@ -718,7 +718,7 @@
     <loc>https://www.quiztuhoc.io.vn/course/pro192</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/ady201m</loc>
@@ -808,7 +808,7 @@
     <loc>https://www.quiztuhoc.io.vn/course/eco111</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/tmg301</loc>
@@ -832,7 +832,7 @@
     <loc>https://www.quiztuhoc.io.vn/course/mce201</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/jpd133</loc>
@@ -1304,6 +1304,66 @@
   </url>
   <url>
     <loc>https://www.quiztuhoc.io.vn/course/glt301</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/acd301</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/dtf201c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/dwp301c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/dxe291c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/emf301c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/frs401c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/gpm201c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/ift201c</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/los201</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.quiztuhoc.io.vn/course/prj302</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>

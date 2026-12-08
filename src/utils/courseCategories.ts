@@ -173,7 +173,7 @@ export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'desc
 
   // 4. Kinh tế, Quản trị kinh doanh, Tài chính - Kế toán, Kinh doanh quốc tế, Logistics
   if (
-    /^(ECO|ACC|FAC|FIN|BKG|SCM|GLA|GLC|GLI|GLT|LOG|IOM|IIP|IBF|IBC|IBI|IEI|MGT|OBE|HRM|SYB|TTM|SAL|CCHN|MMK|MKG|MKT101|MKT201|MKT202|MKT205|MKT301|MKT309|BRA301|EVN|ISC|ISM302|BPS|DSS|ITB|KMS|MAS202|SSB|RMB)/.test(code) ||
+    /^(ECO|ACC|FAC|FIN|BKG|DTF|DXE|GPM|SCM|GLA|GLC|GLI|GLT|LOG|IOM|IIP|IBF|IBC|IBI|IEI|MGT|OBE|HRM|SYB|TTM|SAL|CCHN|MMK|MKG|MKT101|MKT201|MKT202|MKT205|MKT301|MKT309|BRA301|EVN|ISC|ISM302|BPS|DSS|ITB|KMS|MAS202|SSB|RMB)/.test(code) ||
     code === 'PMG201C' ||
     code === 'FLASHCARD' ||
     code === 'DTA301' ||
@@ -197,7 +197,7 @@ export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'desc
 
   // 5. Công nghệ thông tin (Kỹ thuật phần mềm, AI/Data, An toàn thông tin, Vi mạch, Ô tô số, HTTT)
   if (
-    /^(CSI|PRF|PRO|PFP|PRP|APO|PCP|CSD|DBI|DBM|DBS|OSG|OSP|NWC|CEA|SWE|SWR|SWT|SWD|SDN|PRJ|PRN|PRM|MMA|FER|WED|WDU|HSF|SBA|MSS|PRC|MSA|SAP|PRU|PWD|AIG|AIL|AIM|AID|AIE|AIH|REL|CPV|NLP|MAI|MAD|MAE|MAS291|BDI|DTA|DAT|ADY|ADA|DSR|IAA|IAO|IAM|IAP|IAW|HOD402|FRS|CRY|AIC|SPM|CES|ITA|ISM302|BPS|DSS|ITB|KMS|IMO|ISC|IOT|EBS|DIC|ELC|EEI|MCP|MCE|FAP|SDI|ASI|ATS|AEE|PMG|ITE|SEG)/.test(code) ||
+    /^(CSI|PRF|PRO|PFP|PRP|APO|PCP|CSD|DBI|DBM|DBS|OSG|OSP|LOS|NWC|CEA|SWE|SWR|SWT|SWD|SDN|PRJ|PRN|PRM|MMA|FER|WED|WDU|DWP|HSF|SBA|MSS|PRC|MSA|SAP|PRU|PWD|AIG|AIL|AIM|AID|AIE|AIH|REL|CPV|NLP|MAI|MAD|MAE|MAS291|BDI|DTA|DAT|ADY|ADA|DSR|IAA|IAO|IAM|IAP|IAW|HOD402|FRS|CRY|AIC|SPM|CES|ITA|ISM302|BPS|DSS|ITB|KMS|IMO|ISC|IOT|EBS|DIC|ELC|EEI|EMF|ACD|MCP|MCE|FAP|SDI|ASI|ATS|AEE|PMG|GPM|ITE|SEG)/.test(code) ||
     code === 'FLASHCARD' ||
     code === 'TMG301' ||
     code === 'DET101C' ||
@@ -219,7 +219,7 @@ export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'desc
 
   // 7. Ngôn ngữ (Anh, Nhật, Trung, Hàn) & Kỹ năng mềm Đại học
   if (
-    /^(JPD|CHN|KOR|TRS|ENB|ENW|TMG|SSG|SSL|SSA|SSB|DPS|GNS|RMB|DET)/.test(code)
+    /^(JPD|CHN|KOR|TRS|ENB|ENW|TMG|SSG|SSL|SSA|SSB|DPS|GNS|RMB|DET|IFT)/.test(code)
   ) {
     cats.add('language');
   }
@@ -261,11 +261,11 @@ export function getCourseCategories(course: Pick<Course, 'code' | 'name' | 'desc
 
 function getPrimaryPriority(code: string, cat: MajorCategoryKey): number {
   if (/^(MLN|HCM|VNR|VNC|LAW|IPR|MIP)/.test(code) && cat === 'politics') return 0;
-  if (/^(JPD|CHN|KOR|TRS|ENB|ENW|SSG|SSL|SSA|GNS)/.test(code) && cat === 'language') return 0;
+  if (/^(JPD|CHN|KOR|TRS|ENB|ENW|SSG|SSL|SSA|GNS|IFT)/.test(code) && cat === 'language') return 0;
   if (/^(WDU|HOD102|HOA|AET|DET)/.test(code) && cat === 'design') return 0;
   if (/^(CCM|MCO|EVN|PRE|EPR|RMC|CAA|CAM|ISM201|LAE|DPS)/.test(code) && cat === 'media') return 0;
   if (/^(MKT|MKG|MKC|MMK|ADS|SEO|SEG|DMS|DMA|CSP|BRA|CCHN|IMC|IMA|BCJ|SAL)/.test(code) && cat === 'marketing') return 0;
-  if (/^(ECO|ACC|FAC|FIN|BKG|SCM|GLA|GLC|GLI|GLT|LOG|IOM|IIP|IBF|IBC|IBI|IEI|MGT|OBE|HRM|SYB|TTM|MAS202|SSB|RMB)/.test(code) && cat === 'economics') return 0;
+  if (/^(ECO|ACC|FAC|FIN|BKG|DTF|DXE|SCM|GLA|GLC|GLI|GLT|LOG|IOM|IIP|IBF|IBC|IBI|IEI|MGT|OBE|HRM|SYB|TTM|MAS202|SSB|RMB)/.test(code) && cat === 'economics') return 0;
   return 10;
 }
 
