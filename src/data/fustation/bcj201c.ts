@@ -102,8 +102,6 @@ export const QUIZ_BCJ201C_SU26_FE_232909 = [
   "Which characteristic is essential for stories to align with brand values in marketing?\nA. Consistency in messaging\nB. Incorporating diverse perspectives\nC. Leveraging popular cultural trends\nD. Using advanced storytelling techniques\nA",
   "In journalism, 'convergence' means:\nA. Sharing facilities, resources, staff or content\nB. Media concentration\nC. That the content of one newspaper is similar to many others because of financial constraints\nA",
   "Which process aids in developing a brand personality statement that identifies key brand traits?\nA. Analyzing customer feedback and perceptions\nB. Evaluating competitor pricing strategies\nC. Reviewing the brand's annual financial reports\nD. Studying the brand's logistical operations\nA",
-  "Augmented reality (AR) is considered the fastest-growing sector in gamification, offering an interactive experience of a real-world environment where real objects are 'augmented' by computer-generated multi-sensory perceptual information. What other names does it receive?\nA. Mixed reality\nB. Virtual reality\nC. Primary reality\nA",
-  "Transmedia storytelling implies:\nA. No interaction from the user\nB. Some interaction from the user\nC. A high level of interaction from the user\nB",
 ].join('\n\n');
 
 export const QUIZ_BCJ201C_SP26_RE_227430 = [

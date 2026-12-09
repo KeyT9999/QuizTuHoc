@@ -425,7 +425,7 @@ export const FUSTATION_NEW_COURSES: Course[] = [
     id: "bcj201c",
     code: "BCJ201c",
     name: "Nghệ thuật xây dựng câu chuyện thương hiệu",
-    description: "Bao gồm Quiz_Ba_Khi (203 câu chia 7 nhóm kèm ảnh minh họa) và 3 bộ đề thi từ FUSTATION (tổng 353 câu hỏi trắc nghiệm chuẩn có đáp án).",
+    description: "Bao gồm Quiz_Ba_Khi (233 câu chia 7 nhóm kèm ảnh minh họa) và 3 bộ đề thi từ FUSTATION (tổng 381 câu hỏi trắc nghiệm chuẩn có đáp án).",
     badge: "4 bộ đề",
   },
   {
