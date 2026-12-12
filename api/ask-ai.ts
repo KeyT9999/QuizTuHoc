@@ -84,7 +84,8 @@ function getConfiguredProviders(): AIProvider[] {
 const RATE_LIMIT = 30;
 const TRANSLATION_RATE_LIMIT = 60;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const PROVIDER_TIMEOUT_MS = 15_000;
+const TRANSLATION_TIMEOUT_MS = 15_000;
+const FALLBACK_RESERVE_MS = 10_000;
 // Reserve 5s of the 60s function limit for request and response overhead.
 const EXPLANATION_BUDGET_MS = 55_000;
 const rateBuckets = new Map<string, RateBucket>();
@@ -274,14 +275,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   for (const [index, provider] of providers.entries()) {
     const remaining = deadline - Date.now();
     if (!isTranslationRequest && remaining <= 0) break;
-    const isLastProvider = index === providers.length - 1;
+    // Detailed explanations can take longer than translations. Reuse time
+    // left by fast failures, keeping a window for each remaining provider.
+    const reserve = (providers.length - index - 1) * FALLBACK_RESERVE_MS;
+    const timeout = isTranslationRequest ? TRANSLATION_TIMEOUT_MS
+      : Math.max(1, remaining - reserve);
+    const startedAt = Date.now();
     try {
       const client = new OpenAI({
         baseURL: provider.baseURL,
         apiKey: provider.apiKey,
         maxRetries: 0,
-        timeout: isTranslationRequest ? PROVIDER_TIMEOUT_MS
-          : Math.min(remaining, isLastProvider ? 30_000 : PROVIDER_TIMEOUT_MS),
+        timeout,
       });
 
       const response = await client.chat.completions.create({
@@ -301,9 +306,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       }
 
       providerStatuses.push(502);
+      console.warn('AI empty answer', { model: provider.model, reason: response.choices[0]?.finish_reason });
     } catch (error: unknown) {
       const status = isRecord(error) && typeof error.status === 'number' ? error.status : 0;
-      providerStatuses.push(status);
+      const timedOut = error instanceof OpenAI.APIConnectionTimeoutError;
+      providerStatuses.push(timedOut ? 504 : status);
+      console.warn('AI request failed', {
+        model: provider.model, status, timedOut, elapsedMs: Date.now() - startedAt,
+      });
     }
   }
 
@@ -322,5 +332,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     return;
   }
 
+  if (providerStatuses.includes(504)) {
+    sendError(res, 504, 'AI_TIMEOUT', 'AI chưa trả lời kịp. Bạn hãy thử lại sau ít giây.');
+    return;
+  }
   sendError(res, 502, 'AI_UNAVAILABLE', 'Không thể kết nối với các dịch vụ AI lúc này. Vui lòng thử lại.');
 }
