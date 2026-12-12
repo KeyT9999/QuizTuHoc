@@ -1012,6 +1012,17 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     loadRawText: () => import('./sampleQuizPRM393').then((module) => module.SAMPLE_QUIZ_PRM393_SP26_FE_604728),
   },
   {
+    id: 'ite302c_cau_lap',
+    courseId: 'ite302c',
+    title: 'ITE302c_CAU_LAP',
+    description: '277 câu xuất hiện trong ít nhất 2 trong 16 đề FE và RE từ SP24 đến SU26, xếp theo tần suất giảm dần. 23 câu đầu xuất hiện trong ít nhất 5 đề.',
+    category: 'Môn ITE302c',
+    badge: 'Câu lặp - 277 câu',
+    questionCount: 277,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizITE302cCauLap').then((module) => module.SAMPLE_QUIZ_ITE302C_CAU_LAP),
+  },
+  {
     id: 'ite302c_su26_re_609964',
     courseId: 'ite302c',
     title: 'ITE302c_SU26_RE_609964',
