@@ -37,6 +37,14 @@
   margin-bottom: 24px;
 }
 
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .app-error-state .back-btn {
   padding: 10px 20px;
   border-radius: 10px;

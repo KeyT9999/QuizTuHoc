@@ -15,6 +15,7 @@ import {
   buildGoogleLoginUrl,
   exchangeAuthTicket,
   fetchCurrentProfile,
+  fetchSessionUser,
   getStoredAuthToken,
   isBackendConfigured,
   logoutBackend,
@@ -33,7 +34,7 @@ import {
   STUDY_PROGRESS_UPDATED_EVENT,
   type StudyProgressUpdateDetail,
 } from '../utils/progressSync';
-import { navigateTo } from '../utils/router';
+import { navigateTo, parseRoute } from '../utils/router';
 
 interface AuthContextValue {
   user: UserProfileBasics | null;
@@ -41,6 +42,8 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   isAdmin: boolean;
   isLoading: boolean;
+  sessionRestoreFailed: boolean;
+  retrySession: () => void;
   isSyncing: boolean;
   isBackendReady: boolean;
   authError: string | null;
@@ -55,6 +58,10 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+
+function isSessionRejected(error: unknown): error is BackendApiError {
+  return error instanceof BackendApiError && (error.status === 401 || error.status === 403);
+}
 
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   cancelled: 'Bạn đã hủy đăng nhập Google.',
@@ -100,14 +107,18 @@ function completeOAuthTicketLogin(ticket: string): Promise<FullProfileResponse> 
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [profile, setProfile] = useState<FullProfileResponse | null>(null);
+  const [session, setSession] = useState<FullProfileResponse | { user: UserProfileBasics } | null>(null);
+  const profile = session && 'summary' in session ? session : null;
+  const [sessionRestoreFailed, setSessionRestoreFailed] = useState(false);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
 
   const isBackendReady = isBackendConfigured();
-  const isAuthenticated = Boolean(profile?.user);
+  const isAuthenticated = Boolean(session?.user);
+  const progressVersion = useRef(0);
 
   const pendingSyncTimerRef = useRef<number | null>(null);
   const pendingResetSetIdsRef = useRef<Set<string>>(new Set());
@@ -121,7 +132,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [isAuthenticated]);
 
   const applyProfile = useCallback((nextProfile: FullProfileResponse, hydrateLocal = true) => {
-    setProfile(nextProfile);
+    progressVersion.current++;
+    setSession(nextProfile);
     setSyncError(null);
     if (hydrateLocal) {
       hydrateLocalStorageFromProfile(nextProfile);
@@ -147,15 +159,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         activityRecorded,
       });
 
+      const version = progressVersion.current;
+      const token = getStoredAuthToken();
       setIsSyncing(true);
       try {
         const updatedProfile = await syncProgressToBackend(snapshot, options);
-        applyProfile(updatedProfile, true);
+        if (token && token === getStoredAuthToken() && version === progressVersion.current) {
+          applyProfile(updatedProfile);
+        }
       } catch (error) {
-        if (error instanceof BackendApiError && error.status === 401) {
+        if (token !== getStoredAuthToken()) return;
+        if (isSessionRejected(error)) {
           setStoredAuthToken(null);
-          setProfile(null);
-          setAuthError('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+          setSession(null);
+          setAuthError(error.message);
         } else if (error instanceof Error) {
           setSyncError(error.message);
         }
@@ -169,6 +186,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Initial bootstrap: handle /auth/callback OR restore existing session
   useEffect(() => {
     let cancelled = false;
+    let pending: AbortController | undefined;
+    async function timedRequest<T>(request: (signal: AbortSignal) => Promise<T>, ms: number) {
+      const controller = new AbortController();
+      pending = controller;
+      const timer = window.setTimeout(() => controller.abort(), ms);
+      try {
+        return await request(controller.signal);
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
 
     async function initAuth() {
       if (!isBackendReady) {
@@ -242,15 +270,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      const route = parseRoute(pathname);
+      const groupId = searchParams.get('group');
+      const attemptId = route.type === 'quiz'
+        ? groupId ? `${route.setId}_group_${groupId}` : route.setId
+        : null;
+      const isCurrent = () => !cancelled && getStoredAuthToken() === token;
+      const initialVersion = progressVersion.current;
+      let verifiedUser: UserProfileBasics | undefined;
       try {
-        const fetchedProfile = await fetchCurrentProfile();
-        if (!cancelled) {
-          applyProfile(fetchedProfile, true);
+        // A saved attempt is local. Only the server can authorize opening it.
+        if (attemptId && localStorage.getItem(`keyt_quiz_index_${attemptId}`) !== null) {
+          try {
+            verifiedUser = await timedRequest(fetchSessionUser, 3000);
+            if (!isCurrent()) return;
+            setSession({ user: verifiedUser });
+            setIsLoading(false);
+          } catch (error) {
+            // A transient failure can still be recovered by the full profile endpoint.
+            if (isSessionRejected(error)) throw error;
+            if (!isCurrent()) return;
+          }
+        }
+
+        const fetchedProfile = await timedRequest(fetchCurrentProfile, verifiedUser ? 15000 : 5000);
+        if (!isCurrent()) return;
+        if (verifiedUser && verifiedUser.id !== fetchedProfile.user.id) {
+          setSession(null);
+          setSessionRestoreFailed(true);
+          return;
+        }
+        // Don't overwrite work done while the profile was loading, or a newer sync response.
+        if (progressVersion.current === initialVersion) {
+          applyProfile(fetchedProfile);
+        } else {
+          setSession((prev) => prev && !('summary' in prev) ? fetchedProfile : prev);
         }
       } catch (error) {
-        if (!cancelled && error instanceof BackendApiError && error.status === 401) {
+        if (!isCurrent()) return;
+        if (isSessionRejected(error)) {
           setStoredAuthToken(null);
-          setProfile(null);
+          setSession(null);
+          setAuthError(error.message);
+        } else if (verifiedUser) {
+          if (progressVersion.current === initialVersion) setSyncError('Chưa tải được tiến độ từ máy chủ.');
+        } else {
+          setSessionRestoreFailed(true);
         }
       } finally {
         if (!cancelled) setIsLoading(false);
@@ -260,14 +325,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void initAuth();
     return () => {
       cancelled = true;
+      pending?.abort();
     };
-  }, [applyProfile, isBackendReady]);
+  }, [applyProfile, isBackendReady, restoreAttempt]);
+
+  const retrySession = useCallback(() => {
+    setSessionRestoreFailed(false);
+    setIsLoading(true);
+    setRestoreAttempt((attempt) => attempt + 1);
+  }, []);
 
   // Listen to local study progress events and auto-sync (debounced 1.5s)
   useEffect(() => {
     if (!isAuthenticated || !isBackendReady) return;
 
     const handleProgressUpdate = (event: Event) => {
+      progressVersion.current++;
       const detail = (event as CustomEvent<StudyProgressUpdateDetail | undefined>).detail;
       if (detail?.resetSetIds) {
         for (const id of detail.resetSetIds) pendingResetSetIdsRef.current.add(id);
@@ -335,7 +408,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     await logoutBackend();
     setStoredAuthToken(null);
-    setProfile(null);
+    setSession(null);
     setSyncError(null);
   }, [performSync]);
 
@@ -343,12 +416,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!isBackendReady || !isAuthenticatedRef.current) return;
     setIsSyncing(true);
     try {
-      const latest = await fetchCurrentProfile();
+      const latest = await fetchCurrentProfile(AbortSignal.timeout(10000));
       applyProfile(latest, true);
     } catch (error) {
-      if (error instanceof BackendApiError && error.status === 401) {
+      if (isSessionRejected(error)) {
         setStoredAuthToken(null);
-        setProfile(null);
+        setSession(null);
       } else if (error instanceof Error) {
         setSyncError(error.message);
       }
@@ -381,7 +454,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const updateProfile = useCallback(async (patch: UpdateProfileInput): Promise<boolean> => {
     try {
       const { user: updatedUser } = await updateCurrentProfile(patch);
-      setProfile((prev) => (prev ? { ...prev, user: updatedUser } : prev));
+      setSession((prev) => (prev ? { ...prev, user: updatedUser } : prev));
       setSyncError(null);
       return true;
     } catch (error) {
@@ -395,16 +468,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return (
     <AuthContext.Provider
       value={{
-        user: profile?.user ?? null,
+        user: session?.user ?? null,
         profile,
         isAuthenticated,
-        isAdmin: profile?.user.role === 'admin',
+        isAdmin: session?.user.role === 'admin',
         isLoading,
+        sessionRestoreFailed,
+        retrySession,
         isSyncing,
         isBackendReady,
         authError,
         syncError,
-        lastSyncedAt: profile?.user.lastSyncedAt ?? null,
+        lastSyncedAt: session?.user.lastSyncedAt ?? null,
         loginWithGoogle,
         logout,
         refreshProfile,

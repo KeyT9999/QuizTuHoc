@@ -225,6 +225,7 @@ async function apiFetch<T>(
     body?: unknown;
     keepalive?: boolean;
     skipAuthHeader?: boolean;
+    signal?: AbortSignal;
   } = {}
 ): Promise<T> {
   const baseUrl = getBackendBaseUrl();
@@ -254,6 +255,7 @@ async function apiFetch<T>(
       method: options.method ?? 'GET',
       headers,
       credentials: 'include',
+      signal: options.signal,
       keepalive: options.keepalive,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
@@ -297,8 +299,18 @@ export async function exchangeAuthTicket(
   });
 }
 
-export async function fetchCurrentProfile(): Promise<FullProfileResponse> {
-  return apiFetch<FullProfileResponse>('/api/profile/me', { method: 'GET' });
+export async function fetchSessionUser(signal: AbortSignal): Promise<UserProfileBasics> {
+  const data = await apiFetch<{ user: UserProfileBasics }>('/api/auth/me', { signal });
+  if (!data?.user?.id) throw new Error('Không thể xác nhận phiên đăng nhập.');
+  return data.user;
+}
+
+export async function fetchCurrentProfile(signal?: AbortSignal): Promise<FullProfileResponse> {
+  const data = await apiFetch<FullProfileResponse>('/api/profile/me', { signal });
+  if (!data?.user?.id || !data.summary || !Array.isArray(data.sets)) {
+    throw new Error('Không thể tải hồ sơ học tập.');
+  }
+  return data;
 }
 
 export async function updateCurrentProfile(

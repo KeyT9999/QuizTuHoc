@@ -26,7 +26,8 @@ import {
   addStudyXP,
   recordDailyStudy,
 } from '../utils/studyStats';
-import { notifyStudyProgressUpdated } from '../utils/studyProgressEvents';
+import { notifyStudyProgressUpdated, PROGRESS_SYNCED_EVENT } from '../utils/studyProgressEvents';
+import type { FullProfileResponse } from '../utils/backendApi';
 import { useTheme } from '../context/ThemeContext';
 import SharedQuizHeader from './SharedQuizHeader';
 import '../styles/quizApp.css';
@@ -223,17 +224,29 @@ export default function Quiz({
     localStorage.setItem(storageKeyAnswers, JSON.stringify(answers));
   }, [answers, storageKeyAnswers]);
 
-  const didMountMasteredRef = useRef(false);
+  // A resumed quiz can mount before its cloud progress arrives. Neither mounting
+  // nor applying a server snapshot should trigger a write back to the server.
+  const savedMasteredRef = useRef(masteredIds);
 
   useEffect(() => {
+    const onProgressSynced = (event: Event) => {
+      const profile = (event as CustomEvent<FullProfileResponse>).detail;
+      const synced = profile.sets.find((item) => item.setId === setId);
+      if (!synced) return;
+      savedMasteredRef.current = synced.masteredIds;
+      setMasteredIds(synced.masteredIds);
+    };
+    window.addEventListener(PROGRESS_SYNCED_EVENT, onProgressSynced);
+    return () => window.removeEventListener(PROGRESS_SYNCED_EVENT, onProgressSynced);
+  }, [setId]);
+
+  useEffect(() => {
+    if (savedMasteredRef.current === masteredIds) return;
+    savedMasteredRef.current = masteredIds;
     localStorage.setItem(storageKeyMastered, JSON.stringify(masteredIds));
-    if (didMountMasteredRef.current) {
-      notifyStudyProgressUpdated(
-        masteredIds.length === 0 && setId ? { resetSetIds: [setId] } : undefined
-      );
-    } else {
-      didMountMasteredRef.current = true;
-    }
+    notifyStudyProgressUpdated(
+      masteredIds.length === 0 && setId ? { resetSetIds: [setId] } : undefined
+    );
   }, [masteredIds, storageKeyMastered, setId]);
 
   useEffect(() => {

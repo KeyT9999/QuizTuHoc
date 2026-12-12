@@ -60,6 +60,9 @@ export default function ProfilePage({
     profile,
     isAuthenticated,
     isLoading,
+    sessionRestoreFailed,
+    retrySession,
+    refreshProfile,
     isSyncing,
     isBackendReady,
     authError,
@@ -280,7 +283,12 @@ export default function ProfilePage({
           </div>
         )}
 
-        {isLoading ? (
+        {sessionRestoreFailed || (isAuthenticated && !profile && syncError && !isSyncing) ? (
+          <section className="app-error-state">
+            <h3>Chưa tải được hồ sơ học tập</h3>
+            <button type="button" className="back-btn" onClick={sessionRestoreFailed ? retrySession : refreshProfile}>Thử lại</button>
+          </section>
+        ) : isLoading || (isAuthenticated && !profile) ? (
           <div className="profile-loading-card">
             <div className="profile-spinner" />
             <h3>Đang tải hồ sơ học tập...</h3>

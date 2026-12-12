@@ -94,6 +94,8 @@ export default function App() {
   const {
     isAuthenticated,
     isLoading: isAuthLoading,
+    sessionRestoreFailed,
+    retrySession,
     isBackendReady,
     authError,
     loginWithGoogle,
@@ -566,15 +568,19 @@ export default function App() {
         )}
 
         {/* 3. Màn hình chờ kiểm tra phiên đăng nhập trước khi mở Quiz */}
-        {(route.type === 'quiz' || route.type === 'new_quiz') && isAuthLoading && (
+        {(route.type === 'quiz' || route.type === 'new_quiz') && (isAuthLoading || sessionRestoreFailed) && (
           <div className="app-error-state">
-            <h3>Đang kiểm tra phiên đăng nhập...</h3>
-            <p>Vui lòng đợi trong giây lát.</p>
+            <h3 role="status">{isAuthLoading ? 'Đang kiểm tra phiên đăng nhập…' : 'Chưa thể xác nhận phiên đăng nhập'}</h3>
+            {sessionRestoreFailed && <p>Máy chủ chưa phản hồi. Bài đang làm trên thiết bị này vẫn được giữ lại.</p>}
+            <div className="session-actions">
+              {sessionRestoreFailed && <button type="button" className="back-btn" onClick={retrySession}>Thử lại</button>}
+              <button type="button" className="back-btn" onClick={handleBackToCourseDetail}>← Quay lại môn học</button>
+            </div>
           </div>
         )}
 
         {/* 3b. Chặn xem / tạo Quiz khi chưa đăng nhập */}
-        {(route.type === 'quiz' || route.type === 'new_quiz') && !isAuthLoading && !isAuthenticated && (
+        {(route.type === 'quiz' || route.type === 'new_quiz') && !isAuthLoading && !sessionRestoreFailed && !isAuthenticated && (
           <QuizAuthGate
             mode={route.type === 'new_quiz' ? 'new_quiz' : 'quiz'}
             course={activeCourse}
