@@ -44,8 +44,8 @@ const BASE_COURSES: Course[] = [
     id: 'vnr202',
     code: 'VNR202',
     name: 'Lịch sử Đảng Cộng sản Việt Nam',
-    description: 'Bao gồm ngân hàng Quiz Bá Khí 440 câu và 12 bộ đề thi từ FUSTATION (tổng 13 bộ đề · 1.160 câu hỏi trắc nghiệm chuẩn có đáp án).',
-    badge: '13 bộ đề',
+    description: 'Bao gồm ngân hàng Quiz Bá Khí 440 câu, Quiz Thầy Phú VNR202 học là pass 453 câu và 12 bộ đề thi từ FUSTATION (tổng 14 bộ đề · 1.613 câu hỏi trắc nghiệm chuẩn có đáp án).',
+    badge: '14 bộ đề',
   },
   {
     id: 'pmg201c',

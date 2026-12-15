@@ -770,6 +770,17 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     loadRawText: () => import('./sampleQuizVNR202BaKhi').then((module) => module.SAMPLE_QUIZ_VNR202_BAKHI),
   },
   {
+    id: 'vnr202_quiz_thay_phu',
+    courseId: 'vnr202',
+    title: 'Quiz Thầy Phú VNR202 học là pass',
+    description: 'Bộ ngân hàng 453 câu hỏi trắc nghiệm VNR202 (Lịch sử Đảng Cộng sản Việt Nam) - Quiz Thầy Phú VNR202 học là pass chuẩn có đáp án, gồm cả câu hỏi 1 đáp án và nhiều đáp án.',
+    category: 'Môn VNR202',
+    badge: 'Đề chuẩn 453 câu',
+    questionCount: 453,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizVNR202ThayPhu').then((module) => module.SAMPLE_QUIZ_VNR202_THAY_PHU),
+  },
+  {
     id: 'mln131_quiz_ba_khi',
     courseId: 'mln131',
     title: 'Quiz Bá Khí',
