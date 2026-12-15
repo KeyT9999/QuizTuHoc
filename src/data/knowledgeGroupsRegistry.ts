@@ -122,6 +122,13 @@ const KNOWLEDGE_GROUP_LOADERS: Record<string, KnowledgeGroupLoader> = {
       getGroupId: m.getVnr202KnowledgeGroupId,
       filterQuestions: m.getVnr202QuestionsForGroup,
     })),
+  vnr202_quiz_thay_phu: () =>
+    import('./vnr202ThayPhuKnowledgeGroups').then((m) => ({
+      courseLabel: 'VNR202',
+      groups: m.VNR202_THAY_PHU_KNOWLEDGE_GROUPS,
+      getGroupId: m.getVnr202ThayPhuKnowledgeGroupId,
+      filterQuestions: m.getVnr202ThayPhuQuestionsForGroup,
+    })),
   mln131_quiz_ba_khi: () =>
     import('./mln131KnowledgeGroups').then((m) => ({
       courseLabel: 'MLN131',
