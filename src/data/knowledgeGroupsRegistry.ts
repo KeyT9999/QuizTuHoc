@@ -136,6 +136,13 @@ const KNOWLEDGE_GROUP_LOADERS: Record<string, KnowledgeGroupLoader> = {
       getGroupId: m.getMln131KnowledgeGroupId,
       filterQuestions: m.getMln131QuestionsForGroup,
     })),
+  mln131_quiz_thay_phu_3w: () =>
+    import('./mln131ThayPhu3WKnowledgeGroups').then((m) => ({
+      courseLabel: 'MLN131',
+      groups: m.MLN131_THAY_PHU_3W_KNOWLEDGE_GROUPS,
+      getGroupId: m.getMln131ThayPhu3WKnowledgeGroupId,
+      filterQuestions: m.getMln131ThayPhu3WQuestionsForGroup,
+    })),
   bcj201c_quiz_ba_khi: () =>
     import('./bcj201cKnowledgeGroups').then((m) => ({
       courseLabel: 'BCJ201c',

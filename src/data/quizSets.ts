@@ -803,6 +803,17 @@ export const DEFAULT_QUIZ_SETS: QuizSetInfo[] = [
     loadRawText: () => import('./sampleQuizMLN131ThayPhu').then((module) => module.SAMPLE_QUIZ_MLN131_THAY_PHU),
   },
   {
+    id: 'mln131_quiz_thay_phu_3w',
+    courseId: 'mln131',
+    title: 'Quiz Thầy Phú',
+    description: 'Bộ ngân hàng 452 câu hỏi trắc nghiệm MLN131 (FE Block 3W - Chủ nghĩa xã hội khoa học) chuẩn có đáp án, chia theo 7 chương kiến thức trọng tâm (gồm cả câu 1 đáp án và nhiều đáp án).',
+    category: 'Môn MLN131',
+    badge: '452 câu · 7 nhóm',
+    questionCount: 452,
+    rawText: '',
+    loadRawText: () => import('./sampleQuizMLN131ThayPhu3W').then((module) => module.SAMPLE_QUIZ_MLN131_THAY_PHU_3W),
+  },
+  {
     id: 'ipr102_su26_fe_873863',
     courseId: 'ipr102',
     title: 'IPR102_SU26_FE_873863',

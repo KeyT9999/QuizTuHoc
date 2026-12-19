@@ -37,8 +37,8 @@ const BASE_COURSES: Course[] = [
     id: 'mln131',
     code: 'MLN131',
     name: 'Chủ nghĩa xã hội khoa học',
-    description: 'Bao gồm ngân hàng Quiz Bá Khí 464 câu, Quiz_ThayPhu 441 câu và 15 bộ đề thi từ FUSTATION (tổng 17 bộ đề · 1.755 câu hỏi trắc nghiệm chuẩn có đáp án).',
-    badge: '17 bộ đề',
+    description: 'Bao gồm ngân hàng Quiz Bá Khí 464 câu, Quiz_ThayPhu 441 câu, Quiz Thầy Phú (FE Block 3W) 452 câu và 15 bộ đề thi từ FUSTATION (tổng 18 bộ đề · 2.207 câu hỏi trắc nghiệm chuẩn có đáp án).',
+    badge: '18 bộ đề',
   },
   {
     id: 'vnr202',
